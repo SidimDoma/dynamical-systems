@@ -102,7 +102,7 @@
 
 \theoremstyle{boldplain}
 \newtheorem{theorem}{Теорема}
-\newtheorem{lemma}{Лемма}
+\newtheorem{lemma}{Лемма}\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 
 \newtheoremstyle{colordefinition}
   {3pt}
@@ -160,13 +160,12 @@
 }
 
 \makeatletter
-
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont\topsep3pt\relax
+  \trivlist\item[\hskip\labelsep{\bfseries\color{thmcolor}#1.}]%
+}{\popQED\endtrivlist\@endpefalse}
 % Квадратик для theorem и lemma
-\@for\env@name:=theorem,lemma\do{%
-  \expandafter\let\csname orig@end\env@name\expandafter\endcsname\csname end\env@name\endcsname
-  \expandafter\edef\csname end\env@name\endcsname{%
-    \noexpand\envendmark\expandafter\noexpand\csname orig@end\env@name\endcsname}%
-}
+
 
 % Синие уголки для остальных окружений
 \@for\env@name:=definition,example,remark,problem,solution*\do{%
@@ -313,6 +312,7 @@
 В этой главе вводится понятие динамической системы на метрическом пространстве, рассматриваются основные примеры динамических систем с непрерывным и дискретным временем, а
 также примеры, в которых динамическая система не возникает. Затем определяются движения и
 траектории динамической системы, выделяются стационарные и периодические движения, вводятся инвариантные множества и полные траектории.
+После этого определяются предельные множества и изучается их связь с положительной устойчивостью по Лагранжу.
 
 
 \section{Понятие динамической системы на метрическом пространстве. Примеры}
@@ -1041,11 +1041,341 @@ $(x_1(0),x_2(0))=(x_{10},x_{20})$, имеет вид
 	Подсказка: рассмотреть $\omega^* = (\underbrace{0,\ 1,}_{\text{блоки длины 1}} \underbrace{0,\ 0,\ 0,\ 1,\ 1,\ 0,\ 1,\ 1,}_{\text{блоки длины 2}}
 	\underbrace{0,\ 0,\ 0,\ 0,\ 0,\ 1,\ 0,\ 1,\ 0,\ \ldots}_{\text{блоки длины 3}})$.
 \end{problem}
-
+\medskip
 
 %==================================================================================
 \section{Предельные множества и их свойства. Устойчивость по Лагранжу}
-\label{sec:intro-limit-sets}
+
+В этом разделе изучается поведение движений при неограниченном возрастании времени.
+Вводятся $\omega$- и $\alpha$-предельные множества точки и множества, а затем при условии асимптотической компактности доказываются их непустота, компактность, притяжение, инвариантность и связность.
+
+\subsection*{\texorpdfstring{$\boldsymbol{\omega}$- и $\boldsymbol{\alpha}$-предельные множества}{ω- и α-предельные множества}}
+Через большое время движение не обязано успокоиться в одной точке: оно может, например, снова и снова обходить замкнутую кривую. Поэтому состояния, которые движение посещает сколь угодно поздно, собирают в предельное множество. Для будущего оно называется $\omega$-предельным, для прошлого $\alpha$-предельным.
+\begin{definition}\label{def:omega-limit}
+Пусть $p\in M$. Точка $q\in M$ называется \textbf{$\boldsymbol{\omega}$-предельной точкой} $p$, если существует последовательность $\{t_k\}\subset\mathbb{T}_{+}$ такая, что $t_k\to+\infty$ и $\varphi^{t_k}(p)\to q$ при $k\to\infty$.\\
+Множество всех $\omega$-предельных точек точки $p$ называется её \textbf{$\boldsymbol{\omega}$-предельным множеством} и обозначается
+\begin{equation}\label{eq:omega-point}
+\omega(p)
+=
+\bigl\{
+q\in M
+\mid
+\exists\,\{t_k\}\subset\mathbb{T}_{+},\ 
+t_k\to+\infty:\ 
+\varphi^{t_k}(p)\to q
+\bigr\}.
+\end{equation}
+\end{definition}
+Для обратимой системы те же построения можно провести вспять по времени.
+\begin{definition}\label{def:alpha-limit}
+Пусть динамическая система обратима и $p\in M$. Точка $q\in M$ называется \textbf{$\boldsymbol{\alpha}$-предельной точкой} точки $p$, если существует последовательность $\{t_k\}\subset\mathbb{T}_{+}$ такая, что $t_k\to+\infty$ и $\varphi^{-t_k}(p)\to q$ при $k\to\infty$.\\
+Множество всех таких точек называется \textbf{$\boldsymbol{\alpha}$-предельным множеством} точки $p$ и обозначается $\alpha(p)$.
+\end{definition}
+\begin{remark}\label{rem:alpha-omega-letters}
+Буквы выбраны по их месту в греческом алфавите: $\alpha$ --- первая, $\omega$ --- последняя. Тем самым $\alpha(p)$ описывает отдалённое прошлое движения, а $\omega(p)$ --- его отдалённое будущее.
+\end{remark}
+
+\begin{remark}\label{rem:omega-return}
+Условие $q\in\omega(p)$ равносильно следующему: для любой окрестности $U(q)$ точки $q$ и любого $s\in\mathbb{T}_{+}$ найдётся момент $t\geq s$, в который $\varphi^t(p)\in U(q)$.
+Иными словами, положительная полутраектория возвращается в каждую окрестность точки $q$ при сколь угодно больших временах (рис.~\ref{fig:omega-return}).
+\end{remark}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/omega_limit_point (2).pdf}
+  \caption{Точка $q$ является $\omega$-предельной для $p$: положительная полутраектория возвращается в окрестность $U(q)$ в сколь угодно поздние моменты времени.}
+  \label{fig:omega-return}
+\end{figure}
+\begin{example}[Предельная периодическая траектория]\label{ex:omega-sequence}
+Пусть $\gamma$ --- периодическая траектория, и всякая другая траектория к ней притягивается в том смысле, что расстояние от $\varphi^t(x)$ до $\gamma$ стремится к нулю при $t\to+\infty$ (рис.~\ref{fig:wiggins-omega}).\\
+
+Зафиксируем $x_0\in\gamma$ и точку $x\notin\gamma$. Поскольку движение по $\gamma$ периодично, а $\varphi^t(x)$ подходит к $\gamma$ всё ближе, можно выбрать моменты $t_k\to+\infty$ так, что $\varphi^{t_k}(x)\to x_0$.\\
+
+Следовательно, $x_0\in\omega(x)$. Точка $x_0\in\gamma$ произвольна, поэтому $\gamma\subset\omega(x)$. Точки вне $\gamma$ в это множество не входят: хвост траектории точки $x$ лежит в сколь угодно малой окрестности $\gamma$. Значит, $\omega(x)=\gamma$.
+Вместе с тем предел $\lim\limits_{t\to+\infty}\varphi^t(x)$ не существует и не равен $x_0$: двигаясь вдоль $\gamma$, точка $\varphi^t(x)$ снова и снова обходит всю периодическую траекторию.\\
+
+Именно поэтому в определении~\ref{def:omega-limit} предел берётся по последовательности моментов, а не по всему $t\to+\infty$.
+\end{example}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{images/omega_limit_cycle.pdf}
+  \caption{Точка периодической траектории $\gamma$ является $\omega$-предельной точкой точки $x$, хотя $\varphi^t(x)$ не сходится ни к одной точке $\gamma$.}
+  \label{fig:wiggins-omega}
+\end{figure}
+\begin{example}[Предельный цикл]\label{ex:omega-cycle}
+Вернёмся к системе~\eqref{eq:example with invariant set} из примера~\ref{ex:limit-cycle}.
+В полярных координатах она имеет вид
+\[
+\dot r = r(1-r^2), \qquad \dot\theta = 1.
+\]
+Начало координат~--- состояние равновесия, а единичная окружность
+\[
+S^1=\{(x_1,x_2)\in\mathbb{R}^2 \mid x_1^2+x_2^2=1\}
+\]
+является периодической траекторией. Фазовый портрет показан на рис.~\ref{fig:ch1-limit-cycle}.
+Найдём $\omega(p)$ в двух случаях.
+
+\smallskip
+\noindent\textbf{Случай $p=(0,0)$.} Движение стационарно, поэтому $\omega(p)=\{(0,0)\}$.
+
+\smallskip
+\noindent\textbf{Случай $p\ne(0,0)$.} Тогда $r(t)\to 1$ при $t\to+\infty$, а угол $\theta(t)=\theta(0)+t$ пробегает всю окружность.
+\begin{enumerate}
+  \item \emph{Окружность лежит в $\omega(p)$.} Пусть $q\in S^1$. Можно выбрать моменты $t_k\to\infty$, в которые угол близок к аргументу точки $q$, а радиус близок к единице. Тогда $\varphi^{t_k}(p)\to q$, поэтому $S^1\subset\omega(p)$.
+  \item \emph{Других точек в $\omega(p)$ нет.} Если $r\ne 1$, то точка не является $\omega$-предельной: при больших $t$ радиус остаётся близким к~1.
+\end{enumerate}
+
+Следовательно,
+\begin{equation}\label{eq:omega-example}
+\omega(p)=
+\begin{cases}
+S^1, & p\ne(0,0),\\[2pt]
+\{(0,0)\}, & p=(0,0).
+\end{cases}
+\end{equation}
+Проверка того, что система порождает полупоток, и описание $\alpha$-предельных множеств составляют задачу~\ref{task2-4}.
+\end{example}
+\begin{example}[Седло]\label{ex:saddle-limits}
+На рис.~\ref{fig:saddle-limits} показан фазовый портрет седла.
+Вдоль одной оси траектории приближаются к состоянию равновесия при $t\to+\infty$, вдоль другой --- при $t\to-\infty$.
+Одно и то же состояние равновесия может поэтому лежать в $\omega(p)$ для одних начальных точек и в $\alpha(p)$ для других.
+Общий случай линейной системы $\dot x=Ax$ составляет задачу~\ref{task6}.
+\end{example}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{saddle_portrait (1).pdf}
+    \caption{Седло: состояние равновесия принадлежит $\omega$-предельному множеству точек одной оси и $\alpha$-предельному множеству точек другой.}
+    \label{fig:placeholder}
+\end{figure}
+\subsection*{Предельные множества подмножеств}
+То же построение переносится с отдельной точки на произвольное множество начальных состояний. Теперь к пределу разрешается подходить по точкам, выбранным из этого множества, а не только по одной траектории.
+\begin{definition}\label{def:omega-set}
+Пусть $B\subset M$. \textbf{$\omega$-предельным множеством множества $B$} называется
+\begin{equation}\label{eq:omega-set}
+\omega(B)
+=
+\bigl\{
+q\in M
+\mid
+\exists\,\{p_k\}\subset B,\ 
+\exists\,\{t_k\}\subset\mathbb{T}_{+}:\ 
+t_k\to+\infty
+\text{ и }
+\varphi^{t_k}(p_k)\to q
+\bigr\}.
+\end{equation}
+\end{definition}
+\begin{definition}\label{def:basymptotic}
+Последовательность $\varphi^{t_k}(p_k)$, где $p_k\in B$ и $\mathbb{T}_{+}\ni t_k\to+\infty$, называется \textbf{$B$-асимптотической}.
+\end{definition}
+Таким образом, $\omega(B)$ есть множество пределов всех сходящихся $B$-асимптотических последовательностей.
+\begin{remark}\label{rem:omega-point-case}
+Если $B=\{p\}$, то $\omega(B)=\omega(\{p\}) = \omega(p)$, так как $p_k=p$ при всех $k$, и формула~\eqref{eq:omega-set} совпадает с формулой~\eqref{eq:omega-point}. 
+\end{remark}
+\medskip
+\begin{lemma}\label{lem:omega-intersection}
+Для любого множества $B\subset M$
+\begin{equation}\label{eq:omega-intersection}
+\omega(B)
+=
+\bigcap_{s\in\mathbb{T}_{+}}
+\overline{\bigcup_{t\geq s}\varphi^{t}(B)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Для точки $q\in M$ имеем
+\begin{multline*}
+q\in\omega(B)\iff
+\forall s\in T_+\quad q\in\overline{\bigcup_{t\ge s}\varphi^t(B)}\iff\\
+\iff \forall s\in T_+\ \forall\varepsilon>0\ \exists p=p(s,\varepsilon)\in B\ \exists t=t(s,\varepsilon)\ge s:\ 
+\rho\bigl(q,\varphi^t(p)\bigr)<\varepsilon \iff\\
+\iff q=\lim_{k\to\infty}\varphi^{t_k}(p_k)
+\end{multline*}
+(предел $B$-асимптотической последовательности).\\
+
+Последняя эквивалентность в сторону <<$\Rightarrow$>> получается переходом к 
+$t_k=t(k,1/k)$, $p_k=p(k,1/k)$, а в сторону <<$\Leftarrow$>> следует прямо из определения предела.\\
+\end{proof}
+\medskip
+Из формулы~\eqref{eq:omega-intersection} при $B=\{p\}$, в частности, следует включение $\omega(p)\subset\overline{\gamma^{+}(p)}$.
+\medskip
+\subsection*{Асимптотическая компактность и притяжение}
+Чтобы предельное множество было непустым и притягивало исходное множество, из $B$-асимптотических последовательностей нужно уметь извлекать сходящиеся подпоследовательности.
+\begin{definition}\label{def:asymp-compact}
+Множество $B\subset M$ называется \textbf{асимптотически компактным}, если из всякой $B$-асимптотической последовательности можно извлечь сходящуюся подпоследовательность.
+\end{definition}
+\begin{definition}\label{def:attracting}
+Множество $A\subset M$ называется \textbf{притягивающим} для множества $B\subset M$, если для любой окрестности $\mathcal{O}(A)$ множества $A$ найдется  $s\in\mathbb{T}_{+}$ такое, что $\varphi^{t}(B)\subset\mathcal{O}$ при всех $t\geq s$.
+\end{definition}
+
+\begin{theorem}\label{thm:asymp-compact}
+Пусть $B\subset M$ непусто. Следующие утверждения равносильны:
+\begin{enumerate}
+  \item множество $B$ асимптотически компактно;
+  \item множество $\omega(B)$ непусто, компактно и притягивает $B$;
+  \item существует компакт $K\subset M$, притягивающий $B$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Покажем, что $2\Rightarrow 3\Rightarrow 1\Rightarrow 2$.
+
+\medskip
+\noindent\textbf{1) $2\Rightarrow 3$.}
+Компакт $K=\omega(B)$ является искомым.
+
+\medskip
+\noindent\textbf{2) $3\Rightarrow 1$.}
+Пусть $K$~--- компакт, притягивающий $B$. Тогда
+\[
+\forall\varepsilon>0\ \ \exists s=s(\varepsilon)\in T_+:\quad
+\varphi^t(B)\subset O_\varepsilon(K)\quad\forall t\ge s,
+\]
+где $O_\varepsilon(K)$~--- $\varepsilon$-окрестность $K$.
+
+Рассмотрим произвольную $B$-асимптотическую последовательность $\varphi^{t_k}(p_k)$. Положим $\varepsilon=1/m$ и $t=t_{k_m}\ge m$. Получим, что
+\[
+\forall m\in\mathbb{N}\ \ \exists k_m\in\mathbb{N},\ q_m\in K:\quad
+\rho\bigl(\varphi^{t_{k_m}}(p_{k_m}),q_m\bigr)<\frac1m.
+\]
+В силу компактности $K$ последовательность $\{q_m\}\subset K$ имеет предельную точку $q\in K$. Тогда $q$ является предельной точкой и для $\varphi^{t_{k_m}}(p_{k_m})$. Что и требовалось.
+
+\medskip
+\noindent\textbf{3) $1\Rightarrow 2$.}
+Пусть $B$ асимптотически компактно. Тогда $\omega(B)\ne\varnothing$ по определению асимптотически компактного множества.
+
+Пусть $\{q_m\}\subset\omega(B)$~--- произвольная последовательность. По определению
+\[
+\forall m\ \ \exists t_m\in T_+,\ t_m\ge m\ \ \exists p_m\in B:\quad
+\rho\bigl(\varphi^{t_m}(p_m),q_m\bigr)<\frac1m.
+\]
+Поскольку $B$ асимптотически компактно, последовательность $\varphi^{t_m}(p_m)$ имеет предельную точку $q$, которая является предельной точкой и для $\{q_m\}$. Значит, $\omega(B)$~--- компакт.
+
+Покажем, что $\omega(B)$ притягивает $B$. Допустим противное. Тогда найдутся окрестность $O\supset\omega(B)$ и последовательности $\{t_k\}\subset T_+$, $\{p_k\}\subset B$ такие, что
+\[
+\varphi^{t_k}(p_k)\notin O\quad\text{при всех }k.
+\]
+Но $\varphi^{t_k}(p_k)$ имеет предельную точку $q\in\omega(B)\subset O$. Противоречие.
+\end{proof}
+
+\medskip
+\medskip
+\begin{remark}\label{rem:omega-point-case}
+Из доказанной равносильности получается описание наименьшего компакта, притягивающего $B$:
+
+Если множество $B\subset M$ асимптотически компактно, то $\omega(B)$ --- наименьший по включению компакт, притягивающий $B$:
+\begin{equation}\label{eq:omega-minimal}
+\omega(B)
+=
+\bigcap K,
+\end{equation}
+где пересечение берётся по всем компактам $K\subset M$, притягивающим $B$.
+\end{remark}
+
+\medskip
+\subsection*{Инвариантность и связность}
+\medskip
+Асимптотическая компактность даёт не только компактность $\omega(B)$, но и сохранение этого множества под действием системы. Связность требует, кроме того, непрерывного времени.
+\medskip
+\begin{theorem}\label{thm:omega-invariant}
+Пусть множество $B\subset M$ асимптотически компактно. Тогда $\omega(B)$ инвариантно, то есть $\varphi^{s}\bigl(\omega(B)\bigr)=\omega(B)$ при всех $s\in\mathbb{T}$.
+\end{theorem}
+\begin{proof}
+\\
+\leavevmode\par
+\begin{enumerate}
+\item \textquotedblleft$\subset$\textquotedblright: Пусть $\varphi^{t_k}(p_k)$~--- $B$-асимптотическая последовательность и $q=\lim\limits_{k\to+\infty}\varphi^{t_k}(p_k)$ её предельная точка. Последовательность
+$\varphi^{t_k+s}(p_k)=\varphi^{s}\bigl(\varphi^{t_k}(p_k)\bigr)$
+также является $B$-асимптотической и в силу непрерывности $\varphi^{s}(\cdot)$ имеет предельную точку $\varphi^{s}(q)$. Отсюда $\varphi^{s}(\omega(B))\subset\omega(B)$.
+\item \textquotedblleft$\supset$\textquotedblright: С другой стороны, последовательность $\varphi^{t_k-s}(p_k)$ после выбрасывания (если необходимо) конечного числа членов, для которых $t_k-s\notin\mathbb{T}$, также является $B$-асимптотической. Образы её предельных точек\footnotemark{} под действием $\varphi^{s}$ дадут предельные точки последовательности $\varphi^{t_k}(p_k)$. Поэтому $\varphi^{s}(\omega(B))\supset\omega(B)$.
+\end{enumerate}
+\end{proof}
+\footnotetext{Множество предельных точек не пусто в силу асимптотической компактности $B$.}
+\medskip
+Во втором включении используется асимптотическая компактность: без неё у последовательности $\varphi^{t_k-s}(p_k)$ могло бы не быть предельных точек в $M$.
+\medskip
+\begin{theorem}\label{thm:omega-connected}
+Пусть множество $B\subset M$ асимптотически компактно и связно, а $\mathbb{T}\in\{\mathbb{R},\mathbb{R}_{+}\}$. Тогда $\omega(B)$ связно.
+\end{theorem}
+\begin{proof}
+\leavevmode\par
+Допустим противное: $\omega(B)$ не связно. Тогда найдутся непустые открытые множества $U,V\subset M$ такие, что $U\cap V=\varnothing$ и $\omega(B)\subset U\cup V$.
+
+Так как $\omega(B)$ притягивает $B$, существует $s\in\mathbb{T}_{+}$, для которого
+\[
+\varphi^{t}(B)\subset U\cup V\qquad\text{при всех } t\ge s.
+\]
+
+Зафиксируем $t_*\ge s$. Множество $\varphi^{t_*}(B)$ связно как непрерывный образ связного множества $B$. Поэтому из $\varphi^{t_*}(B)\subset U\cup V$ следует, что либо $\varphi^{t_*}(B)\subset U$, либо $\varphi^{t_*}(B)\subset V$.
+
+Пусть для некоторых $t_1,t_2$, где $t_2>t_1\ge s$, выполнено $\varphi^{t_1}(B)\subset U$ и $\varphi^{t_2}(B)\subset V$. Рассмотрим
+\[
+\varphi^{[t_1,t_2]}(B)=\bigcup_{t\in[t_1,t_2]}\varphi^{t}(B)\subset U\cup V.
+\]
+Это множество связно как непрерывный образ связного множества $[t_1,t_2]\times B$ (здесь используется непрерывность времени). Значит, оно целиком лежит в $U$ или в $V$, то есть либо $\varphi^{[t_1,t_2]}(B)\cap U=\varnothing$, либо $\varphi^{[t_1,t_2]}(B)\cap V=\varnothing$. Но оно содержит $\varphi^{t_1}(B)\subset U$ и $\varphi^{t_2}(B)\subset V$, поэтому пересекает оба множества. Противоречие.
+\end{proof}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/omega_connectedness}
+  \caption{К доказательству теоремы~\ref{thm:omega-connected} для $B=\{p\}$. Если бы $\omega(p)$ распалось на две части $U$ и $V$, то непрерывная полутраектория, переходя от окрестности $U$ к окрестности $V$ и обратно, каждый раз пересекала бы зазор между ними. Связный кусок траектории $\varphi^{[t_1,t_2]}(p)$ не может целиком лежать в $U\cup V$ и при этом задевать обе части: получаем противоречие.}
+  \label{fig:omega-connectedness}
+\end{figure}
+Непрерывность времени использована там, где отрезок $[t_1,t_2]$ соединяет два момента в связное семейство состояний. Для дискретного времени это рассуждение не проходит; соответствующий пример приведён ниже (пример~\ref{ex:discrete-omega}).
+\subsection*{Положительная устойчивость по Лагранжу}
+
+\begin{definition}\label{def:lagrange}
+Движение $\varphi^{(\cdot)}(p)$ называется \textbf{положительно устойчивым по Лагранжу}, если замыкание $\overline{\gamma^{+}(p)}$ компактно в $(M,\rho)$.
+\end{definition}
+\begin{remark}\label{rem:lagrange-comments}
+Отметим несколько следствий определения~\ref{def:lagrange}.
+\begin{itemize}
+  \item Если $M=\mathbb{R}^n$ с евклидовой метрикой, то компакт --- это замкнутое ограниченное множество. Замыкание $\overline{\gamma^{+}(p)}$ замкнуто всегда, поэтому положительная устойчивость по Лагранжу равносильна ограниченности положительной полутраектории.
+  \item Если само фазовое пространство $M$ компактно, то замыкание любого подмножества компактно. В этом случае все движения положительно устойчивы по Лагранжу.
+  \item Стационарное движение имеет положительную полутраекторию $\{p\}$, а периодическое --- образ одного периода. Оба множества компактны, поэтому состояния равновесия и периодические движения положительно устойчивы по Лагранжу.
+\end{itemize}
+\end{remark}
+\begin{remark}
+    Если движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Лагранжу, то множество $B=\{p\}$ асимптотически компактно, так как $\overline{\gamma^{+}(p)}$~--- компакт. Таким образом, для положительно устойчивых по Лагранжу движений $\varphi^{(\cdot)}(p)$ справедливы утверждения:
+    \begin{enumerate}
+      \item множество $\omega(p)$ непусто и компактно, и $\lim\limits_{t\to+\infty}\rho\bigl(\varphi^{t}(p),\omega(p)\bigr)=0$;
+      \item $\varphi^{t}\bigl(\omega(p)\bigr)=\omega(p)$ при всех $t\in\mathbb{T}$;
+      \item множество $\omega(p)$ связно (для систем с непрерывным временем).
+\end{enumerate}
+\end{remark}
+\begin{remark}\label{rem:omega-trajectory}
+Переформулировка свойства (2). Инвариантность $\omega(p)$ можно прочитать так: через каждую $\omega$-предельную точку $q$ траектории $\gamma(p)$ проходит траектория, целиком состоящая из $\omega$-предельных точек траектории $\gamma(p)$.
+\\
+Действительно, $\varphi^{t}(q)\in\omega(p)$ при всех допустимых $t$.
+Если $\omega(p)$ компактно и инвариантно, через точку $q$ проходит и полная траектория, лежащая в $\omega(p)$ (замечание~\ref{rem:complete}).
+На рис.~\ref{fig:omega-through-point} точка $q$ лежит на предельном цикле, который и составляет $\omega$-предельное множество точки $p$.
+\end{remark}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/omega_through_point}
+  \caption{Через $\omega$-предельную точку $q$ траектории точки $p$ проходит траектория, целиком состоящая из $\omega$-предельных точек. Здесь это предельный цикл.}
+  \label{fig:omega-through-point}
+\end{figure}
+Без непрерывности времени связность может нарушиться, хотя замыкание положительной полутраектории компактно.
+\begin{example}[Дискретное время]\label{ex:discrete-omega}
+Пусть $M=\mathbb{R}$, $\mathbb{T}=\mathbb{Z}$ и $\varphi(p)=-p$. Отображение $\varphi$~--- гомеоморфизм, поэтому по примеру~\ref{ex:homeomorphism} оно порождает обратимую динамическую систему с дискретным временем.
+
+\smallskip
+\noindent\textbf{Случай $p\ne0$.} Итерации чередуются:
+\[
+\varphi^{2k}(p)=p,\qquad \varphi^{2k+1}(p)=-p.
+\]
+Поэтому $\gamma^{+}(p)=\{p,-p\}$. Это конечное множество, его замыкание компактно, и движение положительно устойчиво по Лагранжу.
+
+Выбирая чётные $t_k$, получаем предельную точку $p$, а выбирая нечётные~--- точку $-p$. Значит,
+\[
+\omega(p)=\{p,-p\}.
+\]
+Двухточечное множество несвязно. Следовательно, в теореме~\ref{thm:omega-connected} от условия $\mathbb{T}\in\{\mathbb{R},\mathbb{R}_{+}\}$ отказаться нельзя.
+
+\smallskip
+\noindent\textbf{Случай $p=0$.} Движение стационарно, и $\omega(0)=\{0\}$ связно.
+\end{example}
+
+
+
 
 \pracwork
 \label{sec:prac-03}
@@ -1069,7 +1399,8 @@ $(x_1(0),x_2(0))=(x_{10},x_{20})$, имеет вид
 \end{problem}
 
 	\begin{problem}\label{task7}
-		Разобрать пример из~\cite[с.~275]{NemytskyS-1947-rus} с несвязным $\omega$-предельным множеством в случае, когда ${\rm cl}\left(\gamma^{+}(p)\right)$ не компакт:
+		Разобрать пример из Немыцкий В.В., Степанов В.В., 1947 Качественная
+теория дифференциальных уравнений, с. 275 с несвязным $\omega$-предельным множеством в случае, когда ${\rm cl}\left(\gamma^{+}(p)\right)$ не компакт:
 		\begin{equation}\label{eq:task7}
 			\begin{array}{ccl}
 				\dot \rho = \frac{\rho}{1+\rho}, \\
@@ -1078,7 +1409,7 @@ $(x_1(0),x_2(0))=(x_{10},x_{20})$, имеет вид
 		\end{equation}
 
 		
-		\begin{figure}[ht]
+		\begin{figure}[H]
 			\centering
 			\includegraphics[width=0.3\linewidth]{images/notconnected}
 		\end{figure}
@@ -2338,7 +2669,7 @@ $(x_1(0),x_2(0))=(x_{10},x_{20})$, имеет вид
 	\[
 	\varphi(t+s, p) = \varphi(t, \varphi(s, p)),
 	\]
-	что соответствует условию \(\varphi_{t+s} = \varphi_t \circ \varphi_s\).
+	что соответствует условию \(\varphi^{t+s} = \varphi^t \circ \varphi^s\).
 	
 	3) Функция \(\varphi(t, p) = p e^t\) является непрерывной по обеим переменным \(t\) и \(p\).
 	
@@ -2952,7 +3283,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[!h]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_025}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=\frac{1}{4}$.}
@@ -2961,7 +3292,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[!h]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_05}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=\frac{1}{2}$.}
@@ -2970,7 +3301,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[!h]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_2}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=2$.}
@@ -3177,8 +3508,14 @@ $$x(t, p) = e^{At}p$$
 			& 1 - r^2 < 0, \quad r^2 - 4 > 0 \quad \Rightarrow \quad \frac{dV}{dt} < 0.
 		\end{aligned}
 	\end{equation*}	
-	Таким образом, все решения системы остаются в области $r \leq R$ для всех $t \in \mathbb{R}$.
-	Так как решения ограничены и определены для всех $t \in \mathbb{R}$, ОДУ порождает динамическую систему.
+	Таким образом, при $t\ge0$ все решения остаются в области $r\le\max\{r_0,\,2\}$, так как $r=2$ --- решение, а при $r>2$ функция $V$ убывает.
+Решения ограничены при $t\ge0$ и, в силу гладкости правой части, единственны, поэтому они продолжимы на $[0,+\infty)$, и ОДУ порождает ДС $(\{\varphi^t\}_{t\in\mathbb R_+},\ (\mathbb R^2,\ \|\cdot\|))$.
+
+При $r_0>2$ назад по времени решение существует не при всех $t<0$.
+Действительно, при $r\ge3$ выполнено $\dot r\le-\frac{40}{81}r^5$, поэтому для $w=r^{-4}$ имеем $\dot w\ge\frac{160}{81}$, и $w$ обращается в 0 за конечное время при $t<0$, то есть $r\to\infty$.
+Если $2<r_0<3$, то на $[r_0,3]$ выполнено $\dot r\le -m<0$, и значение $r=3$ достигается за конечное время.
+Поэтому на $\mathbb R$ поток не определён.
+При $r_0\le2$ решение ограничено и продолжимо на всю ось $t\in\mathbb R$.
 	
 	Рассмотрим уравнения \eqref{eq:polar_system}.
 	
@@ -3204,7 +3541,11 @@ $$x(t, p) = e^{At}p$$
 			& 1 - r^2 < 0, \quad r^2 - 4 > 0 \quad \Rightarrow \quad \dot{r} < 0.
 		\end{aligned}
 	\end{equation*}
-	Следовательно, $r(t) \to 2$ при $t \to +\infty$.
+	Следовательно, $r(t) \to 2$ при $t \to +\infty$.\\
+
+    Во всех трёх случаях функция $r(t)$ монотонна и ограничена, поэтому имеет предел $L$, причём $\dot r=r(1-r^2)(r^2-4)$ обращается в 0 при $r=L$ (иначе $r$ была бы неограниченной).\\
+Единственные нули --- $r=0,\,1,\,2$, откуда и получаются указанные пределы.
+Аналогично при $t\to-\infty$: если $0<r_0<1$, то $r(t)$ возрастает и ограничена числом $1$, а если $1<r_0<2$, то убывает и ограничена снизу числом $1$, поэтому в обоих случаях $r(t)\to1$.\\
 	
 	Решение для $\theta(t)$:
 	\begin{equation*}
@@ -3216,58 +3557,49 @@ $$x(t, p) = e^{At}p$$
 	Определим предельные множества.
 	
 	$\omega$-предельное множество:
-	
-	- Если $0 < r_0 < 1$, то $r(t) \to 0$ при $t \to +\infty$, а $\theta(t)$ неограниченно возрастает. Поэтому
-	\begin{equation*}
-		\begin{aligned}
-			& \omega(p) = \{(0, 0)\}.
-		\end{aligned}
-	\end{equation*}
-	
-	- Если $r_0 \geq 1$, то $r(t) \to 2$, а $\theta(t)$ пробегает все значения. Поэтому
-	\begin{equation*}
-		\begin{aligned}
-			& \omega(p) = \{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}.
-		\end{aligned}
-	\end{equation*}
-	
-	$\alpha$-предельное множество:
-	
-	- Если $0 < r_0 \leq 2$, то при $t \to -\infty$ $r(t) \to 1$, а $\theta(t) \to -\infty$. Поэтому
-	\begin{equation*}
-		\begin{aligned}
-			& \alpha(p) = \{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}.
-		\end{aligned}
-	\end{equation*}
-	
-	- Если $r_0 > 2$, то $r(t) \to \infty$ при $t \to -\infty$. Поэтому
-	\begin{equation*}
-		\begin{aligned}
-			& \alpha(p) = \varnothing.
-		\end{aligned}
-	\end{equation*}
-	
-	Таким образом, предельные множества имеют вид:
-	\begin{equation*}
-		\begin{aligned}
-			& \omega(p) =
-			\begin{cases}
-				\{(0, 0)\}, & \text{если } 0 < r_0 < 1, \\
-				\{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}, & \text{если } r_0 \geq 1.
-			\end{cases}
-		\end{aligned}
-	\end{equation*}
-	
-	\begin{equation*}
-		\begin{aligned}
-			& \alpha(p) =
-			\begin{cases}
-				\{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}, & \text{если } 0 < r_0 \leq 2, \\
-				\varnothing, & \text{если } r_0 > 2.
-			\end{cases}
-		\end{aligned}
-	\end{equation*}
-	
+
+- Если $p=(0,0)$ или $0 < r_0 < 1$, то $\omega(p) = \{(0, 0)\}$.
+- Если $r_0 = 1$, то траектория лежит на окружности $r=1$, и
+\begin{equation*}
+\omega(p) = \{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}.
+\end{equation*}
+- Если $r_0 > 1$, то $r(t) \to 2$, а $\theta(t)$ пробегает все значения, поэтому
+\begin{equation*}
+\omega(p) = \{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}.
+\end{equation*}
+
+$\alpha$-предельное множество определено для $r_0\le2$ (для таких точек есть полное движение).
+
+- Если $p=(0,0)$, то $\alpha(p)=\{(0,0)\}$.
+- Если $0 < r_0 < 2$, то $r(t)\to1$ при $t\to-\infty$, поэтому
+\begin{equation*}
+\alpha(p) = \{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}.
+\end{equation*}
+- Если $r_0=2$, то траектория лежит на окружности $r=2$, и
+\begin{equation*}
+\alpha(p) = \{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}.
+\end{equation*}
+- Если $r_0 > 2$, то полного движения нет (решение уходит на бесконечность за конечное время при $t<0$), и $\alpha(p)$ не определено.
+
+Таким образом,
+\begin{equation*}
+\omega(p) =
+\begin{cases}
+\{(0, 0)\}, & \text{если } 0 \le r_0 < 1, \\
+\{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}, & \text{если } r_0 = 1, \\
+\{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}, & \text{если } r_0 > 1.
+\end{cases}
+\end{equation*}
+
+\begin{equation*}
+\alpha(p) =
+\begin{cases}
+\{(0, 0)\}, & \text{если } r_0 = 0, \\
+\{ (r, \theta) \mid r = 1, \theta \in \mathbb{R} \}, & \text{если } 0 < r_0 < 2, \\
+\{ (r, \theta) \mid r = 2, \theta \in \mathbb{R} \}, & \text{если } r_0 = 2, \\
+\text{не определено}, & \text{если } r_0 > 2.
+\end{cases}
+\end{equation*}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -7111,6 +7443,15 @@ Whitney~H. Regular families of curves.~I,~II~// Proc. Natl. Acad. Sci. USA. --- 
 
 \bibitem{Andronov1966}
 Качественная теория динамических систем второго порядка / А. А. Андронов, Е. А. Леонтович, И. И. Гордон, А. Г. Майер. — Москва : Наука, 1966. — 568 с.
+
+\bibitem{Birkhoff-1927}
+Birkhoff~G.\,D. Dynamical Systems. --- New York: Amer. Math. Soc., 1927. --- (Amer. Math. Soc. Colloq. Publ.; Vol.~9).
+
+\bibitem{Ladyzhenskaya-1987}
+Ладыженская~О.\,А. О нахождении минимальных глобальных аттракторов для уравнений Навье--Стокса и других уравнений с частными производными~// Успехи матем. наук. --- 1987. --- Т.~42, вып.~6. --- С.~25--60.
+
+\bibitem{Wiggins-2003}
+Wiggins~S. Introduction to Applied Nonlinear Dynamical Systems and Chaos. --- 2nd~ed. --- New York: Springer, 2003.
 
 \end{thebibliography}
 
