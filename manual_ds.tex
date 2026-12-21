@@ -233,7 +233,7 @@
 
 \chapter{Предварительные сведения из теории устойчивости}
 \label{ch:prelim-stability}
-
+\setlength{\emergencystretch}{2em}
 \section{Дифференциальные уравнения и дискретные системы. Существование и единственность решений}
 \label{sec:prelim-existence}
 
@@ -1045,7 +1045,7 @@ $(x_1(0),x_2(0))=(x_{10},x_{20})$, имеет вид
 
 %==================================================================================
 \section{Предельные множества и их свойства. Устойчивость по Лагранжу}
-
+\label{sec:intro-limit-sets}
 В этом разделе изучается поведение движений при неограниченном возрастании времени.
 Вводятся $\omega$- и $\alpha$-предельные множества точки и множества, а затем при условии асимптотической компактности доказываются их непустота, компактность, притяжение, инвариантность и связность.
 
@@ -1275,7 +1275,7 @@ $t_k=t(k,1/k)$, $p_k=p(k,1/k)$, а в сторону <<$\Leftarrow$>> следу
 
 \medskip
 \medskip
-\begin{remark}\label{rem:omega-point-case}
+\begin{remark}\label{rem:omega-minimal}
 Из доказанной равносильности получается описание наименьшего компакта, притягивающего $B$:
 
 Если множество $B\subset M$ асимптотически компактно, то $\omega(B)$ --- наименьший по включению компакт, притягивающий $B$:
@@ -1296,7 +1296,6 @@ $t_k=t(k,1/k)$, $p_k=p(k,1/k)$, а в сторону <<$\Leftarrow$>> следу
 Пусть множество $B\subset M$ асимптотически компактно. Тогда $\omega(B)$ инвариантно, то есть $\varphi^{s}\bigl(\omega(B)\bigr)=\omega(B)$ при всех $s\in\mathbb{T}$.
 \end{theorem}
 \begin{proof}
-\\
 \leavevmode\par
 \begin{enumerate}
 \item \textquotedblleft$\subset$\textquotedblright: Пусть $\varphi^{t_k}(p_k)$~--- $B$-асимптотическая последовательность и $q=\lim\limits_{k\to+\infty}\varphi^{t_k}(p_k)$ её предельная точка. Последовательность
@@ -2386,9 +2385,8 @@ $\varphi^{t_k+s}(p_k)=\varphi^{s}\bigl(\varphi^{t_k}(p_k)\bigr)$
 \begin{equation*}
 	\begin{aligned}
 		& \dot V(x_1,\ x_2) = a(x_1 - 1)x_2 + (b(x_1 - 1) + x_2)(x_1 - x_1^3 - \delta x_2) + b(x_1 - 1) - bx_2^2
-		=
-		-(\delta + b) x_2^2 + a(x_1 - 1)x_2 + x_1(1 - x_1)(1 + x_1)x_2
-		=\\
+		\\
+		&= -(\delta + b) x_2^2 + a(x_1 - 1)x_2 + x_1(1 - x_1)(1 + x_1)x_2\\
 		&=
 		-\delta x_2^2 - (1 - x_1)x_2(a - x_1(1 + x_1)).
 	\end{aligned}
@@ -3005,7 +3003,7 @@ $p_1 = \left (\frac{50}{103},\ \frac{28}{103} \right ), p_2 = \left (- \frac{50}
 %%%%% фазовый портрет %%%%%
 \begin{figure}[!h]
 	\centering
-	\includegraphics[width=0.55\linewidth]{images/task3_pp_new}
+	\includegraphics[width=0.53\linewidth]{images/task3_pp_new}
 	\caption{Фазовый портрет системы \eqref{eq:system_4-4} при $a = 1.62$, $b = 0.56$.
 		Начальные данные: $(x_1[0],\ x_2[0]) = (0.1,\ 0.1)$.}
 	\label{fig:phase_portrait}
@@ -3013,7 +3011,7 @@ $p_1 = \left (\frac{50}{103},\ \frac{28}{103} \right ), p_2 = \left (- \frac{50}
 %%%%% диаграмма для параметров %%%%%
 \begin{figure}[!h]
 	\centering
-	\includegraphics[width=0.55\linewidth]{images/task3_pd}
+	\includegraphics[width=0.53\linewidth]{images/task3_pd}
 	\caption{Диаграмма числа состояний равновесия системы \eqref{eq:system_4-4} в зависимости от параметров $a, b$.}
 	\label{fig:params_diagram}
 \end{figure}
@@ -3302,7 +3300,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_025}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=\frac{1}{4}$.}
@@ -3311,7 +3309,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_05}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=\frac{1}{2}$.}
@@ -3320,7 +3318,7 @@ $\Rightarrow (\pi k, \ 0)$, где $k \ \vdots \ 2$, --- устойчивые с
 
 
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 	\centering
 	\includegraphics[width=1\linewidth]{images/alpha_2}
 	\caption{Фазовый портрет системы \eqref{eq:system 3-4} при $\alpha=2$.}
@@ -4035,7 +4033,7 @@ w(t)=\frac1a+\Bigl(w_0-\frac1a\Bigr)e^{-2at}\ \ (a\ne0),\qquad w(t)=w_0+2t\ \ (a
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=1\linewidth]{lims (2)/images/3d23.pdf}
+	\includegraphics[width=1\linewidth]{images/3d23.pdf}
 	\caption{Фазовый портрет системы \eqref{eq:task2-3sys}.}
 			\label{fig:22pp}
 \end{figure}
@@ -4519,7 +4517,10 @@ J=\begin{pmatrix} 2x_1-x_2 & -x_1\\ 2x_1 & -1\end{pmatrix}
 Рассмотрим гетероклиническую орбиту, соединяющую седла $(-\pi, 0)$ и $(\pi, 0)$, для которой $x_2 \geqslant 0$. Обозначим ее за $\Gamma^+$ (также обозначим за $\Gamma^-$ соответствующую $x_2 \leqslant 0$ гетероклиническую орбиту).
 
 Берем $\forall p \in \Gamma^+$ и фиксируем для нее $\forall U(p)$.
-Вводим множество $S = \left\{ (x_1, x_2) \ | \ |x_2| < \Gamma^+, \ (x_1, x_2) \neq (0, \ 0) \right\}$.
+Вводим множество
+\[
+    S = \left\{ (x_1, x_2) \ | \ |x_2| < \Gamma^+, \ (x_1, x_2) \neq (0, \ 0) \right\}.
+\]
 
 Тогда, выпустив траекторию из $\forall q \in S \cap U(p)$, получим цикл. Значит, $U(p) \cap \gamma(q) \neq \varnothing$.
 
@@ -4536,7 +4537,7 @@ $\Rightarrow U(p) \cap \varphi^t (U(p)) \neq \varnothing$, $\Rightarrow$ $\Gamma
 \textbf{Решение задачи \ref{task28}}(\alarm{проверить})
 
 
-Пусть $f(t)= \cos t + \cos (\alpha t)$ периодична для $\alpha \in \mathbb{R}\textbackslash \mathbb{Q}$. Тогда $f(t) + f(t+\pi)$ тоже периодична с тем же периодом $T$. 
+Пусть $f(t)= \cos t + \cos (\alpha t)$ периодична для $\alpha \in \mathbb{R}\setminus \mathbb{Q}$. Тогда $f(t) + f(t+\pi)$ тоже периодична с тем же периодом $T$.
 \begin{align*}
 	f(t) + f(t+\pi) 
 	&= \cos t + \cos (\alpha t) + \cos (t+\pi) + \cos (\alpha (t+\pi)) \\
@@ -5899,7 +5900,7 @@ $$\dot V(x_1,x_2)=2x_1^3(x_2-x_1)+2x_2(-x_1^3)=-2x_1^4<0, x_1\neq0.$$
 Исследуя фазовый портрет системы, мы обнаруживаем, что существуют траектории, уходящие на бесконечность.
 
 
-Фазовый портрет приведён на рис.~\ref{fig:task5-3_pp}, код его построения --- в аппедиксе (листинг~\ref{listing:task5-3}).
+Фазовый портрет приведён на рис.~\ref{fig:task5-3_pp}. Код построения находится в функции \texttt{task5\_3} файла \texttt{python/figures.py}.
 
 \begin{figure}[!h]
 	\centering
@@ -5968,9 +5969,10 @@ $$
 $$
 x_1(t) = x_1(0)e^{-\frac{t}2}\cos{\frac{\sqrt{11}}{2}t} + \frac{2x_2(0)-x_1(0)-10}{\sqrt{11}}e^{\frac{-t}{2}}\sin{\frac{\sqrt{11}}{2}t},
 $$
-$$
-x_2(t) = \frac{x_1(0)}{2}e^{-\frac{t}{2}}\left(\cos{\frac{\sqrt{11}}{2}t}-\sqrt{11}\sin{\frac{\sqrt{11}}{2}t}\right)+\frac{x_2(0)-\frac{x_1(0)}{2}-5}{\sqrt{11}}e^{-\frac{t}{2}}\left(\sqrt{11}\cos{\frac{\sqrt{11}}{2}t+\sin{\frac{\sqrt{11}}{2}}t}\right) + 5
-$$
+\begin{multline*}
+x_2(t) = \frac{x_1(0)}{2}e^{-\frac{t}{2}}\left(\cos{\frac{\sqrt{11}}{2}t}-\sqrt{11}\sin{\frac{\sqrt{11}}{2}t}\right)\\
+{}+\frac{x_2(0)-\frac{x_1(0)}{2}-5}{\sqrt{11}}e^{-\frac{t}{2}}\left(\sqrt{11}\cos{\frac{\sqrt{11}}{2}t+\sin{\frac{\sqrt{11}}{2}}t}\right) + 5
+\end{multline*}
 
 2. Решение в области $B= \{(x_1,x_2)\in\mathbb{R}^2 |-1 < x_1 \leq 0\}$. Система примет вид:
 
@@ -6033,7 +6035,7 @@ x_2(t) = C_1(4+\sqrt{13})e^{(-4+\sqrt{13})t}+C_2(4-\sqrt{13})e^{(-4-\sqrt{13})t}
 $$
 где
 $$
-CС_1 = \frac{x_2(0)-(4-\sqrt{13})x_1(0)}{2\sqrt{13}} , C_2 = \frac{(4+\sqrt{13})x_1(0)-x_2(0)}{2\sqrt{13}}
+C_1 = \frac{x_2(0)-(4-\sqrt{13})x_1(0)}{2\sqrt{13}} , C_2 = \frac{(4+\sqrt{13})x_1(0)-x_2(0)}{2\sqrt{13}}
 $$
 Решение исходной системы:
 $$
@@ -6098,9 +6100,10 @@ $$
 x_2 = \frac{-3(4-\sqrt{13})x_1(0)+3x_2(0)}{8\sqrt{13}-26}e^{(-4+\sqrt{13})t} + \frac{3(4+\sqrt{13})x_1(0)-3x_2(0)}{8\sqrt{13}+26}e^{(-4-\sqrt{13})t}
 $$
 
-$$
-x_2 - (4-\sqrt{13})x_1 = \frac{3(x_2(0) - (4-\sqrt{13})x_1(0))-(4-\sqrt{13})^2(x_2(0) - (4-\sqrt{13})x_1(0))}{8\sqrt{13}-26}e ^{(-4-\sqrt{13})t} \geq 0.
-$$
+\begin{multline*}
+x_2 - (4-\sqrt{13})x_1\\
+{}= \frac{3(x_2(0) - (4-\sqrt{13})x_1(0))-(4-\sqrt{13})^2(x_2(0) - (4-\sqrt{13})x_1(0))}{8\sqrt{13}-26}e ^{(-4-\sqrt{13})t} \geq 0.
+\end{multline*}
 $$
 x_1 \geq \frac{x_2(0)-(4-\sqrt{13})x_1(0)}{2\sqrt{13}}e^{(-4-\sqrt{13})t}+\frac{(4+\sqrt{13})x_1(0)-x_2(0)}{2\sqrt{13}}e ^{(-4-\sqrt{13})t} = x_1(0)e ^{(-4-\sqrt{13})t} >0.
 $$
@@ -6347,7 +6350,7 @@ $
 \begin{figure}
 	\centering
 	\includegraphics[width=\linewidth]{images/Aizerman_pp}
-	\caption{Моделирование системы \ref{contr_system} при различных начальных данных: $A(-6.5, -12.8, -6.12)$, $B(-10, -10, -2)$, $С(-8, -9.92, -1)$, $D(1, 3, 2)$.}
+	\caption{Моделирование системы \ref{contr_system} при различных начальных данных: $A(-6.5, -12.8, -6.12)$, $B(-10, -10, -2)$, $C(-8, -9.92, -1)$, $D(1, 3, 2)$.}
 	\label{fig:system_modeling}
 \end{figure}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -6394,7 +6397,7 @@ Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
 
 \begin{figure}[h]
 	\centering
-	\includegraphics[width=\linewidth]{images/21final}
+	\includegraphics[width=\linewidth]{images/17plot}
 	\caption{Фазовый портрет системы.}
 	\label{fig:21}
 \end{figure}
@@ -6614,14 +6617,14 @@ Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
 		\includegraphics[width=0.3 \textwidth]{images/37drawing-4}
 	\end{figure}
 	При $-1 < \alpha < 0, \mu >0$, $\dot{x} = \mu^2\alpha x + 2\mu x^3 - x^5$.\\
-	\begin{equation*}
+	{\small\begin{equation*}
 		\begin{aligned}
 			\begin{cases}
 				\dot{x} >0, x\in(-\infty, -\sqrt{\mu(1 + \sqrt{1 + \alpha})}) \cup (-\sqrt{\mu(1 - \sqrt{1 + \alpha})}, 0) \cup(\sqrt{\mu(1 - \sqrt{1 + \alpha})}, \sqrt{\mu(1 + \sqrt{1 + \alpha})})\\
 				\dot{x} < 0, x \in (-\sqrt{\mu(1 + \sqrt{1 + \alpha})}, -\sqrt{\mu(1 - \sqrt{1 + \alpha})}) \cup (0, \sqrt{\mu(1 - \sqrt{1 + \alpha})}) \cup({\sqrt{\mu(1 +\sqrt{1 + \alpha})}}, +\infty )
 			\end{cases}
 		\end{aligned}
-	\end{equation*}
+	\end{equation*}}
 	Пять состояний равновесия:
 	$\{0, \pm\sqrt{\mu(1 + \sqrt{1 + \alpha})},\pm\sqrt{\mu(1 - \sqrt{1 + \alpha})} \}$.\\
 	Фазовый портрет представлен на Рис.5
@@ -7298,6 +7301,36 @@ $$
 
 \section{Листинги}
 
+\begingroup
+\lstset{
+  basicstyle=\small\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false
+}
+% В pdfLaTeX пакет listings обрабатывает кириллицу через команды T2A.
+\ifPDFTeX
+  \lstset{literate=
+    {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+    {Е}{{\CYRE}}1 {Ё}{{\CYRYO}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1
+    {Й}{{\CYRISHRT}}1 {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1
+    {О}{{\CYRO}}1 {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1
+    {У}{{\CYRU}}1 {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1
+    {Ш}{{\CYRSH}}1 {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1
+    {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+    {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+    {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1
+    {й}{{\cyrishrt}}1 {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1
+    {о}{{\cyro}}1 {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+    {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1
+    {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1
+    {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+  }
+\fi
+
 \begin{lstlisting}[caption={Построение фазового портрета на рис.~\ref{fig:Lotka-Volterra} из задачи ~\ref{task7-2}}, label=listing:Lotka-Volterra]
 	import numpy as np
 	import matplotlib.pyplot as plt
@@ -7714,7 +7747,7 @@ $$
     
     
     \lstinputlisting[language=Python, caption={Построение фазового портрета на рис.~\ref{fig:61-1 mu=-0.5}--\ref{fig:61-1 mu=0.5}.}, label = listing:task61-1]{python/AH1phase_portrait.py}
-    
+\endgroup
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Список литературы
