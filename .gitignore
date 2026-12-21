@@ -12,7 +12,6 @@
 *.bbl
 *.blg
 *.xdv
-/manual_ds.pdf
 
 # Python bytecode
 __pycache__/
