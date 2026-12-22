@@ -57,7 +57,7 @@ def _save(portrait, name, xlabel, ylabel, title, axis):
     portrait.ax.set_ylim(axis[2], axis[3])
     portrait.ax.set_aspect("equal", adjustable="box")
     portrait.fig.tight_layout()
-    path = os.path.join(OUT, "hopf_" + name)
+    path = os.path.join(OUT, name)
     portrait.fig.savefig(path, dpi=140)
     plt.close(portrait.fig)
     print("saved", path)
