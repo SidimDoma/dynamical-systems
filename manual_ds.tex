@@ -2071,8 +2071,448 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 \section{Рекуррентные движения. Теоремы Биркгофа}
 \label{sec:intro-recurrent-birkhoff}
 
+\subsection*{Рекуррентные движения}
+
+В этом разделе вводится понятие рекуррентного движения, которое занимает промежуточное положение между периодическими движениями и движениями, устойчивыми по Пуассону. Затем рассматриваются минимальные множества и доказываются две теоремы Биркгофа, устанавливающие связь между рекуррентными движениями и минимальными множествами.
+
+Пусть $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС.
+
+\begin{definition}\label{def:recurrent}
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{рекуррентными (по Биркгофу)},
+если для любого $\varepsilon >0$ существует $T(\varepsilon) \in \mathbb{T}\cap \mathbb{R}_{>0}$ такой,
+что любой кусок траектории этого движения временной длины $T(\varepsilon)$
+аппроксимирует всю траекторию $\gamma(p)$ с точностью до $\varepsilon$, т.е.
+\begin{equation}\label{eq:recurrent}
+    \begin{aligned}
+        & \forall \varepsilon>0\ \exists T(\varepsilon) \in \mathbb{T} \cap \mathbb{R}_{>0}, \ \forall t_0 \in \mathbb{T}:\\
+        & \gamma(p) \subset U_{\varepsilon}(\varphi^{[t_0,t_0 + T(\varepsilon)]\cap \mathbb{T}}(p))\\
+        & = \{q\in M \mid \exists s\in [t_0,t_0 + T(\varepsilon)]\cap \mathbb{T}: \rho(\varphi^{s}(p),q)<\varepsilon\}.
+    \end{aligned}
+\end{equation}
+\end{definition}
+
+\textbf{Обозначение:} ${\rm Rec}(\varphi^t)$ --- множество всех рекуррентных движений ДС.
+
+\textbf{Примеры:}
+\begin{itemize}
+    \item состояния равновесия
+    \item $T$-периодические движения (движение на периоде $T$ точно аппроксимирует всю траекторию $\gamma(p)$, т.е. $\forall \varepsilon >0 : T(\varepsilon) = T$)
+\end{itemize}
+
+\noindent\textbf{\textcolor{thmcolor}{Утверждение.}} {\itshape Если движение $\varphi^{(\cdot)}(p)$ рекуррентно, то оно положительно устойчиво по Пуассону: ${\rm Rec}(\varphi^t) \subset P^+(\varphi^t)$.}
+\begin{proof}
+Из рекуррентности $\forall \varepsilon >0 \exists T(\varepsilon) \in \mathbb{T} \cap \mathbb{R}_{>0}: \forall t_0 \in \mathbb{T} \cap \mathbb{R}_{\ge 0} : \exists s\in [t_0,t_0 + T(\varepsilon)]\cap \mathbb{T} : \rho(p,\varphi^s (p))<\varepsilon$ ($p\in\gamma(p)$).
+
+Момент времени $t_0 \in \mathbb{T}\cap \mathbb{R}_{\ge 0}$ можно выбрать сколь угодно большим и условие $\rho(p,\varphi^s (p))<\varepsilon$ означает, что в момент времени $s\ge t_0$ попадаем в $\varepsilon$-окрестность (рис.~\ref{fig:rec-poisson}).
+\end{proof}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/rec_poisson_ball}
+    \caption{К доказательству включения ${\rm Rec}(\varphi^t)\subset P^+(\varphi^t)$: в момент времени $s\ge t_0$ движение попадает в $\varepsilon$-окрестность $B_\varepsilon(p)$ точки $p$.}
+    \label{fig:rec-poisson}
+\end{figure}
+
+Итого: ${\rm Per}(\varphi^t) \subset {\rm Rec}(\varphi^t) \subset P^+(\varphi^t) \subset NW(\varphi^t)$,
+где ${\rm Per}(\varphi^t)$ --- множество всех периодических траекторий.
+
+\subsection*{Минимальные множества}
+
+Для формулировки теорем Биркгофа понадобится понятие минимального множества. Оно обобщает такие простейшие замкнутые инвариантные множества, как состояния равновесия и периодические траектории.
+
+Пусть $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС.
+
+\begin{definition}\label{def:minimal}
+Множество $N \subset M$, $N \ne \varnothing$, называется \textbf{минимальным} относительно динамической системы,
+если $N$ замкнуто и инвариантно и не существует собственного подмножества $N$ с такими же свойствами.
+\end{definition}
+
+\textbf{Примеры:}
+\begin{itemize}
+    \item состояния равновесия
+    \item периодические траектории
+\end{itemize}
+
+\begin{lemma}[Критерий минимальности]\label{lem:minimal-criterion}
+Минимальность множества $Z\subset M$ относительно динамической системы
+для непустого $Z$ в обратимой системе равносильна условию $\overline{\gamma(p)}=Z$ для всех $p\in Z$.
+\end{lemma}
+\begin{proof}
+a) Доказательство необходимости. Пусть $Z$ - минимальное множество.
+
+Методом <<от противного>>, допустим, что $\exists p_0 \in Z : \overline{\gamma(p_0)} \subsetneqq Z$,
+тогда $\overline{\gamma(p_0)} \ne \varnothing$, кроме того, инвариантно и замкнуто,
+что приводит к противоречию, так как $\overline{\gamma(p_0)}$ - собственное подмножество $Z$, но $Z$ - минимально.
+
+b) Доказательство достаточности. Пусть $Z\subset M: \overline{\gamma(p)} = Z, \forall p\in Z$.
+
+Методом <<от противного>> допустим, что $\exists Z' \subsetneqq Z$, $Z' \ne \varnothing$ --- инвариантно и замкнуто. Тогда $\forall p \in Z': \gamma(p) \subset \overline{\gamma(p)} \subset Z'$ (т.к. $Z'$ замкнуто и инвариантно).
+
+А тогда $Z \subset Z' \subset Z$ т.е. $Z' = Z$.
+\end{proof}
+
+\begin{theorem}[первая теорема Биркгофа]\label{thm:birkhoff-1}
+Каждое движение обратимой динамической системы,
+траектория которого лежит в компактном и минимальном множестве, рекуррентно.
+\end{theorem}
+\begin{proof}
+Проведём доказательство методом <<от противного>>.
+
+Пусть $t \mapsto \varphi^t(p)$ - нерекуррентное движение, траектория которого лежит в компактном минимальном множестве $Z$,
+т.е. $\exists \varepsilon >0 :\forall T_n \in \mathbb{T} \cap \mathbb{R}_{>0}, T_n \to \infty$ выполнено $\exists t_n,t_n' \in\mathbb{T}: \forall \tau \in [0,T_n] \cap \mathbb{T}.$ $\rho(\varphi^{t_n}(p),\varphi^{t_n' + \tau}(p)) \ge \varepsilon.$ Отметим условие $(*)$.
+
+Так как $Z$ - компакт, то $\exists \{t_{n_k}\}_{k=1}^{\infty}, \{t_{n_k}'\}_{k=1}^{\infty}$ и пара соответствующих предельных точек $p_1,p_2$ таких, что $\lim\limits_{k\to\infty}{\varphi^{t_{n_k}}(p)} = p_1$ и $\lim\limits_{k\to\infty}{\varphi^{t_{n_k}'}(p)} = p_2$.
+Исходя из условия $(*)$ получаем, что $\rho(p_1,\varphi^{\tau}(p_2)) \ge \varepsilon\  \forall \tau \in \mathbb{T}\cap \mathbb{R}_{\ge 0}$, обозначим $(**)$.
+Далее, используем лемму~\ref{lem:omega-intersection} для точки $p_2$:
+$\omega(p_2) \subset \overline{\gamma(p_2)} = Z$, отметим это $(***)$.
+При этом:
+\begin{itemize}
+    \item $\omega(p_2) \ne \varnothing$
+    \item инвариантно и замкнуто
+    \item $p_1 \not\in \omega(p_2)$.
+\end{itemize}
+Это следует из того, что
+${\rm dist}(p_1,\overline{\gamma^{+}(p_2)}) = {\rm dist}(p_1 ,\gamma^{+}(p_2)) \ge \varepsilon >0$
+а с учетом $(***)$ получаем ${\rm dist}(p_1,\omega(p_2)) \ge \varepsilon$, тогда $p_1 \not\in \omega(p_2)$.
+
+Таким образом получаем, что $\omega(p_2) \subset Z$ --- собственное инвариантное множество, и приходим к противоречию!
+\end{proof}
+
+\noindent\textbf{\textcolor{thmcolor}{Следствие.}} {\itshape Пусть движение $t\mapsto \varphi^t(p)$ положительно устойчиво по Лагранжу.
+Тогда $\omega(p)$ содержит рекуррентную траекторию.}
+
+Обоснуем этот факт.
+
+Из положительной устойчивости следует,
+что $\omega(p) \ne \varnothing$, а также компактно и инвариантно.
+В обратимой системе непустое компактное инвариантное множество $\omega(p)$ содержит минимальное множество $N$. Действительно, пересечение любой убывающей по включению цепочки его непустых замкнутых инвариантных подмножеств непусто по компактности, замкнуто и инвариантно. Существование $N$ следует из леммы Цорна. По теореме~\ref{thm:birkhoff-1} каждое движение в $N$ рекуррентно.
+
+\begin{theorem}[вторая теорема Биркгофа]\label{thm:birkhoff-2}
+Пусть $(M,\rho)$ --- полное пространство.
+Тогда для любого рекуррентного движения $t\mapsto \varphi^t(p)$ множество $\overline{\gamma(p)}$ --- компактное и минимальное.
+\end{theorem}
+\begin{proof}
+a) Докажем компактность.
+Пусть $\varepsilon>0$ - произвольная константа. Движение $t\mapsto \varphi^t(p)$ рекуррентно, тогда $\exists T = T(\frac{\varepsilon}{2}) \in \mathbb{T} \cap \mathbb{R}_{>0}$ такой момент времени, что дуга $\varphi^{[0,T]\cap \mathbb{T}}(p)$ (рис.~\ref{fig:birkhoff-arc}) аппроксимирует траекторию $\gamma(p)$ c точностью до $\frac{\varepsilon}{2}$, т.е. $\forall t \in \mathbb{T}$ имеем ${\rm dist}(\varphi^t(p),\varphi^{[0,T]\cap \mathbb{T}}(p))<\frac{\varepsilon}{2}$. $\varphi^{[0,T]\cap \mathbb{T}}(p)$ - компакт.
+
+Значит существует конечная $\frac{\varepsilon}{2}$-сеть. Т.е. существует $\sigma := \{p^{(1)},...,p^{(N)}\}$: $\forall q\in \varphi^{[0,T]\cap \mathbb{T}}(p) \ \exists p^{(i)}\in\sigma : \ \rho(p^{(i)},q) < \frac{\varepsilon}{2}$.
+
+Дугу и конечную сеть можно выбрать с точностью $\varepsilon/3$ вместо $\varepsilon/2$. Тогда для всякой точки из $\overline{\gamma(p)}$ сначала выбираем точку траектории на расстоянии меньше $\varepsilon/3$, затем точку дуги и точку сети с той же точностью. По неравенству треугольника получается конечная $\varepsilon$-сеть для $\overline{\gamma(p)}$. Следовательно, это множество вполне ограничено и компактно в силу полноты.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\linewidth]{images/birkhoff_arc}
+    \caption{Дуга $\varphi^{[0,T]\cap\mathbb{T}}(p)$ траектории от точки $p$ до точки $\varphi^T(p)$.}
+    \label{fig:birkhoff-arc}
+\end{figure}
+
+b) Покажем, что $N := \overline{\gamma(p)}$ - минимально. Доказывать будем методом <<от противного>>.
+
+$\exists Z \subset N$ - инвариантное, замкнутое, собственное, непустое при этом $p\not\in Z$. Иначе, $\gamma(p)\subset Z$ и $\overline{\gamma(p)} \subset Z$ - замкнутое.
+Значит, $N\subset Z\subset N$ т.е. $N = Z$, таким образом, мы пришли к противоречию.
+Так как $p \not\in Z$ и $Z$ - замкнутое.
+Значит, ${\rm dist}(p,Z)=: \alpha>0.$
+
+Пусть $\varepsilon >0$ такое, что $\varepsilon <\frac{\alpha}{2}$.
+Рассмотрим $T = T(\frac{\varepsilon}{2})$ - число из определения рекуррентности (рис.~\ref{fig:birkhoff-minimal}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/birkhoff_minimal}
+    \caption{К доказательству минимальности в теореме~\ref{thm:birkhoff-2}: замкнутое инвариантное множество $Z$, точка $q\in Z$, точка $p$ на расстоянии $\alpha>0$ от $Z$ и дуга $\varphi^{[t_1,t_1+T(\varepsilon/2)]}(p)$.}
+    \label{fig:birkhoff-minimal}
+\end{figure}
+
+$\varphi^{(\cdot)}(\cdot)$ - непрерывное, если $\mathbb{T} = \mathbb{R}$ или $\varphi^t(\cdot)$ - непрерывное, если $\mathbb{T} = \mathbb{Z}$ для $\forall t\in \mathbb{Z}$.
+Тогда $\exists\delta >0$: $\forall q,q' \in N: \rho(q,q') <\delta$ влечёт $\rho(\varphi^t(q),\varphi^t(q')) <\varepsilon\ \forall t\in [0,T(\frac{\varepsilon}{2})]\cap \mathbb{T}$.
+
+Пусть $q \in Z$ - произвольная точка. $q\in\overline{\gamma(p)}$ влечет $\exists t_1 \in \mathbb{T}: \rho(q,\underbrace{\varphi^{t_1}(p)}_{=:q'})<\delta$.
+Получаем, что $\rho(\varphi^t(q),\varphi^{t+t_1}(p)) < \varepsilon \ \forall t\in  [0,T(\frac{\varepsilon}{2})]\cap \mathbb{T}$.
+
+Точка $q\in Z$, тогда $(\varphi^t(q)\in Z)$ и
+\[
+    \varphi^{t+t_1}(p) \in \varphi^{[t_1,t_1 + T(\frac{\varepsilon}{2})]\cap \mathbb{T}}(p),
+    \quad
+    \forall t\in  [0,T(\tfrac{\varepsilon}{2})]\cap \mathbb{T}.
+\]
+
+Для каждой точки $y$ этой дуги есть точка $z\in Z$ с $\rho(y,z)<\varepsilon$, поэтому $\rho(p,y)\ge\operatorname{dist}(p,Z)-\rho(y,z)>\alpha-\varepsilon$. Значит, расстояние от $p$ до дуги не меньше $\alpha-\varepsilon>\varepsilon/2$, что противоречит определению рекуррентности.
+
+\end{proof}
+
+\begin{remark}[к пункту a)]\label{rem:birkhoff-2-compact}
+В доказательстве компактности построена конечная $\varepsilon$-сеть множества $\overline{\gamma(p)}$ для произвольного $\varepsilon>0$, то есть $\overline{\gamma(p)}$ вполне ограничено.
+
+Пространство $(M,\rho)$ полное по условию теоремы, а $\overline{\gamma(p)}$ замкнуто в $M$, значит само полно.
+
+В полном метрическом пространстве замкнутое вполне ограниченное множество компактно. Поэтому $\overline{\gamma(p)}$ --- компакт.
+\end{remark}
+
+\begin{example}\label{ex:torus-recurrent}
+Рассмотрим дифференциальное уравнение на $T^2$:
+\begin{equation}\label{eq:torus-sigma}
+    \begin{aligned}
+        & \dot\theta_1 =\sigma(\theta_1,\theta_2),\\
+        & \dot\theta_2 =\sigma(\theta_1,\theta_2)\, \omega.
+    \end{aligned}
+\end{equation}
+где $T^2 = \{(\theta_1,\theta_2) \ ({\rm mod}\ 2\pi)\}$,
+а $\sigma(\theta_1,\theta_2)$ --- $2\pi$-периодические
+по $\theta_1$ и $\theta_2$ функции, неотрицательные и непрерывные,
+и $\omega>0$ --- иррациональное число.
+
+a) Пусть $\sigma(\theta_1,\theta_2) \equiv 1$, тогда
+\[
+    \begin{aligned}
+        & \dot\theta_1 = 1,\\
+        & \dot\theta_2 = \omega.
+    \end{aligned}
+\]
+На рисунке~\ref{fig:torus-dense} $\forall p \in T^2: \overline{\gamma(p)} = T^2 = M$, т.е. любая траектория всюду плотна. Критерий минимальности: $M = T^2$ --- минимальное множество.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/torus_dense}
+    \caption{Траектория системы~\eqref{eq:torus-sigma} при $\sigma\equiv1$ на развёртке тора $T^2$ (квадрат $[0,2\pi]\times[0,2\pi]$ с отождествлёнными противоположными сторонами).}
+    \label{fig:torus-dense}
+\end{figure}
+
+b) Пусть $\sigma(\theta_1,\theta_2) = 2 - \cos(\theta_1 - \theta_{10}) - \cos(\theta_2 - \theta_{20}),$ где $(\theta_{10},\theta_{20}) =: p_0$ - постоянная точка. $\sigma(\theta_1,\theta_2) \ge 0$, а $0 \le \theta_{10} < 2\pi$, $0 \le \theta_{20} <2\pi$. Значит, $\sigma(\theta_{10},\theta_{20}) = 0$.
+
+Вне орбиты, проходящей через $p_0$ в системе с $\sigma\equiv1$, траектории сохраняются как множества: меняется только скорость. Орбита через $p_0$ распадается на состояние равновесия и две траектории, каждая из которых стремится к $p_0$ в одном направлении времени. Для точек вне исходной орбиты через $p_0$ обе полутраектории плотны на торе, поэтому эти движения устойчивы по Пуассону. Они не рекуррентны: по второй теореме Биркгофа замыкание рекуррентной траектории на компактном торе было бы минимальным, однако тор содержит собственное минимальное множество $\{p_0\}$ (рис.~\ref{fig:torus-equilibrium}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/torus_equilibrium}
+    \caption{Траектории системы~\eqref{eq:torus-sigma} при $\sigma(\theta_1,\theta_2) = 2 - \cos(\theta_1 - \theta_{10}) - \cos(\theta_2 - \theta_{20})$ на развёртке тора $T^2$; $p_0$ --- состояние равновесия.}
+    \label{fig:torus-equilibrium}
+\end{figure}
+\end{example}
+
 \section{Почти-периодические движения}
 \label{sec:intro-almost-periodic}
+
+\subsection*{Почти периодические системы}
+
+Рассмотрим теперь почти периодические движения, которые обобщают периодические, и выясним, как они связаны с рекуррентными.
+
+Пусть $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС,  причем система обратимая,
+т.e $\mathbb{T} \in\{\mathbb{R}, \mathbb{Z}\}$.
+
+\begin{definition}\label{def:almost-periodic}
+\leavevmode
+\begin{enumerate}[a)]
+    \item Множество ${S} \subset \mathbb{T}$ называется \textbf{относительно плотным} в $\mathbb{T}$, если существует число $L \in \mathbb{T} \cap \mathbb{R}_{>0}$ : $(a, a+L) \cap  {S} \neq \emptyset \quad \forall a \in \mathbb{T}$.
+    \item Движение $t \mapsto \varphi^t(p)$ динамической системы называется \textbf{почти периодическим}, если для любого $\varepsilon>0$ существует относительно плотное множество ${S}={S}(\varepsilon)=\{\tau(\varepsilon)\}$ такое, что
+    \[
+    \rho\left(\varphi^t(p), \varphi^{t+\tau(\varepsilon)}(p)\right)<\varepsilon \quad \forall t \in \mathbb{T}, \forall \tau(\varepsilon) \in {S}(\varepsilon) .
+    \]
+    Числа $\tau(\varepsilon)$ из ${S}(\varepsilon)$ называются \textbf{$\boldsymbol{\varepsilon}$-почти периодами}.
+\end{enumerate}
+\end{definition}
+
+Очевидный пример:
+\begin{itemize}
+    \item периодические движения
+\end{itemize}
+
+\noindent\textbf{\textcolor{thmcolor}{Утверждение.}} {\itshape Всякое $T$-периодическое движение почти периодично.}
+\begin{proof}
+Пусть $t \mapsto \varphi^t(p)$ --- $T$-периодическое движение
+\[
+\varphi^t(p)=\varphi^{t+T}(p) \quad \forall t \in \mathbb{T} .
+\]
+Тогда $ {S}:=\{k T\}_{k \in \mathbb{Z}}$ --- относительно плотно в $\mathbb{T}$ (рис.~\ref{fig:rel-dense}).
+
+Достаточно выбрать $L>T$ и $ {S}=:  {S}(\varepsilon)$ :
+\[
+\forall \varepsilon>0~~ \rho\left(\varphi^t(p), \varphi^{t+\tau(\varepsilon)}(p)\right)=\rho\left(\varphi^t(p), \varphi^{t+k T}(p)\right)=0<\varepsilon,
+\]
+где $t \in \mathbb{T}$ и $k T \in  {S}$ --- произвольны.
+\end{proof}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/rel_dense}
+    \caption{Относительная плотность множества $S$.}
+    \label{fig:rel-dense}
+\end{figure}
+
+\begin{definition}\label{def:property-S}
+Движение $t \mapsto \varphi^t(p)$ системы обладает \textbf{свойством (S)}, если
+\[
+\forall \varepsilon>0~ \exists \delta=\delta(\varepsilon)>0 ~\forall t_1, t_2 \in \mathbb{T}:
+\]
+\[
+\rho\left(\varphi^{t_1}(p), \varphi^{t_2}(p)\right)<\delta \Rightarrow \rho\left(\varphi^{t_1+t}(p), \varphi^{t_2+t}(p)\right)<\varepsilon \quad \forall t \in \mathbb{T} .
+\]
+\end{definition}
+
+\begin{remark}\label{rem:property-S}
+Свойство $(S)$ можно интерпретировать как двустороннюю устойчивость по Ляпунову относительно множества точек траектории $\gamma(p)$ и притом равномерно по этой траектории (рис.~\ref{fig:property-S-tube}).
+\end{remark}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/rec_property_s_tube.pdf}
+    \caption{Устойчивость по Ляпунову: решение $x(t,t_0,y_0)$ с начальным условием из $\delta$-окрестности точки $x_0$ остаётся в $\varepsilon$-трубке вокруг решения $x(t,t_0,x_0)$.}
+    \label{fig:property-S-tube}
+\end{figure}
+
+\begin{theorem}\label{thm:ap-rec}
+Всякое почти периодическое движение рекуррентно.
+\end{theorem}
+\begin{proof}
+Пусть $t \mapsto \varphi^t(p)$ --- почти периодическое движение.
+
+$\forall \varepsilon>0$
+Положим $T(\varepsilon):=L(\varepsilon)$, где $L(\varepsilon)$ --- число из определения почти периодичности.
+
+$\forall t_0 \in \mathbb{T}$ существует $\tau(\varepsilon) \in\left(t_0-t, t_0-t+T(\varepsilon)\right)$ такое, что:
+$\rho\left(\varphi^t(p),\varphi^{t+\tau(\varepsilon)}(p)\right)<\varepsilon$.
+
+Следовательно, существует $s:=t+\tau(\varepsilon)$ такое, что $t_0<s<t_0+T(\varepsilon)$ и $\rho\left(\varphi^t(p), \varphi^s(p)\right)<\varepsilon$. Момент $t$ --- произвольный, следовательно,
+\[
+\gamma(p) \subset U_{\varepsilon}\left(\varphi^{\left[t_0, t_0+T(\varepsilon)\right] \cap \mathbb{T}}(p)\right),
+\]
+т. е. движение $t \mapsto \varphi^t(p)$ рекуррентно.
+\end{proof}
+
+\begin{remark}\label{rem:rec-ap}
+Рекуррентность $\nRightarrow$ почти периодичность.
+
+Рекуррентность + свойство $(S)$ $\Rightarrow$ почти периодичность.
+\end{remark}
+
+\begin{theorem}\label{thm:ap-S}
+Пусть $(M, \rho)$ --- полное метрическое пространство. Тогда всякое почти периодическое движение обладает свойством $(S)$.
+\end{theorem}
+\begin{proof}
+Пусть $\varepsilon>0$ --- произвольное. Для $\frac{\varepsilon}{3}$ выбираем $L\left(\frac{\varepsilon}{3}\right)>0$ (из определения почти периодичности). Движение $t \mapsto \varphi^t(p)$ почти периодично. Следовательно, оно рекуррентно и по второй теореме Биркгофа $\overline{\gamma(p)}$ --- компактное и минимальное.
+Функция $\varphi^{(\cdot)}(\cdot)$ непрерывна, следовательно, для $\frac{\varepsilon}{6}>0$ имеем $L\left(\frac{\varepsilon}{3}\right)>0$ и для любого $q \in \overline{\gamma(p)}$ существует $\delta=\delta(\varepsilon, q)>0$ :
+\begin{equation}\label{eq:ap-S-i}
+\forall q^{\prime} \in \overline{\gamma(p)}~~\rho\left(q, q^{\prime}\right)<\delta \Rightarrow \rho\left(\varphi^s(q), \varphi^s\left(q^{\prime}\right)\right)<\frac{\varepsilon}{6}, ~~\forall s \in\left[0, L\left(\frac{\varepsilon}{3}\right)\right] \cap \mathbb{T} . \tag{i}
+\end{equation}
+Пусть $\left\{B_{\frac{\delta{(\varepsilon, q)}}{2}}(q)\right\}_{q \in \overline{\gamma(p)}}$ --- открытое покрытие $\overline{\gamma(p)}$.
+($B_{\frac{\delta(\varepsilon, q)}{2}}(q)$ --- открытый шар с центром в точке $q$ и радиусом $\frac{\delta(\varepsilon, q)}{2}$.)
+
+Тогда, так как $\overline{\gamma(p)}$ --- компакт, существует конечное подпокрытие $\left\{B_{\frac{\delta\left(\varepsilon, q_i\right)}{2}}\left(q_i\right)\right\}_{i=1}^N$, где $q_1, \ldots, q_N \in \overline{\gamma(p)}$.
+
+Положим $\delta(\varepsilon):=\min _{i=1, \ldots, N} \frac{\delta\left(\varepsilon, q_i\right)}{2}>0$. Тогда для любых $q, q^{\prime} \in$ $\overline{\gamma(p)}$ таких, что $\rho\left(q, q^{\prime}\right)<\delta(\varepsilon)$, существует $i_0\in\{1,\ldots,N\}$ такое, что $\rho(q,q_{i_0})<\delta(\varepsilon,q_{i_0})/2$. По неравенству треугольника
+\[
+  \rho(q',q_{i_0}) < \delta(\varepsilon)+\delta(\varepsilon,q_{i_0})/2
+  \le \delta(\varepsilon,q_{i_0}).
+\]
+
+Тогда из свойства (i) вытекает
+\[
+\begin{aligned}
+& \rho\left(\varphi^s(q), \varphi^s\left(q^{\prime}\right)\right) \leq \rho\left(\varphi^s(q), \varphi^s\left(q_{i_0}\right)\right)+\rho\left(\varphi^s\left(q_{i_0}\right), \varphi^s\left(q^{\prime}\right)\right)< \\
+& <\frac{\varepsilon}{3} \quad \forall s \in\left[0, L\left(\frac{\varepsilon}{3}\right)\right] \cap \mathbb{T} .
+\end{aligned}\tag{ii}
+\]
+
+Проводим проверку условия (S). Пусть $t_1, t_2 \in \mathbb{T}$ заданы, и $\rho(\underbrace{\varphi^{t_1}(p)}_q,\underbrace{\varphi^{t_2}(p)}_{q^{\prime}})<\delta(\varepsilon)$. Надо показать, что
+\[
+\rho\left(\varphi^{t_1+t}(p), \varphi^{t_2+t}(p)\right)<\varepsilon \quad \forall t \in \mathbb{T} .
+\]
+По свойству (ii) имеем
+\[
+\rho\left(\varphi^{t_1+s}(p), \varphi^{t_2+s}(p)\right)<\frac{\varepsilon}{3} \quad \forall s \in\left[0, L\left(\frac{\varepsilon}{3}\right)\right] \cap \mathbb{T} . \tag{iii}
+\]
+Пусть $t \in \mathbb{T}$ --- произвольное; положим $a=-t$. Тогда существует $\frac{\varepsilon}{3}$-почти период $\tau\left(\frac{\varepsilon}{3}\right) \in\left[-t,-t+L\left(\frac{\varepsilon}{3}\right)\right] \cap \mathbb{T}$ такой, что
+\begin{align*}
+& \rho\left(\varphi^{t_1+t}(p), \varphi^{t_1+t+\tau(\varepsilon / 3)}(p)\right)<\frac{\varepsilon}{3}, \tag{iv}\\
+& \rho\left(\varphi^{t_2+t}(p), \varphi^{t_2+t+\tau(\varepsilon / 3)}(p)\right)<\frac{\varepsilon}{3} . \tag{v}
+\end{align*}
+
+Если положим $s:=t+\tau(\varepsilon / 3)$, то $s \in[0, L(\varepsilon / 3)] \cap \mathbb{T}$. Тогда по свойству (iii) имеем
+\[
+\rho\left(\varphi^{t_1+t+\tau(\varepsilon / 3)}(p), \varphi^{t_2+t+\tau(\varepsilon / 3)}(p)\right)<\frac{\varepsilon}{3} . \tag{vi}
+\]
+Следовательно,
+\[
+\begin{aligned}
+& \rho\left(\varphi^{t_1+t}(p), \varphi^{t_2+t}(p)\right) \leq \rho\left(\varphi^{t_1+t+\tau(\varepsilon / 3)}(p), \varphi^{t_1+t}(p)\right)+ \\
+& +\rho\left(\varphi^{t_1+t+\tau(\varepsilon / 3)}(p), \varphi^{t_2+t}(p)\right) \leq \underbrace{\rho\left(\varphi^{t_1+t+\tau(\varepsilon / 3)}(p), \varphi^{t_1+t}(p)\right)}_{(i v):<\varepsilon / 3}+ \\
+& +\underbrace{\rho\left(\varphi^{t_1+t+\tau(\varepsilon / 3)}(p), \varphi^{t_2+t+\tau(\varepsilon / 3)}(p)\right)}_{(v i):<\varepsilon / 3}+\underbrace{\rho\left(\varphi^{t_2+t+\tau(\varepsilon / 3)}(p), \varphi^{t_2+t}(p)\right)}_{(v):<\varepsilon / 3} .
+\end{aligned}
+\]
+Отсюда вытекает
+$\rho\left(\varphi^{t_1+t}(p), \varphi^{t_2+t}(p)\right)<\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon,$
+т.е. выполнено свойство $(S)$.
+\end{proof}
+
+\begin{theorem}\label{thm:rec-S-ap}
+Если рекуррентное движение $t \mapsto \varphi^t(p)$ обладает свойством $(S)$, то оно почти периодическое.
+\end{theorem}
+\begin{proof}
+Используем свойство $(S)$:
+\[
+\begin{gathered}\forall \varepsilon>0 ~~\exists \delta=\delta(\varepsilon)>0 :  \\\forall t_1, t_2 \in \mathbb{T}~~ \rho\left(\varphi^{t_1}(p), \varphi^{t_2}(p)\right)<\delta(\varepsilon) \Rightarrow \rho\left(\varphi^{t+t_1}(p), \varphi^{t+t_2}(p)\right)<\varepsilon \\\forall t \in \mathbb{T}\end{gathered}
+\]
+Возьмём $\delta(\varepsilon)$ из свойства $(S)$ и применим определение рекуррентности с этой точностью. Тогда
+\[
+\exists T=T(\delta(\varepsilon))>0, T \in \mathbb{T}:
+\]
+\[
+\forall a \in \mathbb{T} \exists \tau=\tau(a, \delta(\varepsilon)) \in[a, a+T(\delta(\varepsilon))] \cap \mathbb{T}: \rho\left(p, \varphi^{\tau(a, \delta(\varepsilon))}(p)\right)<\delta(\varepsilon)
+\]
+Пусть в свойстве $(S)$ мы положим $t_1:=0, t_2:=\tau(a, \delta(\varepsilon))$.
+Тогда $\rho\left(\varphi^t(p), \varphi^{t+\tau(a, \delta(\varepsilon))}(p)\right)<\varepsilon \ \forall t \in \mathbb{T}$ и, следовательно, $t \mapsto \varphi^t(p)$ --- почти периодическое движение с $S(\varepsilon)=\{\tau(a,\delta(\varepsilon))\}_{a\in\mathbb T}$. Это множество относительно плотно: для каждого $a$ отрезок $[a+1,a+1+T]$ лежит внутри $(a,a+T+2)$.
+\end{proof}
+
+\begin{example}[Иррациональная обмотка тора]\label{ex:torus-ap}
+Пусть
+\[
+\left\{\begin{array}{l}
+\dot{\theta_1}=1 \\
+\dot{\theta_2}=\omega,
+\end{array} \text { где } \omega>0 \text { --- иррациональное число, } M=T^2\right. \text { (тор). }
+\]
+Проверим наличие свойства $(S)$.
+В $\mathbb{R}^2$ имеем для решений
+\[
+\left\{\begin{array}{l}
+{\theta_1}(t,p_1)=t+p_1, \\
+{\theta_2}(t,p_2)=t\omega+p_2,
+\end{array} ~~p=(p_1, p_2) \right.
+\]
+Пусть $q=\left(q_1, q_2\right)$ --- другая точка (рис.~\ref{fig:torus-S}).
+Тогда $\varphi^t(q)=$ $\left(t+q_1, t \omega+q_2\right)=\left(q_1, q_2\right)+t(1, \omega)$.
+Следовательно, $\left\|\varphi^t(p)-\varphi^t(q)\right\|=$ $\underbrace{\|p-q\|}_{<\delta} \forall t \in \mathbb{R}$ и $\left\|\varphi^t(p)-\varphi^t(q)\right\|<\delta=: \varepsilon,$
+т. е. свойство $(S)$ выполняется.
+
+Уточним, почему свойство $(S)$ выполняется на самом торе. Решение имеет вид
+\[
+\varphi^t(\theta_1,\theta_2)=(\theta_1+t,\ \theta_2+\omega t)\pmod{2\pi}.
+\]
+Возьмём две точки тора: $q=(\theta_1,\theta_2)$ и $r=(\alpha_1,\alpha_2)$. После одинакового временного сдвига получим:
+\[
+\varphi^t(q)=(\theta_1+t,\ \theta_2+\omega t),\qquad
+\varphi^t(r)=(\alpha_1+t,\ \alpha_2+\omega t).
+\]
+Если сравнить координаты, то разность по-прежнему равна $(\theta_1-\alpha_1,\ \theta_2-\alpha_2)\pmod{2\pi}$, то есть не меняется со временем.
+Следовательно, расстояние между точками сохраняется:
+\[
+\rho\left(\varphi^t(q),\varphi^t(r)\right)=\rho(q,r)\quad\forall t\in\mathbb{R},
+\]
+где $\rho$ --- метрика на торе, порождённая евклидовой метрикой в $\mathbb{R}^2$.
+Отсюда непосредственно следует свойство $(S)$: если $\rho(q,r)<\delta$, то для любого $t$
+\[
+\rho\left(\varphi^t(q),\varphi^t(r)\right)=\rho(q,r)<\delta.
+\]
+Достаточно выбрать $\delta=\varepsilon$ и взять $q=\varphi^{t_1}(p)$, $r=\varphi^{t_2}(p)$.
+
+Число $\omega>0$ --- иррационально $\implies \overline{\gamma(p)}=T^2$ (траектория всюду плотна) $\implies$ минимальное множество, а тор ещё и компакт $\implies$ то по первой теореме Биркгофа $\forall \varphi^t(p)$ движение рекуррентно на $T^2$. $\implies$ $\forall \varphi^t(p)$ движение почти периодическое.
+\end{example}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/torus_S}
+    \caption{Свойство (S) на торе.}
+    \label{fig:torus-S}
+\end{figure}
 
 \pracwork
 \label{sec:prac-04}
@@ -2128,7 +2568,9 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	\item[Движение с началом в точке $p$] Отображение $t\mapsto\varphi^t(p)$, $\mathbb{T}\to M$ (опр.~\ref{def:motion}).
 	\item[Динамическая система] Пара $\bigl(\{\varphi^t\}_{t\in\mathbb{T}},(M,\rho)\bigr)$, для которой $\varphi^0=\operatorname{id}_M$, выполнено групповое свойство и отображение $(t,p)\mapsto\varphi^t(p)$ непрерывно (опр.~\ref{def:ds}).
 	\item[Инвариантное множество] Непустое множество $Z\subset M$, для которого $\varphi^t(Z)=Z$ при всех $t\in\mathbb{T}_{+}$ (опр.~\ref{def:invariant}).
+	\item[Минимальное множество] Непустое замкнутое инвариантное множество, не имеющее собственных подмножеств с такими же свойствами (опр.~\ref{def:minimal}).
 	\item[Обратимая динамическая система] Динамическая система с $\mathbb{T}=\mathbb{R}$ или $\mathbb{T}=\mathbb{Z}$ (опр.~\ref{def:ds-types}).
+	\item[Относительно плотное множество] Множество $S\subset\mathbb{T}$, пересекающее каждый интервал $(a,a+L)$, $a\in\mathbb{T}$, при некотором $L>0$ (опр.~\ref{def:almost-periodic}).
 	\item[Отрицательно инвариантное множество] Непустое множество $Z\subset M$, для которого $Z\subset\varphi^t(Z)$ при всех $t\in\mathbb{T}_{+}$ (опр.~\ref{def:invariant}).
 	\item[Отрицательная полутраектория] Множество $\gamma^-(p)=\{\varphi^t(p)\mid t\in\mathbb{T}_{-}\}$ для обратимой системы (опр.~\ref{def:semitrajectory}).
 	\item[Период] Число $T>0$, $T\in\mathbb{T}$, для которого $\varphi^{t+T}(p)=\varphi^t(p)$ при всех $t\in\mathbb{T}$ (опр.~\ref{def:stationary-periodic}).
@@ -2140,7 +2582,11 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	\item[Положительная полутраектория] Множество $\gamma^+(p)=\{\varphi^t(p)\mid t\in\mathbb{T}_{+}\}$ (опр.~\ref{def:semitrajectory}).
 	\item[Полупоток] Динамическая система с $\mathbb{T}=\mathbb{R}_{+}$ (опр.~\ref{def:ds-types}).
 	\item[Поток] Динамическая система с $\mathbb{T}=\mathbb{R}$ (опр.~\ref{def:ds-types}).
+	\item[$\boldsymbol{\varepsilon}$-почти период] Число $\tau(\varepsilon)\in S(\varepsilon)$ из определения почти периодического движения (опр.~\ref{def:almost-periodic}).
+	\item[Почти периодическое движение] Движение, для которого при любом $\varepsilon>0$ множество $\varepsilon$-почти периодов относительно плотно (опр.~\ref{def:almost-periodic}).
 	\item[Размерность динамической системы] Размерность $\dim M$ фазового пространства, если она определена (опр.~\ref{def:ds-types}).
+	\item[Рекуррентное движение] Движение, любой кусок траектории которого временной длины $T(\varepsilon)$ аппроксимирует всю траекторию с точностью до $\varepsilon$ (опр.~\ref{def:recurrent}).
+	\item[Свойство (S)] Равномерная по траектории двусторонняя устойчивость движения по Ляпунову относительно точек траектории (опр.~\ref{def:property-S}).
 	\item[Система с дискретным временем] Динамическая система с $\mathbb{T}\in\{\mathbb{Z},\mathbb{Z}_{+}\}$ (опр.~\ref{def:ds-types}).
 	\item[Система с непрерывным временем] Динамическая система с $\mathbb{T}\in\{\mathbb{R},\mathbb{R}_{+}\}$ (опр.~\ref{def:ds-types}).
 	\item[Состояние равновесия] Траектория $\{p\}$ стационарного движения (опр.~\ref{def:stationary-periodic}).
@@ -3888,6 +4334,267 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 \section{Бифуркация Андронова--Хопфа}
 \label{sec:andronov-hopf}
 
+\begin{definition}
+Пусть \((\varphi^t)_{t\in\mathbb{R}}\) --- непрерывная динамическая система.
+\textbf{Предельным циклом} называется периодическая траектория, в некоторой окрестности которой нет других периодических траекторий.
+\end{definition}
+
+Периодические траектории линейного центра предельными циклами не являются: они заполняют окрестность состояния равновесия.
+На рис.~\ref{fig:ah-limit-cycle} и~\ref{fig:ah-center} сопоставлены изолированный цикл системы \(\dot r=r(1-r^2)\), \(\dot\theta=1\) и центр линейной системы.
+Схематический рисунок предельного цикла из лекции приведён на рис.~\ref{fig:ah-lecture-cycle}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.46\textwidth]{images/hopf_limit_cycle.pdf}
+\caption{Предельный цикл: соседние траектории наматываются на изолированную периодическую орбиту.}
+\label{fig:ah-limit-cycle}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.42\textwidth]{images/hopf_linear_center.pdf}
+\caption{Центр линейной системы. Замкнутые траектории не изолированы.}
+\label{fig:ah-center}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{images/phase portrait.jpg}
+\caption{Предельный цикл на схеме из лекции. Периодическая траектория проходит через точку \((1,0)\).}
+\label{fig:ah-lecture-cycle}
+\end{figure}
+
+\textbf{Бифуркацией Андронова--Хопфа} называется рождение предельного цикла из состояния равновесия при потере им устойчивости, когда пара комплексно-сопряжённых собственных чисел пересекает мнимую ось.
+
+Рассмотрим модельную систему
+\begin{equation}
+\label{eq:ah-super}
+\begin{aligned}
+\dot x_1 &= \mu x_1 - x_2 - x_1(x_1^2+x_2^2),\\
+\dot x_2 &= x_1 + \mu x_2 - x_2(x_1^2+x_2^2).
+\end{aligned}
+\end{equation}
+Собственные числа нулевого состояния равновесия равны \(\lambda_{\pm}=\mu\pm i\).
+В полярных координатах \(x_1=r\cos\theta\), \(x_2=r\sin\theta\) система принимает вид
+\begin{equation*}
+\dot r=\mu r-r^3,\qquad \dot\theta=1.
+\end{equation*}
+
+\begin{itemize}
+\item при \(\mu<0\) начало координат --- единственное состояние равновесия, и оно асимптотически устойчиво;
+\item при \(\mu=0\) равновесие по-прежнему асимптотически устойчиво, но собственные числа чисто мнимые, и сходимость уже не экспоненциальная;
+\item при \(\mu>0\) начало координат неустойчиво, и возникает устойчивый предельный цикл \(r=\sqrt{\mu}\).
+\end{itemize}
+
+Значение \(\mu=0\) бифуркационное.
+Цикл существует при \(\mu>0\), поэтому бифуркацию называют \textbf{суперкритической}: устойчивость, потерянная равновесием, переходит к родившемуся циклу.
+Фазовые портреты построены на рис.~\ref{fig:ah-super-portraits}, схема из лекции --- на рис.~\ref{fig:ah-lecture-soft}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_super_m035.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_super_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_super_p035.pdf}
+\caption{Суперкритическая бифуркация системы~\eqref{eq:ah-super}: \(\mu=-0{,}35\), \(\mu=0\), \(\mu=0{,}35\). Оранжевым отмечен цикл \(r=\sqrt{\mu}\).}
+\label{fig:ah-super-portraits}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{images/hopf_andhopfsoft.pdf}
+\caption{Схема суперкритической бифуркации Андронова--Хопфа из лекции.}
+\label{fig:ah-lecture-soft}
+\end{figure}
+
+Для системы со знаком плюс перед кубическими членами,
+\begin{equation}
+\label{eq:ah-sub}
+\begin{aligned}
+\dot x_1 &= \mu x_1 - x_2 + x_1(x_1^2+x_2^2),\\
+\dot x_2 &= x_1 + \mu x_2 + x_2(x_1^2+x_2^2),
+\end{aligned}
+\end{equation}
+в полярных координатах \(\dot r=\mu r+r^3\).
+При \(\mu<0\) равновесие устойчиво, а цикл \(r=\sqrt{-\mu}\) неустойчив.
+При \(\mu>0\) равновесие неустойчиво, и цикла в окрестности нет.
+Такую бифуркацию называют \textbf{субкритической}: неустойчивый цикл существует до потери устойчивости равновесием.
+Слова <<до>> и <<после>> зависят от выбранного направления изменения параметра.
+Портреты даны на рис.~\ref{fig:ah-sub-portraits} и~\ref{fig:ah-lecture-hard}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_sub_m035.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_sub_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_ah_sub_p035.pdf}
+\caption{Субкритическая бифуркация системы~\eqref{eq:ah-sub}. При \(\mu=-0{,}35\) виден неустойчивый цикл.}
+\label{fig:ah-sub-portraits}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{images/hopf_andhopfhard.pdf}
+\caption{Схема субкритической бифуркации из лекции. В лекции параметр обозначен через \(\alpha\).}
+\label{fig:ah-lecture-hard}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.48\textwidth]{images/hopf_bif_diagram_andronovhopf_super.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{images/hopf_bif_diagram_andronovhopf_sub.pdf}
+\caption{Бифуркационные диаграммы суперкритической и субкритической бифуркации Андронова--Хопфа.}
+\label{fig:ah-bif-diagrams}
+\end{figure}
+
+\begin{remark}
+Рождение предельного цикла на фазовой плоскости при чисто мнимых собственных числах было исследовано А.~А.~Андроновым и Е.~А.~Леонтович в конце 1930-х годов.
+В 1942 году Э.~Хопф перенёс утверждение о рождении периодического решения на многомерные системы.
+В англоязычной литературе бифуркацию часто называют бифуркацией Хопфа, иногда --- бифуркацией Пуанкаре--Андронова--Хопфа.
+\end{remark}
+
+\subsection*{Слабый фокус и ляпуновские величины}
+
+Пусть при \(\mu=0\) система на плоскости имеет нулевое состояние равновесия с собственными числами \(\pm i\omega_0\), \(\omega_0>0\).
+Линейной заменой переменных и времени систему можно привести к виду
+\begin{equation}
+\label{eq:weak-focus}
+\begin{aligned}
+\dot x_1 &= -x_2 + f(x_1,x_2),\\
+\dot x_2 &= x_1 + g(x_1,x_2),
+\end{aligned}
+\end{equation}
+где разложения \(f\) и \(g\) начинаются с членов не ниже второго порядка.
+Линейная часть задаёт центр.
+Устойчивость нуля определяется нелинейными членами.
+
+Возьмём траекторию с начальным условием \((0,h)\), \(h>0\), и сечение Пуанкаре
+\[
+\Sigma=\{(x_1,x_2): x_1=0,\ x_2>0\}.
+\]
+Пусть \(T(h)\) --- время первого возвращения на \(\Sigma\).
+Тогда
+\begin{equation}
+\label{eq:return-expansion}
+x_2\bigl(T(h)\bigr)=h+\widetilde L_2 h^2+\widetilde L_3 h^3+o(h^3),\qquad
+T(h)=2\pi+O(h).
+\end{equation}
+Первый ненулевой коэффициент в~\eqref{eq:return-expansion} имеет нечётный номер.
+
+\begin{definition}
+Коэффициент \(\widetilde L_{2k+1}\) называется \textbf{\(k\)-й ляпуновской величиной} и обозначается \(L_k\).
+В частности, \(L_1=\widetilde L_3\).
+\end{definition}
+
+Если \(L_1<0\), траектории с малым \(h\) возвращаются ближе к нулю, и слабый фокус асимптотически устойчив.
+Если \(L_1>0\), слабый фокус неустойчив.
+На рис.~\ref{fig:ah-lq} показаны центр линейной системы и возвращение траектории нелинейной системы.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.42\textwidth]{images/hopf_LQ_Center.pdf}\hfill
+\includegraphics[width=0.42\textwidth]{images/hopf_LQ_def.pdf}
+\caption{Сечение Пуанкаре для центра и определение ляпуновской величины по лекции.}
+\label{fig:ah-lq}
+\end{figure}
+
+Для системы
+\begin{equation*}
+\begin{aligned}
+\dot x_1 &= a x_1 + b x_2 + \sum_{m+n\ge 2} a_{mn} x_1^m x_2^n,\\
+\dot x_2 &= c x_1 + d x_2 + \sum_{m+n\ge 2} b_{mn} x_1^m x_2^n
+\end{aligned}
+\end{equation*}
+при \(\delta=ad-bc>0\) и \(a+d=0\) первая ляпуновская величина вычисляется по формуле Баутина
+\begin{equation}
+\label{eq:bautin}
+\begin{aligned}
+L_1={}&-\frac{\pi}{4b\delta^{3/2}}\Big(
+ac(a_{11}^2+a_{11}b_{02}+a_{02}b_{11})
++ab(b_{11}^2+a_{20}b_{11}+a_{11}b_{20})\\
+&+c^2(a_{11}a_{02}+2a_{02}b_{02})
+-2ac(b_{02}^2-a_{02}a_{20})
+-2ab(a_{20}^2-b_{20}b_{02})\\
+&-b^2(2a_{20}b_{20}+b_{11}b_{20})
++(bc-2a^2)(b_{11}b_{02}-a_{11}a_{20})\\
+&-(a^2+bc)\big(3(cb_{03}-ba_{30})+2a(a_{21}+b_{12})+(ca_{12}-bb_{21})\big)
+\Big).
+\end{aligned}
+\end{equation}
+Если \(a=d=0\), формула сокращается:
+\begin{equation}
+\label{eq:bautin-simple}
+\begin{aligned}
+L_1={}&-\frac{\pi}{4b\delta^{3/2}}\Big(
+c^2(a_{11}a_{02}+2a_{02}b_{02})
+-b^2(2a_{20}b_{20}+b_{11}b_{20})\\
+&+bc\big(b_{11}b_{02}-a_{11}a_{20}-3(cb_{03}-ba_{30})-(ca_{12}-bb_{21})\big)
+\Big).
+\end{aligned}
+\end{equation}
+Для вычисления \(L_1\) достаточно квадратичных и кубических членов.
+
+\begin{example}
+Для уравнения Дуффинга
+\[
+\dot x_1=x_2,\qquad \dot x_2=x_1-x_1^3-\mu x_2
+\]
+в состоянии равновесия \((1,0)\) матрица Якоби равна
+\[
+\begin{pmatrix}0&1\\-2&-\mu\end{pmatrix},
+\]
+а характеристический многочлен равен \(s^2+\mu s+2\).
+При \(\mu>0\) равновесие асимптотически устойчиво, при \(\mu<0\) неустойчиво, при \(\mu=0\) собственные числа равны \(\pm i\sqrt{2}\).
+Сдвиг \(y_1=x_1-1\), \(y_2=x_2\), замена времени и линейная замена, указанные в лекции, приводят систему при \(\mu=0\) к виду
+\[
+\dot z_1=-z_2,\qquad \dot z_2=z_1+\frac32 z_1^2+\frac12 z_1^3.
+\]
+Это система задачи~\ref{task41}.
+\end{example}
+
+\subsection*{Нормальная форма}
+
+В комплексной записи \(z=x_1+ix_2\) система~\eqref{eq:ah-super} имеет вид
+\[
+\dot z=(\mu+i)z-z|z|^2.
+\]
+Добавление членов порядка \(|z|^4\) и выше не меняет локальный фазовый портрет.
+
+\begin{lemma}
+\label{lem:ah-top-eq}
+Система \(\dot z=(\mu+i)z-z|z|^2+O(|z|^4)\) локально топологически эквивалентна системе \(\dot z=(\mu+i)z-z|z|^2\) в окрестности начала координат.
+\end{lemma}
+
+\begin{theorem}
+\label{thm:ah}
+Рассмотрим гладкую систему \(\dot{\mathbf x}=f(\mathbf x,\mu)\), \(\mathbf x\in\mathbb{R}^2\), \(\mu\in\mathbb{R}\).
+Пусть нулевое состояние равновесия при малых \(|\mu|\) имеет собственные числа \(\lambda_{\pm}(\mu)=\alpha(\mu)\pm i\beta(\mu)\), и пусть \(\alpha(0)=0\).
+Если выполнены условия невырожденности
+\[
+\beta(0)\ne 0,\qquad L_1\ne 0,\qquad \alpha'(0)\ne 0,
+\]
+где \(L_1\) --- первая ляпуновская величина при \(\mu=0\), то система локально топологически эквивалентна одной из нормальных форм
+\[
+\dot z=(\mu+i)z\pm z|z|^2.
+\]
+\end{theorem}
+
+Вещественная запись нормальной формы:
+\[
+\dot{\mathbf y}=
+\begin{pmatrix}\nu&-1\\ 1&\nu\end{pmatrix}\mathbf y
+\pm (y_1^2+y_2^2)\mathbf y.
+\]
+Здесь \(\alpha(\mu)=\frac12\operatorname{tr} J(\mu)\) и
+\(\beta(\mu)=\frac12\sqrt{4\det J(\mu)-(\operatorname{tr} J(\mu))^2}\).
+При \(L_1>0\) и малых \(\nu<0\) в окрестности нуля есть неустойчивый предельный цикл.
+При \(L_1<0\) и малых \(\nu>0\) есть устойчивый предельный цикл.
+Знак \(L_1\) вместе с направлением перехода собственных чисел через мнимую ось определяет, будет ли бифуркация суперкритической или субкритической.
+
+\begin{remark}
+Условие \(L_1\ne 0\) существенно.
+Если \(L_1=0\), теорема~\ref{thm:ah} не применяется: цикл может не родиться, а может родиться цикл, амплитуда которого не стремится к нулю вместе с параметром.
+Такой случай разбирается в задаче~\ref{task-degenerate AH} и в пункте про классический осциллятор ван дер Поля.
+\end{remark}
+
 \pracwork
 \label{sec:prac-10}
 
@@ -3899,10 +4606,10 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			& \dot x_2 = - x_2 - x_1^2x_2.
 		\end{aligned}
 	\end{equation*}
-	Показать, что ОДУ порождает динамическую систему, определить состояния равновесия и собственные числа.
+	Выяснить, порождает ли ОДУ глобальную динамическую систему на $\mathbb R^2$. Определить состояния равновесия и собственные числа.
 	Определить $W^s((0, 0))$ и $W^u((0, 0))$.
 	Убедиться, что ось абсцисс является инвариантным множеством, совпадающим с центральным многообразием --- инвариантным многообразием, касательным к центральному собственному пространству.
-	
+
 \end{problem}
 
 \begin{problem}\label{task-degenerate AH} %Kuznetsov 2008, p.105
@@ -3914,12 +4621,80 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	\end{equation*}
 не происходит бифуркации Андронова-Хопфа --- не возникает предельного цикла (degenerate Andronov-Hopf bifurcation).
 Нарисовать фазовые портреты.
-	
+
 \end{problem}
 
 
+\begin{problem}\label{task-robinson}
+Рассмотрим систему
+\begin{equation*}
+\begin{aligned}
+\dot x_1 &= x_2,\\
+\dot x_2 &= -x_1-2x_1^3-3x_1^5+x_2(2\mu+x_1^2+x_2^2).
+\end{aligned}
+\end{equation*}
+\begin{enumerate}
+\item[(а)] Каковы собственные значения в состоянии равновесия в начале координат для различных значений \(\mu\)?
+\item[(б)] Покажите, что при \(\mu=0\) имеет место бифуркация Андронова--Хопфа.
+Является ли она субкритической или суперкритической, и является ли периодическая орбита притягивающей или отталкивающей?
+\end{enumerate}
+\end{problem}
+
+\begin{problem}\label{task-weak-focus}
+Рассмотрим систему
+\begin{equation*}
+\begin{aligned}
+\dot x_1 &= x_2+\mu x_1,\\
+\dot x_2 &= -x_1+\mu x_2-x_1^2 x_2.
+\end{aligned}
+\end{equation*}
+\begin{enumerate}
+\item[(а)] Исследуйте устойчивость нулевого состояния равновесия при \(\mu=0\), используя функцию Ляпунова.
+\item[(б)] Покажите, что имеет место бифуркация Андронова--Хопфа при изменении \(\mu\).
+\item[(в)] Является ли бифуркация субкритической или суперкритической?
+Является ли периодическая орбита притягивающей или отталкивающей?
+\end{enumerate}
+\end{problem}
+
 \section{Ляпуновские величины и методы их вычисления}
 \label{sec:lyapunov-quantities}
+
+Первую ляпуновскую величину можно вычислять тремя способами, разобранными в лекции.
+
+\textbf{Функции Ляпунова.}
+Для системы~\eqref{eq:weak-focus} функция \(V_2=(x_1^2+x_2^2)/2\) --- интеграл первого приближения.
+Ищут
+\[
+V=\frac{x_1^2+x_2^2}{2}+V_3+\cdots+V_{n+1},
+\]
+где \(V_k\) --- однородные многочлены, и подбирают коэффициенты так, чтобы
+\[
+\dot V=w_1(x_1^2+x_2^2)^2+w_2(x_1^2+x_2^2)^3+\cdots.
+\]
+Первый ненулевой коэффициент \(w_m\) называется константой Ляпунова.
+При нормировке~\eqref{eq:weak-focus} выполняется \(L_m=2\pi w_m\).
+Если \(w_m\ne 0\), то в малой окрестности нуля \(\dot V\) знакоопределена, и устойчивость определяется знаком \(w_m\).
+Для аналитической системы, если все \(w_k=0\), достаточно близкие к равновесию нестационарные траектории периодические.
+
+\textbf{Полярные координаты.}
+Линейную часть с нулевым следом и \(\delta>0\) приводят заменой
+\[
+y_1=x_1,\qquad y_2=-\frac{a x_1+b x_2}{\sqrt{\delta}}
+\]
+к вращению с частотой \(\sqrt{\delta}\).
+Затем переходят к углу и строят последовательные приближения решения.
+Коэффициент при \(\rho_0^3\) в отображении последования равен \(L_1\).
+Интегрирование тригонометрических многочленов даёт формулу Баутина~\eqref{eq:bautin}.
+
+\textbf{Разложение в евклидовых координатах.}
+Решение с данными \(x_1(0)=0\), \(x_2(0)=h\) раскладывают по степеням \(h\).
+Из условия возвращения на полуось \(\{x_1=0,\ x_2>0\}\) последовательно находят поправки времени \(T(h)\) и коэффициенты \(\widetilde L_k\).
+Для системы Льенара этот способ, как и формула Баутина, даёт
+\[
+L_1=\frac{\pi}{4}(g_{21}-g_{11}g_{20}).
+\]
+
+Исторически первую ляпуновскую величину для общей системы выписал Баутин, вторую --- Серебрякова, третью --- Кузнецов и Леонов, четвёртую --- Кузнецова.
 
 \pracwork
 \label{sec:prac-11}
@@ -5377,8 +6152,6 @@ $r=1$ и точка $r=0$ состоят из траекторий, и по ед
 пересекает). Значит, решение ограничено и определено при всех $t\ge0$.
 
 
-Назад по времени при $r_0>1$ решение существует не при всех $t<0$. При $r\ge r_0>1$ имеем $h\ge(r-1)^2\ge(r_0-1)^2$, поэтому $\dot r\le-c<0$, и при движении назад $r$ достигает $2$ за конечное время. При $r\ge2$ выполнено $h\ge\frac{r^2}{4}$ и $r^2-1\ge\frac34r^2$, откуда $\dot r\le-\frac3{16}r^5$. Для $w=r^{-4}$ получаем $\dot w\ge\frac34$, и $w$ обращается в нуль за конечное время при $t<0$. При $r_0\le1$ решение ограничено и продолжимо на всю ось.
-
 Для любого $p\in\mathbb R^2$ положим
 $\varphi_t(p)=x(t,p)$, $t\ge0$. Покажем, что семейство
 $\{\varphi_t\}_{t\in\mathbb R_+}$ удовлетворяет условиям определения~\ref{def:ds}.
@@ -5492,11 +6265,6 @@ $\{\varphi_t\}_{t\in\mathbb R_+}$ удовлетворяет условиям о
 	Таким образом, при $t\ge0$ все решения остаются в области $r\le\max\{r_0,\,2\}$, так как $r=2$ --- решение, а при $r>2$ функция $V$ убывает.
 Решения ограничены при $t\ge0$ и, в силу гладкости правой части, единственны, поэтому они продолжимы на $[0,+\infty)$, и ОДУ порождает ДС $(\{\varphi^t\}_{t\in\mathbb R_+},\ (\mathbb R^2,\ \|\cdot\|))$.
 
-При $r_0>2$ назад по времени решение существует не при всех $t<0$.
-Действительно, при $r\ge3$ выполнено $\dot r\le-\frac{40}{81}r^5$, поэтому для $w=r^{-4}$ имеем $\dot w\ge\frac{160}{81}$, и $w$ обращается в 0 за конечное время при $t<0$, то есть $r\to\infty$.
-Если $2<r_0<3$, то на $[r_0,3]$ выполнено $\dot r\le -m<0$, и значение $r=3$ достигается за конечное время.
-Поэтому на $\mathbb R$ поток не определён.
-При $r_0\le2$ решение ограничено и продолжимо на всю ось $t\in\mathbb R$.
 	Рассмотрим уравнения \eqref{eq:polar_system}.
 	
 	1. При $0 < r < 1$:
@@ -5769,12 +6537,6 @@ x_1 = r \cos \theta, \quad x_2 = r \sin \theta.
 \item Следовательно, \(\dot{r} \leq 0\) и при \( t \to +\infty \) \( r(t) \to 0 \).
 \end{itemize}
 Во всех случаях при \(t\ge0\) функция \(r\) остаётся ограниченной: \(r(t)\le\max\{r_0,\sqrt{\max\{a,0\}}\}\), так как для \(V=\frac12 r^2\) выполнено \(\dot V=r^2(a-r^2)<0\) при \(r^2>\max\{a,0\}\). Поэтому \(x_1\) и \(x_2\) также ограничены при \(t\ge0\), и по теореме о продолжении решения продолжимы на \([0,+\infty)\).
-
-Назад по времени это неверно. Положим \(w=r^{-2}\), тогда \(\dot w=-2aw+2\), откуда
-\begin{equation*}
-w(t)=\frac1a+\Bigl(w_0-\frac1a\Bigr)e^{-2at}\ \ (a\ne0),\qquad w(t)=w_0+2t\ \ (a=0).
-\end{equation*}
-Если \(r_0^2>\max\{a,0\}\), то \(w\) обращается в нуль при некотором конечном \(t<0\), то есть \(r\to\infty\) за конечное время. Если же \(0\le r_0^2\le\max\{a,0\}\), решение ограничено и продолжимо на всё \(\mathbb R\).
 
 Следовательно, система порождает ДС \(\left(\{\varphi^t\}_{t\in\mathbb R_+},\ (\mathbb R^3,\ \|\cdot\|)\right)\).
 
@@ -6464,27 +7226,63 @@ J=\begin{pmatrix} 2x_1-x_2 & -x_1\\ 2x_1 & -1\end{pmatrix}
 Тогда при всех достаточно больших $t$ имеем $\varphi^t(p)\notin V(p)$.
 Значит, движение через $p$ не является положительно устойчивым по Пуассону.
 
-% В сборнике решения нет. Использован сдвиг времён возвращения.
-\textbf{Решение задачи~\ref{task29}}
+\textbf{Решение задачи \ref{task29}}
 
-Рассмотрим обратимую динамическую систему.
-Напомним, что движение рекуррентно, если для каждой окрестности начальной точки множество времён возвращения в эту окрестность относительно плотно.
-Обозначим множество начальных точек рекуррентных движений через $R$.
-Пусть $p\in R$, $s\in\mathbb T$ произвольно и $q=\varphi^s(p)$.
-Для любой окрестности $U$ точки $q$ множество $V=\varphi^{-s}(U)$ есть окрестность $p$, поскольку $\varphi^s$ --- гомеоморфизм.
-По групповому свойству $\varphi^t(q)=\varphi^{t+s}(p)=\varphi^s(\varphi^t(p))$.
-Поэтому
+
+Пусть $(\{\varphi^t\}_{t\in\mathbb{T}},\ (M,\rho))$ --- обратимая ДС, где $\mathbb{T}=\mathbb{R}$ или $\mathbb{T}=\mathbb{Z}$. Обозначим через ${\rm Rec}(\varphi^t)$ множество всех рекуррентных точек системы.
+По определению~\ref{def:invariant} инвариантности необходимо доказать, что
 \[
- \varphi^t(q)\in U\quad\Longleftrightarrow\quad\varphi^t(p)\in V.
+\varphi^s\bigl({\rm Rec}(\varphi^t)\bigr)={\rm Rec}(\varphi^t)\quad\forall s\in\mathbb{T}.
 \]
-Значит, множества времён возвращения совпадают.
-Если каждый промежуток длины $L$ содержит момент возвращения $p$ в $V$, тот же $L$ подходит и для возвращений $q$ в $U$.
-Таким образом, $q\in R$.
 
-Итак, $\varphi^s(R)\subseteq R$.
-Заменив $s$ на $-s$, получаем $\varphi^{-s}(R)\subseteq R$.
-Применяя к обеим частям $\varphi^s$, имеем $R\subseteq\varphi^s(R)$.
-Значит, $\varphi^s(R)=R$ при всех $s\in\mathbb T$.
+\textbf{Шаг 1.} Докажем, что образ рекуррентной точки при сдвиге времени также является рекуррентной точкой.
+Пусть
+\[
+p\in{\rm Rec}(\varphi^t),\qquad s\in\mathbb{T},\qquad q=\varphi^s(p).
+\]
+Из группового свойства динамической системы следует:
+\[
+\varphi^t(q)=\varphi^{t+s}(p).
+\]
+Поскольку система обратима, $t+s$ пробегает всё множество $\mathbb{T}$ при изменении $t$. Поэтому $\gamma(q)=\gamma(p)$.
+
+Так как $p$ рекуррентна, для любого $\varepsilon>0$ существует $T(\varepsilon)\in\mathbb{T}\cap\mathbb{R}_{>0}$ такое, что для любого $t_0\in\mathbb{T}$
+\[
+\gamma(p)\subset U_\varepsilon\bigl(\varphi^{[t_0,t_0+T(\varepsilon)]\cap\mathbb{T}}(p)\bigr).
+\]
+Это включение верно и для начального момента $t_0+s\in\mathbb{T}$. Учитывая равенство траекторий и групповое свойство, получаем:
+\begin{align*}
+    \gamma(q)
+    &=\gamma(p) \\
+    &\subset U_\varepsilon\bigl(\varphi^{[t_0+s,t_0+s+T(\varepsilon)]\cap\mathbb{T}}(p)\bigr) \\
+    &=U_\varepsilon\bigl(\varphi^{[t_0,t_0+T(\varepsilon)]\cap\mathbb{T}}(q)\bigr).
+\end{align*}
+Последнее равенство следует из того, что $\varphi^{t_0+u}(q)=\varphi^{t_0+u+s}(p)$ при всех $u\in[0,T(\varepsilon)]\cap\mathbb{T}$.
+Следовательно, $q$ удовлетворяет определению~\ref{def:recurrent} рекуррентной точки: $q\in{\rm Rec}(\varphi^t)$. Таким образом,
+\[
+\varphi^s\bigl({\rm Rec}(\varphi^t)\bigr)\subset{\rm Rec}(\varphi^t)\quad\forall s\in\mathbb{T}.
+\]
+
+\textbf{Шаг 2.} Докажем обратное включение.
+Поскольку система обратима, $-s\in\mathbb{T}$. Применяя результат первого шага к сдвигу времени $-s$, получаем:
+\[
+\varphi^{-s}\bigl({\rm Rec}(\varphi^t)\bigr)\subset{\rm Rec}(\varphi^t).
+\]
+Применим к обеим частям отображение $\varphi^s$:
+\[
+\varphi^s\Bigl(\varphi^{-s}\bigl({\rm Rec}(\varphi^t)\bigr)\Bigr)\subset\varphi^s\bigl({\rm Rec}(\varphi^t)\bigr).
+\]
+По групповому свойству $\varphi^s\circ\varphi^{-s}={\rm id}_M$. Поэтому
+\[
+{\rm Rec}(\varphi^t)\subset\varphi^s\bigl({\rm Rec}(\varphi^t)\bigr).
+\]
+Из двух включений следует:
+\[
+\varphi^s\bigl({\rm Rec}(\varphi^t)\bigr)={\rm Rec}(\varphi^t)\quad\forall s\in\mathbb{T}.
+\]
+Что и требовалось доказать.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Сохранён метод сборника. Исправлены отношение частот и оценка промежутков.
 \textbf{Решение задачи~\ref{task28}}
@@ -7815,53 +8613,7 @@ $
 
 
 
-\textbf{Решение задачи \ref{task21}} 
-
-Рассмотрим систему 
-\begin{equation*}
-	\begin{aligned}
-		& \dot x_1 = x_1 + x_2 - x_1^3,\\
-		& \dot x_2 = -x_1 + x_2 - x_2^3
-	\end{aligned}
-\end{equation*}
-и покажем существенность требования односвязности области в критерии Бендиксона-Дюлака.
-В неодносвязной области $D=\{(x_1,x_2) | x_1^2 + x_2^2 > R^2\}$ для функции $B=x_1^2+x_2^2$ рассмотрим выражение
-\[
-\frac{\partial (Bf)}{\partial x_1} + \frac{\partial (Bg)}{\partial x_2}
-\]
-где \( f(x_1, x_2) = x_1 + x_2 - x_1^3 \) и \( g(x_1, x_2) = -x_1 + x_2 - x_2^3 \).
-
-\[
-Bf = (x_1^2+x_2^2)(x_1+x_2-x_1^3) 
-\]
-
-\[
-Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
-\]
-
-\[
-\frac{\partial (Bf)}{\partial x_1} = 2x_1(x_1 + x_2 - x_1^3) + (1 - 3x_1^2)(x_1^2+x_2^2)=3x_1^2+2x_1x_2-5x_1^4+x_2^2-3x_1^2x_2^2\]
-\[
-\frac{\partial (Bg)}{\partial x_2} =  2x_2(-x_1 + x_2 - x_2^3) + (1 - 3x_2^2)(x_1^2+x_2^2)=3x_2^2-2x_1x_2-5x_2^4+x_1^2-3x_1^2x_2^2
-\]
-
-\[
-\frac{\partial (Bf)}{\partial x_1} + \frac{\partial (Bg)}{\partial x_2} = 4(x_1^2 + x_2^2)-5(x_1^4 + x_2^4)  \leq 4(x_1^2 + x_2^2)-5(x_1^2 + x_2^2)^2
-\] \\
-
-Если $ x_1^2 + x_2^2 > 1$, то $\frac{\partial (Bf)}{\partial x_1} + \frac{\partial (Bg)}{\partial x_2} \leq-1$.
-Таким образом, будет выполняться критерий и при этом будет существовать замкнутая траектория в области $D$ (см. фазовый портрет на рис.~\ref{fig:21}).
-
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=\linewidth]{images/17plot}
-	\caption{Фазовый портрет системы.}
-	\label{fig:21}
-\end{figure}
-
-
-
-\textbf{Решение задачи \ref{task21} (ещё один пример:)}
+\textbf{Решение задачи \ref{task21}}
 
 Рассмотрим систему
 \begin{equation*}
@@ -7873,18 +8625,14 @@ Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
 заданную в неодносвязной области $D = \{(x_1,\ x_2) \mid x_1^2+x_2^2 > 2/3\}$. Известно, что эта система имеет устойчивый предельный цикл $x_1(t) = \cos(t),\ x_2(t)=\sin(t)$. В то же время, в области $D$ выполнено условие из критерия Бендиксона-Дюлака с $B(x_1,\ x_2) = x_1^2+x_2^2$, так как
 \begin{equation*}
 	\begin{aligned}
-		\operatorname{div}(B f) &= \frac{\partial \left( B f_1 \right)}{\partial x_1} + \frac{\partial( B f_2)}{\partial x_2}~=\\ 
-		&= -6x_1^4 - 12x_1^2x_2^2 + 4x_1^2 - 6x_2^4 + 4x_2^2~=\\ 
+		\operatorname{div}(B f) &= \frac{\partial \left( B f_1 \right)}{\partial x_1} + \frac{\partial( B f_2)}{\partial x_2}~=\\
+		&= -6x_1^4 - 12x_1^2x_2^2 + 4x_1^2 - 6x_2^4 + 4x_2^2~=\\
 		&=  -2(x_1^2 + x_2^2)(3x_1^2 + 3x_2^2 - 2) < 0\ \ \forall (x_1,x_2) \in D
 	\end{aligned}
 \end{equation*}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
-
 
 \textbf{Решение задачи \ref{task21-1}}
 
@@ -8133,385 +8881,530 @@ r(t)=\left[\alpha^{-1}+(r_0^{-2}-\alpha^{-1})e^{-2\alpha t}\right]^{-1/2},\qquad
 
 \section{Практическая работа №9}
 
+\textbf{Решение задачи \ref{task21-3}}
+
+Правая часть полиномиальна, поэтому задача Коши локально однозначно разрешима и уравнение задаёт локальный поток.
+Глобальной динамической системой на \(\mathbb{R}^2\) оно не является.
+На оси \(x_2=0\) имеем \(\dot x_1=x_1^3\).
+При \(x_1(0)=x_0\ne 0\) решение
+\[
+x_1(t)=\frac{x_0}{\sqrt{1-2x_0^2 t}}
+\]
+уходит на бесконечность за конечное время \(t=1/(2x_0^2)\).
+
+Состояния равновесия находятся из системы
+\[
+x_1 x_2+x_1^3=0,\qquad -x_2(1+x_1^2)=0.
+\]
+Из второго уравнения \(x_2=0\), затем \(x_1^3=0\).
+Единственное состояние равновесия --- точка \((0,0)\).
+
+Матрица Якоби
+\[
+J(x_1,x_2)=
+\begin{pmatrix}
+x_2+3x_1^2 & x_1\\
+-2x_1 x_2 & -1-x_1^2
+\end{pmatrix},
+\qquad
+J(0,0)=
+\begin{pmatrix}
+0&0\\
+0&-1
+\end{pmatrix}.
+\]
+Собственные числа равны \(0\) и \(-1\).
+Центральное собственное пространство есть ось \(x_2=0\), устойчивое --- ось \(x_1=0\).
+
+Если \(x_2=0\), то \(\dot x_2=0\), поэтому ось абсцисс инвариантна.
+Она проходит через равновесие и касается центрального собственного пространства, следовательно является центральным многообразием.
+На ней \(\dot x_1=x_1^3\), и нулевое равновесие вдоль центрального многообразия неустойчиво.
+
+Покажем, что устойчивое множество
+\[
+W^s((0,0))=\bigl\{p:\ \varphi^t(p)\to (0,0)\ \text{при}\ t\to+\infty\bigr\}
+\]
+совпадает с осью ординат.
+На оси \(x_1=0\) система сводится к \(\dot x_2=-x_2\), поэтому \(x_2(t)=x_2(0)e^{-t}\to 0\).
+Значит, ось ординат лежит в \(W^s\).
+
+Пусть теперь \(x_1(0)\ne 0\), и предположим, что положительная полутраектория стремится к нулю.
+Тогда решение существует при всех \(t\ge 0\) и остаётся в ограниченной окрестности нуля.
+Из уравнения \(\dot x_2=-x_2(1+x_1^2)\) следует
+\[
+x_2(t)=x_2(0)\exp\Bigl(-\int_0^t\bigl(1+x_1(s)^2\bigr)\,ds\Bigr),
+\]
+поэтому \(|x_2(t)|\le |x_2(0)|e^{-t}\) и интеграл \(\int_0^{\infty}|x_2|\) сходится.
+Кроме того,
+\[
+\frac{d}{dt}\log|x_1|=x_2+x_1^2.
+\]
+Если \(x_1(t)\to 0\), то \(\log|x_1(t)|\to-\infty\).
+Но интеграл от \(x_1^2\) неотрицателен, а интеграл от \(x_2\) сходится, поэтому \(\log|x_1(t)|\) не может стремиться к \(-\infty\).
+Полученное противоречие показывает, что \(W^s((0,0))\) есть ось ординат.
+
+Неустойчивое множество
+\[
+W^u((0,0))=\bigl\{p:\ \varphi^t(p)\to (0,0)\ \text{при}\ t\to-\infty\bigr\}
+\]
+совпадает с осью абсцисс.
+На этой оси явное решение стремится к нулю при \(t\to-\infty\).
+Если \(x_2(0)\ne 0\) и отрицательная полутраектория остаётся в полосе \(|x_1|<1\) до момента \(t=-N\), то
+\[
+|x_2(-N)|\ge |x_2(0)|e^{N}.
+\]
+При большом \(N\) траектория покидает любую окрестность нуля.
+Если решение разрушается за конечное отрицательное время или выходит из полосы раньше, оно тем более не стремится к нулю.
+Следовательно, \(W^u((0,0))\) есть ось абсцисс.
+
+Фазовый портрет приведён на рис.~\ref{fig:sol-21-3}.
+Траектории с оси ординат стремятся к нулю, остальные приближаются к оси абсцисс и уходят вдоль неё.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.52\textwidth]{images/hopf_task21_3.pdf}
+\caption{Фазовый портрет системы из задачи~\ref{task21-3}.}
+\label{fig:sol-21-3}
+\end{figure}
+
+\textbf{Решение задачи \ref{task-degenerate AH}}
+
+Запишем уравнение маятника в виде системы
+\[
+\dot x_1=x_2,\qquad \dot x_2=-\sin x_1-\mu x_2.
+\]
+Состояния равновесия на фазовом цилиндре --- точки \((k\pi,0)\).
+Нас интересует окрестность нуля.
+Матрица Якоби в нуле равна
+\[
+\begin{pmatrix}0&1\\-1&-\mu\end{pmatrix},
+\]
+собственные числа удовлетворяют уравнению \(\lambda^2+\mu\lambda+1=0\).
+При \(\mu=0\) они равны \(\pm i\), и вещественная часть пересекает ноль трансверсально: \(\alpha(\mu)=-\mu/2\), \(\alpha'(0)=-1/2\ne 0\).
+Необходимое спектральное условие бифуркации Андронова--Хопфа выполнено.
+
+При \(\mu=0\) система гамильтонова.
+Функция
+\[
+H(x_1,x_2)=\frac{x_2^2}{2}+1-\cos x_1
+\]
+является первым интегралом: \(\dot H=0\).
+В окрестности нуля линии уровня \(H=c\), \(0<c<2\), суть замкнутые кривые, окружающие нуль.
+Поэтому нуль --- центр, а не слабый фокус.
+В окрестности центра периодические траектории не изолированы, и предельного цикла нет.
+
+Отображение последования на полуоси \(\{x_1=0,\ x_2>0\}\) тождественно, поэтому все ляпуновские величины равны нулю.
+Условие \(L_1\ne 0\) теоремы о невырожденной бифуркации Андронова--Хопфа нарушено.
+Рождения предельного цикла при \(\mu=0\) не происходит.
+
+При \(\mu\ne 0\) производная того же первого интеграла равна \(\dot H=-\mu x_2^2\).
+Если \(\mu>0\), то \(\dot H\le 0\), и по принципу инвариантности нуль асимптотически устойчив.
+Если \(\mu<0\), нуль неустойчив.
+Малый предельный цикл, который сжимался бы к нулю при \(\mu\to 0\), не появляется: при \(\mu=0\) все близкие траектории уже периодические, а при \(\mu\ne 0\) энергия строго монотонна вне оси \(x_2=0\).
+
+Фазовые портреты приведены на рис.~\ref{fig:sol-pendulum}.
+При \(\mu=0\) вокруг нуля видны замкнутые траектории и сёдла \((\pm\pi,0)\).
+При \(\mu=0{,}25\) траектории наматываются на нуль, при \(\mu=-0{,}25\) уходят от нуля.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_pendulum_m025.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_pendulum_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_pendulum_p025.pdf}
+\caption{Маятник при \(\mu=-0{,}25\), \(\mu=0\) и \(\mu=0{,}25\).}
+\label{fig:sol-pendulum}
+\end{figure}
+
+\textbf{Решение задачи \ref{task-robinson}}
+
+(а)
+Начало координат --- состояние равновесия при любом \(\mu\).
+Линеаризация имеет вид
+\[
+\begin{pmatrix}\dot x_1\\ \dot x_2\end{pmatrix}
+=
+\begin{pmatrix}0&1\\-1&2\mu\end{pmatrix}
+\begin{pmatrix}x_1\\ x_2\end{pmatrix}
++O(\|x\|^2).
+\]
+Характеристический многочлен равен \(\lambda^2-2\mu\lambda+1\), поэтому
+\[
+\lambda_{1,2}=\mu\pm\sqrt{\mu^2-1}.
+\]
+При \(|\mu|<1\) собственные числа комплексно сопряжены и равны \(\mu\pm i\sqrt{1-\mu^2}\).
+При \(\mu=0\) они чисто мнимые: \(\pm i\).
+При \(|\mu|>1\) оба собственных числа вещественны и одного знака с \(\mu\).
+
+(б)
+При \(\mu=0\) след матрицы Якоби обращается в ноль, определитель положителен, и \(\frac{d}{d\mu}\operatorname{Re}\lambda=\!1\ne 0\).
+Вычислим \(L_1\) по формуле~\eqref{eq:bautin-simple}.
+Здесь \(a=d=0\), \(b=1\), \(c=-1\), \(\delta=1\), ненулевые кубические коэффициенты второго уравнения суть \(b_{21}=1\) и \(b_{03}=1\).
+Подстановка даёт \(L_1=\pi>0\).
+Тот же коэффициент получается численно из отображения последования.
+
+По теореме~\ref{thm:ah} при \(\mu=0\) происходит бифуркация Андронова--Хопфа.
+Поскольку \(L_1>0\), слабый фокус неустойчив.
+При малых \(\mu<0\) нуль асимптотически устойчив по первому приближению, и вокруг него существует неустойчивый предельный цикл.
+Бифуркация субкритическая, периодическая орбита отталкивающая.
+При \(\mu\ge 0\) малого цикла в окрестности нуля нет: при \(\mu=0\) траектории уходят от неустойчивого фокуса, при \(\mu>0\) нуль неустойчив уже по линейному приближению.
+
+Портреты приведены на рис.~\ref{fig:sol-robinson}.
+При \(\mu=-0{,}12\) внутренняя траектория стремится к нулю, внешняя уходит от неустойчивого цикла.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_robinson_m012.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_robinson_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_robinson_p012.pdf}
+\caption{Система задачи~\ref{task-robinson} при \(\mu=-0{,}12\), \(\mu=0\) и \(\mu=0{,}12\).}
+\label{fig:sol-robinson}
+\end{figure}
+
+\textbf{Решение задачи \ref{task-weak-focus}}
+
+(а)
+При \(\mu=0\) система имеет вид
+\[
+\dot x_1=x_2,\qquad \dot x_2=-x_1-x_1^2 x_2.
+\]
+Возьмём \(V=(x_1^2+x_2^2)/2\).
+Тогда
+\[
+\dot V=x_1 x_2+x_2(-x_1-x_1^2 x_2)=-x_1^2 x_2^2\le 0.
+\]
+Множество \(\dot V=0\) есть объединение осей.
+На оси \(x_1=0\) имеем \(\dot x_1=x_2\), \(\dot x_2=0\), поэтому целая траектория лежит на этой оси только если \(x_2=0\).
+На оси \(x_2=0\) имеем \(\dot x_1=0\), \(\dot x_2=-x_1\), и целая траектория снова сводится к нулю.
+По принципу инвариантности нуль асимптотически устойчив.
+Экспоненциальной устойчивости нет: линейная часть --- центр.
+
+(б)
+Матрица Якоби в нуле равна
+\[
+\begin{pmatrix}\mu&1\\-1&\mu\end{pmatrix}.
+\]
+Собственные числа равны \(\mu\pm i\).
+При переходе \(\mu\) через ноль они пересекают мнимую ось трансверсально.
+
+(в)
+При \(\mu=0\) ненулевой кубический коэффициент есть \(b_{21}=-1\).
+Формула~\eqref{eq:bautin-simple} даёт \(L_1=-\pi/4<0\).
+Слабый фокус устойчив, что согласуется с пунктом~(а).
+При малых \(\mu>0\) нуль неустойчив, и рождается устойчивый предельный цикл.
+Бифуркация суперкритическая, периодическая орбита притягивающая.
+Портреты приведены на рис.~\ref{fig:sol-weak}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_weak_focus_m02.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_weak_focus_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_weak_focus_p02.pdf}
+\caption{Система задачи~\ref{task-weak-focus} при \(\mu=-0{,}2\), \(\mu=0\) и \(\mu=0{,}2\).}
+\label{fig:sol-weak}
+\end{figure}
+
 \section{Практическая работа №10}
 
+\textbf{Решение задачи \ref{task-Brusselator}}
 
+Состояния равновесия находятся из системы
+\[
+a-(b+1)x_1+x_1^2 x_2=0,\qquad x_1(b-x_1 x_2)=0.
+\]
+Так как \(a>0\), значение \(x_1=0\) не подходит.
+Остаётся единственное равновесие \(x_1=a\), \(x_2=b/a\).
+
+Матрица Якоби
+\[
+J=
+\begin{pmatrix}
+-(b+1)+2x_1 x_2 & x_1^2\\
+b-2x_1 x_2 & -x_1^2
+\end{pmatrix}
+\]
+в этой точке равна
+\[
+J(a,b/a)=
+\begin{pmatrix}
+b-1 & a^2\\
+-b & -a^2
+\end{pmatrix}.
+\]
+След равен \(b-1-a^2\), определитель равен \(a^2>0\).
+Равновесие асимптотически устойчиво при \(b<1+a^2\) и неустойчиво при \(b>1+a^2\).
+
+При \(b=1+a^2\) след равен нулю, определитель равен \(a^2\), собственные числа равны \(\pm ia\).
+Производная вещественной части по параметру \(b\) равна \(1/2\ne 0\).
+
+Сдвинем равновесие в ноль и положим \(b=1+a^2\).
+Формула Баутина~\eqref{eq:bautin} даёт
+\[
+L_1=-\frac{\pi(a^2+2)}{4a^3}<0.
+\]
+Следовательно, слабый фокус устойчив, и бифуркация суперкритическая.
+Условие суперкритической бифуркации Андронова--Хопфа:
+\[
+b=1+a^2,\qquad a>0.
+\]
+При \(b>1+a^2\) и малом \(b-1-a^2\) вокруг неустойчивого равновесия существует устойчивый предельный цикл.
+
+Для портретов взято \(a=1\), тогда критическое значение равно \(b=2\), а \(L_1=-3\pi/4\).
+На рис.~\ref{fig:sol-brusselator} при \(b=1{,}6\) траектории стремятся к равновесию, при \(b=2\) сходимость медленная, при \(b=2{,}4\) виден устойчивый цикл.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_brusselator_16.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_brusselator_20.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_brusselator_24.pdf}
+\caption{Брюсселятор при \(a=1\) и \(b=1{,}6\), \(b=2\), \(b=2{,}4\).}
+\label{fig:sol-brusselator}
+\end{figure}
 
 \textbf{Решение задачи \ref{task-AH}}
-	\begin{enumerate}
-	\item 
-	Для анализа задачи удобнее записать её в виде системы первого порядка. Введём обозначение
-	\[\dot x_1 =x_2\]
-	Тогда уравнение Рэлея \(\ddot{x}_1+\dot x_1^3-2\mu\dot x_1+x_1=0\) переписывается как:
-	\begin{equation}\label{eq:system 61-1}
-		\begin{cases}
-			\dot x_1 =x_2\\
-			\dot x_2=-x_1-x_2^3+2\mu x_2
-		\end{cases}
-	\end{equation}
-	Найдем состояния равновесия. Из 1 уравнения \(x_2=0\). Подставляя во второе \(x_1=0\). Таким образом, есть единственная точка равновесия \((0,\ 0)\). Найдем якобиан системы в точке \((0, 0)\)
-	\[
-	J(0,\ 0)=\begin{pmatrix}
-		0&1\\
-		-1&2\mu
-	\end{pmatrix}
-	\]
-	Характеристический многочлен будет иметь следующие корни \(\lambda_{1,2}=\mu\pm i\sqrt{1-\mu^2}\). Заметим, что при \(|\mu|<1\) корни являются комплексно-сопряжёнными, а при \(\mu=0\) чисто мнимыми, что указывает на наличие бифуркации Андронова-Хопфа.
-	\\Для анализа поведения решения вблизи равновесия удобно перейти к нормальной форме.
-	Рассмотрим замену \(z=x_1+ix_2,\ \dot z=\dot x_1+i\dot x_2\)
-	\[
-	\begin{array}{cc}
-		& \dot z=x_2+i(-x_1-x_2^3+2\mu x_2)  \\
-		& x_1=\rm{Re}(z)=\frac{z+\overline{z}}{2},\ x_2=\rm{Im}(z)=\frac{z-\overline{z}}{2i}\\
-		& \dot z=\frac{z-\overline{z}}{2i}+i(-\frac{z+\overline{z}}{2}-\frac{(z-\overline{z})^3}{8i}+2\mu\frac{z-\overline{z}}{2i})\\
-		&\dot z = z((2\mu+i)-|z|^2)\\
-	\end{array}
-	\]
-	Перейдем к полярным координатам \(z=re^{i\theta}\). 
-	\[
-	\dot r e^{i\theta}+re^{i\theta}i\dot\theta=re^{i\theta}((2\mu+i)-r^2)
-	\]
-	Поделим на \(e^{i\theta}\) и разделим на радиальную и угловую часть
-	\[
-	\begin{cases}
-		\dot r=2\mu r - r^3\\
-		\theta=1
-	\end{cases}
-	\]
-	Первой ляпуновской величиной \(L_1\) называют коэффициент \(\sigma(\alpha)\), получающийся после записи системы в нормальной форме в полярных координатах:
-	\[
-	\begin{cases}
-		\dot r=\alpha r+\sigma_1(\alpha)r^3+...\\
-		\dot\theta=1+\rm{Im}A^{'}_{21}r^2+...
-	\end{cases}
-	\]
-	\(L_1=-1\). Это указывает на суперкритическую бифуркацию. При \(\mu<0\) состояние равновесия устойчиво.  При \(\mu=0\) состояние равновесия переходит в предельный цикл, устойчивость состояния равновесия передаётся предельному циклу. При \(\mu>0\) состояние равновесия неустойчиво, имеется устойчивый предельный цикл.
-	\\\\
-	\textbf{Фазовые портреты}
-	Ниже приведены фазовые портреты для различных значений параметра \(\mu\). Черные линии --- траектории фазового пространства, красная точка --- неустойчивое равновесие, зеленая точка --- устойчивое равновесие, оранжевая линия --- предельный цикл.
-	\begin{figure}[ht]
-		\centering
-		\includegraphics[width=0.5\textwidth]{images/AH1phase_portrait_-5.pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 61-1} при \(\mu=-0.5\).}
-		\label{fig:61-1 mu=-0.5}
-	\end{figure}
-	\begin{figure}[ht]
-		\centering
-		\includegraphics[width=0.5\textwidth]{images/AH1phase_portrait_0.pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 61-1} при \(\mu=0\).}
-		\label{fig:61-1 mu=0}
-	\end{figure}
-	
-	\begin{figure}[ht]
-		\centering
-		\includegraphics[width=0.5\textwidth]{images/AH1phase_portrait_5.pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 61-1} при \(\mu=0.5\).}
-		\label{fig:61-1 mu=0.5}
-	\end{figure}
-	
-	\item 
-	\begin{equation*}
-		\begin{aligned}
-			& \ddot x_1 - \mu(1 - x_1^2) \dot x_1 + x_1 = 0;
-		\end{aligned}
-	\end{equation*}
-	
-	
-	\item 
-	\begin{equation*}
-		\begin{aligned}
-			& \dot x_1 = x_2,\\
-			& \dot x_2 = -x_1 + \mu x_2 + x_1^2 + x_1x_2 + x_2^2;
-		\end{aligned}
-	\end{equation*}
-	
-	
-	\item  
-	\begin{equation*}
-		\begin{aligned}
-			& \dot x_1 = \mu(1 - x_1x_2^2 + A(x_2 - 1)),\\
-			& \dot x_2 = x_1x_2^2 - x_2.
-		\end{aligned}
-	\end{equation*}
+
+\begin{enumerate}
+\item
+Уравнение Рэлея запишем системой
+\begin{equation}
+\label{eq:rayleigh-sys}
+\dot x_1=x_2,\qquad \dot x_2=-x_1-x_2^3+2\mu x_2.
+\end{equation}
+Единственное состояние равновесия --- начало координат.
+Матрица Якоби равна
+\[
+\begin{pmatrix}0&1\\-1&2\mu\end{pmatrix},
+\]
+собственные числа при \(|\mu|<1\) равны \(\mu\pm i\sqrt{1-\mu^2}\).
+При \(\mu=0\) они чисто мнимые, и вещественная часть проходит через ноль со скоростью \(1\).
+
+При \(\mu=0\) имеем \(a=d=0\), \(b=1\), \(c=-1\), \(\delta=1\) и единственный ненулевой нелинейный коэффициент \(b_{03}=-1\).
+Формула~\eqref{eq:bautin-simple} даёт
+\[
+L_1=-\frac{3\pi}{4}<0.
+\]
+Кубическая нормальная форма здесь не совпадает с самой системой: член \(-x_2^3\) не равен \(-z|z|^2\).
+Поэтому первую ляпуновскую величину нельзя читать как коэффициент нормальной формы без приведения.
+
+Так как \(L_1<0\), бифуркация суперкритическая.
+При \(\mu<0\) нуль устойчив, при \(\mu>0\) нуль неустойчив и окружён устойчивым предельным циклом.
+Портреты приведены на рис.~\ref{fig:sol-rayleigh}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_rayleigh_m025.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_rayleigh_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_rayleigh_p025.pdf}
+\caption{Уравнение Рэлея при \(\mu=-0{,}25\), \(\mu=0\) и \(\mu=0{,}25\).}
+\label{fig:sol-rayleigh}
+\end{figure}
+
+\item
+Классический осциллятор ван дер Поля из условия задачи,
+\[
+\ddot x_1-\mu(1-x_1^2)\dot x_1+x_1=0,
+\]
+имеет единственное равновесие в нуле.
+Матрица Якоби равна
+\[
+\begin{pmatrix}0&1\\-1&\mu\end{pmatrix},
+\]
+собственные числа при \(|\mu|<2\) равны \(\frac{\mu}{2}\pm i\sqrt{1-\mu^2/4}\).
+При \(\mu=0\) они равны \(\pm i\), и трансверсальность выполнена.
+
+Однако при \(\mu=0\) система линейна: \(\ddot x_1+x_1=0\).
+Все траектории периодические, отображение последования тождественно, и все ляпуновские величины равны нулю.
+Невырожденная теорема Андронова--Хопфа не применяется.
+При малом \(\mu>0\) устойчивый цикл действительно существует, но его амплитуда стремится к \(2\), а не к нулю.
+Это видно на рис.~\ref{fig:sol-vdp-manual}: при \(\mu=0\) портрет состоит из окружностей, при \(\mu=0{,}4\) цикл имеет радиус порядка единицы.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_manual_m03.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_manual_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_manual_p04.pdf}
+\caption{Классический осциллятор ван дер Поля при \(\mu=-0{,}3\), \(\mu=0\) и \(\mu=0{,}4\).}
+\label{fig:sol-vdp-manual}
+\end{figure}
+
+В лекции осциллятор записан иначе:
+\[
+\ddot x-(\mu-x^2)\dot x+x=0.
+\]
+При \(\mu=0\) кубический член \(-x^2\dot x\) сохраняется.
+Для системы \(\dot x_1=x_2\), \(\dot x_2=-x_1+(\mu-x_1^2)x_2\) формула Баутина даёт \(L_1=-\pi/4<0\).
+Бифуркация при \(\mu=0\) суперкритическая, и при малых \(\mu>0\) рождается устойчивый цикл амплитуды порядка \(\sqrt{\mu}\).
+Портреты этой записи приведены на рис.~\ref{fig:sol-vdp-lecture}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_lecture_m025.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_lecture_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_vdp_lecture_p025.pdf}
+\caption{Запись осциллятора ван дер Поля из лекции при \(\mu=-0{,}25\), \(\mu=0\) и \(\mu=0{,}25\).}
+\label{fig:sol-vdp-lecture}
+\end{figure}
+
+\item
+В примере Баутина равновесие единственно и совпадает с нулём.
+Матрица Якоби равна
+\[
+\begin{pmatrix}0&1\\-1&\mu\end{pmatrix},
+\]
+поэтому спектральное условие бифуркации выполнено при \(\mu=0\).
+
+При \(\mu=0\) квадратичные коэффициенты второго уравнения равны \(b_{20}=b_{11}=b_{02}=1\).
+Формула~\eqref{eq:bautin-simple} даёт \(L_1=\pi/2>0\).
+Слабый фокус неустойчив.
+При малых \(\mu<0\) нуль устойчив по первому приближению, и существует неустойчивый предельный цикл.
+Бифуркация субкритическая, периодическая орбита отталкивающая.
+При \(\mu=-0{,}15\) траектории внутри цикла стремятся к нулю, а снаружи уходят из окрестности; см. рис.~\ref{fig:sol-bautin}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_bautin_m015.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_bautin_0.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_bautin_p015.pdf}
+\caption{Пример Баутина при \(\mu=-0{,}15\), \(\mu=0\) и \(\mu=0{,}15\).}
+\label{fig:sol-bautin}
+\end{figure}
+
+\item
+Рассмотрим модель рекламы при \(\mu\ne 0\).
+Из второго уравнения \(x_2(x_1 x_2-1)=0\).
+Если \(x_2=0\), первое уравнение даёт \(\mu(1-A)=0\), поэтому при \(A\ne 1\) равновесия с \(x_2=0\) нет.
+Если \(x_1 x_2=1\), первое уравнение сводится к \(\mu(1-A)(1-x_2)=0\).
+При \(A\ne 1\) получаем равновесие \((1,1)\).
+
+Матрица Якоби в точке \((1,1)\) равна
+\[
+\begin{pmatrix}
+-\mu & \mu(A-2)\\
+1 & 1
+\end{pmatrix}.
+\]
+След равен \(1-\mu\), определитель равен \(\mu(1-A)\).
+Бифуркация Андронова--Хопфа возможна только при \(A<1\): тогда при \(\mu=1\) след равен нулю, а определитель положителен.
+Собственные числа равны \(\pm i\sqrt{1-A}\), и производная вещественной части по \(\mu\) равна \(-1/2\ne 0\).
+
+Сдвиг равновесия в ноль и формула~\eqref{eq:bautin} дают
+\[
+L_1=\frac{\pi}{4\sqrt{1-A}\,(A-2)}.
+\]
+При \(A<1\) имеем \(L_1<0\).
+При \(\mu=1\) и \(A=0\) получается \(L_1=-\pi/8\).
+Слабый фокус устойчив.
+След положителен при \(\mu<1\), поэтому устойчивый цикл существует при малых \(1-\mu>0\).
+Если параметр \(\mu\) возрастает и проходит единицу, устойчивый цикл стягивается к равновесию, после чего равновесие становится устойчивым.
+Бифуркация суперкритическая, цикл притягивающий.
+
+При \(A>1\) определитель в критической точке отрицателен, равновесие седловое, и бифуркации Андронова--Хопфа нет.
+При \(A=1\) определитель обращается в ноль вместе со следом, и условия теоремы~\ref{thm:ah} не выполнены.
+
+Портреты для \(A=0\) приведены на рис.~\ref{fig:sol-advertising}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.32\textwidth]{images/hopf_advertising_095.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_advertising_10.pdf}\hfill
+\includegraphics[width=0.32\textwidth]{images/hopf_advertising_105.pdf}
+\caption{Модель рекламы при \(A=0\) и \(\mu=0{,}95\), \(\mu=1\), \(\mu=1{,}05\).}
+\label{fig:sol-advertising}
+\end{figure}
 \end{enumerate}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
 
 \textbf{Решение задачи \ref{task39}}
 
-Рассмотрим функцию Ляпунова
-\begin{equation*}
-	\begin{aligned}
-		&  V(x_1,x_2) = \frac{x_1^2+x_2^2}{2}
-	\end{aligned}
-\end{equation*}
-и её производную в силу системы:
-\begin{equation*}
-	\begin{aligned}
-		&  \dot V(x_1,x_2) = x_1f(x_1,x_2)+x_2g(x_1,x_2) = -x_1^4-2x_1^2x_2^2-x_2^4 = -(x_1^2+x_2^2)^2.
-	\end{aligned}
-\end{equation*}
-Для нахождения ляпуновских величин нужно, чтобы производная имела вид
-\begin{equation*}
-	\begin{aligned}
-		& \dot V(x_1,x_2) = w_1(x_1^2+x_2^2)^2+w_2(x_1^2+x_2^2)^3+ \ldots
-	\end{aligned}
-\end{equation*}
-По определению первая ляпуновская величина $\sigma_1 = 2\pi w_1 = -2\pi$.
-Более того, работает теорема Ляпунова и нулевое состояние равновесия асимптотически устойчиво.
+Система уже записана в виде~\eqref{eq:weak-focus}.
+Возьмём \(V=(x_1^2+x_2^2)/2\).
+Тогда
+\[
+\dot V=-(x_1^2+x_2^2)^2.
+\]
+Производная уже имеет вид \(w_1(x_1^2+x_2^2)^2\) с константой Ляпунова \(w_1=-1\).
+Поэтому
+\[
+L_1=2\pi w_1=-2\pi.
+\]
+Та же величина получается из формулы Баутина и из радиального уравнения \(\dot r=-r^3\): за время, близкое к \(2\pi\), приращение радиуса имеет главный член \(-2\pi r^3\).
 
-%После полярной замены исходная система имеет вид
-%\begin{equation*}
-%	\begin{aligned}
-%		& \dot r = -r^3,\\
-%		& \dot \varphi = 1.
-%	\end{aligned}
-%\end{equation*}
+Так как \(L_1<0\), нуль асимптотически устойчив.
+Это же следует из теоремы Ляпунова: \(V\) положительно определена, \(\dot V\) отрицательно определена.
+Фазовый портрет приведён на рис.~\ref{fig:sol-task39}.
 
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.48\textwidth]{images/hopf_task39.pdf}
+\caption{Фазовый портрет системы задачи~\ref{task39}.}
+\label{fig:sol-task39}
+\end{figure}
 
 \textbf{Решение задачи \ref{task40}}
 
-Система примет вид:
+Для системы Льенара в записи задачи имеем \(a=d=0\), \(b=-1\), \(c=1\), \(\delta=1\), и ненулевые коэффициенты
+\[
+b_{20}=g_{20},\quad b_{11}=g_{11},\quad b_{30}=g_{30},\quad b_{21}=g_{21}.
+\]
+Формула~\eqref{eq:bautin-simple} даёт
+\[
+L_1=\frac{\pi}{4}(g_{21}-g_{11}g_{20}).
+\]
+Тот же результат даёт построение функции Ляпунова: константа Ляпунова равна \(w_1=(g_{21}-g_{11}g_{20})/8\), и \(L_1=2\pi w_1\).
+Разложение решения по степеням начального отклонения тоже приводит к коэффициенту возвращения \(\frac{\pi}{4}(g_{21}-g_{11}g_{20})\).
 
-\begin{equation}
-	\begin{matrix}
-		\dot x_1=-x_2+\underbrace{0}_{f_3(x_1,x_2)}+o((|x_1|+|x_2|)^3),\\
-		%\dot x_2=x_1+\underbrace{g_{11}x_1x_2+g_{21}x_1^2x_2+g_{20}x_1^2+g_{30}x_1^3}_{g_3(x_1,x_2)}+o((|x_1|+|x_2|)^2),
-		\dot x_2=x_1+\underbrace{g_{11}x_1x_2+g_{21}x_1^2x_2+g_{20}x_1^2+g_{30}x_1^3}_{g_3(x_1,x_2)}+o((|x_1|+|x_2|)^3),
-	\end{matrix}
-\end{equation}
+Если \(g_{21}<g_{11}g_{20}\), слабый фокус устойчив.
+Если \(g_{21}>g_{11}g_{20}\), слабый фокус неустойчив.
+Если \(g_{21}=g_{11}g_{20}\), первая ляпуновская величина обращается в ноль, и нужно вычислять следующую.
 
-Рассмотрим функцию Ляпунова:
-
-\begin{equation}
-	V(x_1,x_2)=\underbrace{V_2(x_1,x_2)}_{\dfrac{x_1^2+x_2^2}{2}}+V_3(x_1,x_2)+V_4(x_1,x_2)
-\end{equation}
-
-Найдем производную в силу системы:
-\begin{equation}
-	\begin{matrix}
-		\dot V(x_1,x_2) = \dot V_2(x_1,x_2) + \dot V_3(x_1,x_2)\\
-		%\dot V_2(x_1,x_2)=x_2g(x_1,x_2)=\underbrace{g_{11}x_1x_2^2+g_{20}x_1^2x_2}_{W_3}+\underbrace{g_{21}x_1^2x_2^2+g_{30}x_1^3x_2}_{W_4}+...\\
-		\dot V_2(x_1,x_2)=x_2g(x_1,x_2)=\underbrace{g_{11}x_1x_2^2+g_{20}x_1^2x_2}_{W_3}+\underbrace{g_{21}x_1^2x_2^2+g_{30}x_1^3x_2}_{W_4}\\
-		\dot V_3(x_1,x_2)=\underbrace{-x_2\dfrac{\partial V_3}{\partial x_1}+x_1\dfrac{\partial V_3}{\partial x_2}}_{W_3}
-		+\underbrace{(g_{11}x_1x_2+g_{20}x_1^2)\dfrac{\partial V_3}{\partial x_2}}_{W_4}+\underbrace{(g_{21}x_1^2x_2+g_{30}x_1^3)\dfrac{\partial V_3}{\partial x_2}}_{W_5}\\
-		\dot V_4(x_1,x_2)=\underbrace{-x_2\dfrac{\partial V_4}{\partial x_1}+x_1\dfrac{\partial V_4}{\partial x_2}}_{W_4}
-		+\underbrace{g\dfrac{\partial V_4}{\partial x_2}}_{W_5+W_6}
-	\end{matrix}
-\end{equation}
-
-Найдем
-\begin{equation}
-	W_3(x_1,x_2)=V_{21}x_1^3+(g_{20}+2V_{12}-3V_{30})x_1^2x_2+(g_{11}+3V_{03}-2V_{21})x_1x_2^2-V_{12}x_2^3
-\end{equation}
-
-Распишем слагаемое четвертой степени для $\dot V_3(x_1,x_2)$:
-\begin{equation}
-	\begin{split}
-		%g\dfrac{\partial V_3}{\partial x_2}=(V_{21}x_1^2+2V_{12}x_1x_2+3V_{03}x_2^2)(g_{11}x_1x_2+g_{21}x_1^2x_2+...+g_{20}x_1^2+g_{30}x_1^3+...)=\\
-		%=\underbrace{V_{21}g_{20}x_1^4+(V_{21}g_{11}+2V_{12}g_{20})x_1^3x_2+2V_{12}g_{11}x_1^2x_2^2+3V_{03}g_{11}x_1x_2^3}_{W_4}+\underbrace{...}_{W_5+...}
-		(g_{11}x_1x_2+g_{20}x_1^2)\dfrac{\partial V_3}{\partial x_2}=(V_{21}x_1^2+2V_{12}x_1x_2+3V_{03}x_2^2)(g_{11}x_1x_2+g_{20}x_1^2)=\\
-		=\underbrace{V_{21}g_{20}x_1^4+(V_{21}g_{11}+2V_{12}g_{20})x_1^3x_2+(3V_{03}g_{20}+2V_{12}g_{11})x_1^2x_2^2+3V_{03}g_{11}x_1x_2^3}_{W_4}
-	\end{split}
-\end{equation}
-
-Распишем первое слагаемое для $\dot V_4(x_1,x_2)$:
-\begin{equation}
-	\begin{matrix}
-		-x_2\dfrac{\partial V_4}{\partial x_1}+x_1\dfrac{\partial V_4}{\partial x_2}\\
-		=\underbrace{V_{31}x_1^4+(2V_{22}-4V_{40})x_1^3x_2+(3V_{13}-3V_{31})x_1^2x_2^2+(4V_{04}-2V_{22})x_1x_2^3-V_{13}x_2^4}_{W_4}
-	\end{matrix}
-\end{equation}
-
-
-Приведем производную к искомому виду, найдя коэффициенты \(V_{i,j},1\leq i,j\leq4\): 
-\begin{equation}
-	\dot V(x_1,x_2) = w_1(x_1^2+x_2^2)^2+...=W_4(x_1,x_2)+...
-\end{equation}
-
-В задании требуется найти первую ляпуновскую величину $w_1$, поэтому решим только систему для коэффициентов четвертого порядка $W_4$:
-\begin{equation}
-	\begin{cases}
-		W_4(x_1,x_2)-w_1(x_1^2+x_2^2)^2=0\\
-		V_{13}+V_{31}=0
-	\end{cases}
-\end{equation}
-
-Решим систему для $W_3(x_1,x_2)$, чтобы найти нужные позже коэффициенты:
-\begin{equation}
-	W_3(x_1,x_2)=0
-	\implies
-	\begin{cases}
-		V_{21}=0\\
-		V_{12}=0\\
-		V_{03}=-\dfrac{g_{11}}{3}\\
-		V_{30}=\dfrac{g_{20}}{3}
-	\end{cases}
-\end{equation}
-
-Решим систему для $W_4(x_1,x_2)$:
-\begin{equation}
-	\begin{cases}
-		W_4(x_1,x_2)-w_1(x_1^2+x_2^2)^2=0\\
-		V_{13}+V_{31}=0
-	\end{cases}
-\end{equation}
-
-Распишем:
-\begin{equation}
-	\begin{matrix}
-		(V_{21}g_{20}+V_{31})x_1^4+(g_{30}+V_{21}g_{11}+2V_{12}g_{20}+2V_{22}-4V_{40})x_1^3x_2+\\+(g_{21}+3V_{03}g_{20}+2V_{12}g_{11}+3V_{13}-3V_{31})x_1^2x_2^2+\\
-		+(3V_{03}g_{11}+4V_{04}-2V_{22})x_1x_2^3-V_{13}x_2^4=w_1(x_1^4+2x_1^2x_2^2+x_2^4)
-	\end{matrix}
-\end{equation}
-
-Получаем систему:
-\begin{equation}
-	\begin{cases}
-		V_{31}=w_1\\
-		g_{30}+V_{40}=0\\
-		g_{21}+3V_{03}g_{20}+3V_{13}-3V_{31}=2w_1\\
-		3V_{03}g_{11}+4V_{04}=0\\
-		-V_{13}=w_1\\
-		V_{22}=0
-	\end{cases}\implies
-	\begin{cases}
-		g_{21}-g_{11}g_{20}=8w_1\\
-		-g_{11}^2-4V_{04}=0
-	\end{cases}\implies
-	\begin{cases}
-		w_1=\dfrac{g_{21}-g_{11}g_{20}}{8}\\
-		V_{04}=-\dfrac{g_{11}^2}{4}
-	\end{cases}
-\end{equation}
-
-% Получаем систему:
-% \begin{equation}
-	%     \begin{cases}
-		%         V_{21}g_{20}+V_{31}=w_1\\
-		%         V_{21}g_{11}+2V_{12}g_{20}+2V_{22}-4V_{40}=0\\
-		%         3V_{03}g_{20}+2V_{12}g_{11}+3V_{13}-3V_{31}=2w_1\\
-		%         3V_{03}g_{11}+4V_{04}-2V_{22}=0\\
-		%         -V_{13}=w_1\\
-		%         V_{13}+V_{31}=0
-		%     \end{cases}\implies
-	%     \begin{cases}
-		%         V_{21}=0\\
-		%         V_{12}=\dfrac{2V_{40}-V_{22}}{g_{20}}\\
-		%         3V_{03}g_{20}+2V_{12}g_{11}=-4w_1\\
-		%         3\dfrac{2V_{22}-4V_{04}}{3g_{11}}g_{20}+2\dfrac{2V_{40}-V_{22}}{g_{20}}g_{11}=-4w_1\\
-		%         V_{31}=-V_{13}=w_1
-		%     \end{cases}
-	% \end{equation}
-
-Откуда найдем: $w_1=\dfrac{1}{8}(g_{21}-g_{11}g_{20})$ - константу Ляпунова (при $g_{21}\not=g_{11}g_{20}$). Тогда первая ляпуновская величина $L_1=\dfrac{\pi}{4}(g_{21}-g_{11}g_{20})$.
-
-
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.5\linewidth]{images/40plot}
-	\caption{Фазовый портрет при $g_{11}=g_{20}=0.3$}
-	\label{fig:plot}
-\end{figure}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
-
-
-
-
-\textbf{Решение задачи \ref{task41}}(\alarm{проверить, что из решения следует, что все ляпуновские величины равны 0})
-
-Интегралом системы первого приближения будет:
-$V_2(x_1,x_2) = \frac{x_1^2+x_2^2}{2}$. 
-Хотим получить представление $\dot V(x_1,x_2) = w_1(x_1^2+x_2^2)^2 + w_2 (x_1^2+x_2^2)^3+\ldots$ и определить коэффициенты $w_1, w_2$.
-
-Для этого возьмем $V_3(x_1,x_2) = a_1x_1^3 + a_2x_1^2x_2 + a_3x_1x_2^2 + a_4x_2^3$ и $V_4(x_1,x_2)  = b_1 x_1^4 + b_2 x_1^3x_2 + b_3 x_1^2x_2^2 + b_4 x_1x_2^3 + b_5 x_2^4$.
-Тогда
-\begin{equation*}
-\begin{aligned}
-& \dot V(x_1,x_2) = \frac{3}{2} x_1^2x_2 + \frac{1}{2}x_1^3x_2 + 
-\frac{\partial V_3}{\partial x_1}  \dot x_1 + \frac{\partial V_3}{\partial x_2}  \dot x_2 + \frac{\partial V_4}{\partial x_1}  \dot x_1 + \frac{\partial V_4}{\partial x_2}  \dot x_2,
-\end{aligned}
-\end{equation*}
-где
-\begin{equation*}
-\begin{aligned}
-& \frac{\partial V_3}{\partial x_1}  \dot x_1 = (3 a_1 x_1^2 +2a_2x_1x_2 + a_3x_2^2)(-x_2) = -3a_1x_1^2x_2 -2a_2x_1x_2^2 - a_3x_2^3,\\
-& \frac{\partial V_3}{\partial x_2} \dot x_2 = (a_2 x_1^2  + 2a_3x_1x_2 + 3a_4x_2^2)(x_1+\frac{3}{2}x_1^2 + \frac{1}{2}x_1^3),\\
-& \frac{\partial V_4}{\partial x_1}  \dot x_1 = (4b_1x_1^3 + 3b_2x_1^2x_2 + 2b_3x_1x_2^2 + b_4x_2^3)(-x_2),\\
-& \frac{\partial V_4}{\partial x_2}  \dot x_2 = (b_2x_1^3 + 2b_3x_1^2x_2 + 3b_4x_1x_2^2 + 4b_5x_2^3)(x_1+\frac{3}{2}x_1^2 + \frac{1}{2}x_1^3).
-\end{aligned}
-\end{equation*}
-В производной в силу системы встречаются многочлены $W_k(x_1,\ x_2)$ степеней $k = 3, 4, 5, 6$.
-Зануляем однородный многочлен $W_3$ (степени 3):
-\begin{equation*}
-\begin{aligned}
-& W_3 = \frac{3}{2}x_1^2x_2 -3a_1 x_1^2x_2 - 2a_2x_1x_2^2 - a_3x_2^3 + a_2x_1^3 + 2a_3x_1^2x_2 + 3a_4x_1x_2^2 = 0.
-\end{aligned}
-\end{equation*}
-Отсюда получаем
-\begin{equation*}
-\begin{aligned}
-& \frac{3}{2}-3a_1+2a_3 = 0,\ -2a_2 + 3a_4 = 0,\ a_3 = 0,\ a_2 = 0,
-\end{aligned}
-\end{equation*}
-то есть $a_1 = \frac{1}{2},\ a_2 = a_3 = a_4 = 0$.
-Теперь 
-\begin{equation*}
-\begin{aligned}
-& \frac{\partial V_3}{\partial x_1}  \dot x_1 = -\frac{3}{2}x_1^2x_2,\\
-& \frac{\partial V_3}{\partial x_2} \dot x_2 = 0.
-\end{aligned}
-\end{equation*}
-Зануляем коэффициенты в $W_5 =\frac{3}{2}b_2x_1^5 + 3b_3x_1^4x_2 + \frac{9}{2}b_4x_1^3x_2^2 +6b_5x_1^2x_2^3$:
-\begin{equation*}
-\begin{aligned}
-& b_2 = b_3 = b_4 = b_5 = 0.
-\end{aligned}
-\end{equation*}
-Теперь 
-\begin{equation*}
-\begin{aligned}
-& \frac{\partial V_4}{\partial x_1}  \dot x_1 = -4b_1x_1^3x_2,\\
-& \frac{\partial V_4}{\partial x_2}  \dot x_2 = 0
-\end{aligned}
-\end{equation*}
-и
-\begin{equation*}
-\begin{aligned}
-& \dot V(x_1,x_2) =  \frac{1}{2}x_1^3x_2 - 4b_1x_1^3x_2.
-\end{aligned}
-\end{equation*}
-Выбрав
-\begin{equation*}
-\begin{aligned}
-&b_1 = \frac{1}{8},
-\end{aligned}
-\end{equation*}
-получим искомое представление.
-Таким образом, $w_1 = w_2 = 0$ и ляпуновские величины $\sigma_1 = 2\pi w_1 = 0$, $\sigma_2 = 2\pi w_2 = 0$. 
+Для портрета взяты значения \(g_{11}=0{,}3\), \(g_{20}=0{,}3\), \(g_{21}=0\), \(g_{30}=-1\).
+Тогда \(L_1=-0{,}09\pi/4<0\), и нуль асимптотически устойчив.
+Портрет приведён на рис.~\ref{fig:sol-task40}.
 
 \begin{figure}[ht]
-	\centering
-	\includegraphics[width=0.6\linewidth]{images/41_plot}
+\centering
+\includegraphics[width=0.48\textwidth]{images/hopf_task40_lienard.pdf}
+\caption{Система Льенара при \(g_{11}=g_{20}=0{,}3\), \(g_{21}=0\), \(g_{30}=-1\).}
+\label{fig:sol-task40}
 \end{figure}
 
+\textbf{Решение задачи \ref{task41}}
 
+Система имеет вид
+\[
+\dot x_1=-x_2,\qquad \dot x_2=x_1+\frac32 x_1^2+\frac12 x_1^3.
+\]
+Функция
+\[
+H(x_1,x_2)=\frac{x_2^2}{2}-\frac{x_1^2}{2}-\frac{x_1^3}{2}-\frac{x_1^4}{8}
+\]
+есть первый интеграл:
+\[
+\dot H=x_2\dot x_2-\Bigl(x_1+\frac32 x_1^2+\frac12 x_1^3\Bigr)\dot x_1=0.
+\]
+В окрестности нуля \(H(x_1,x_2)=\frac12(x_1^2+x_2^2)+o(x_1^2+x_2^2)\), поэтому линии уровня \(H=c\) при малых \(c>0\) замкнуты и окружают нуль.
+Нуль --- центр.
+Отображение последования тождественно, и все ляпуновские величины равны нулю:
+\[
+L_k=0,\qquad k\ge 1.
+\]
+В частности, первая и вторая ляпуновские величины равны нулю.
 
+Тот же вывод для \(L_1\) и \(L_2\) получается методом функций Ляпунова.
+Многочлен \(W_3\) уничтожается выбором \(V_3=\frac12 x_1^3\).
+Затем коэффициент при \(x_1^4\) в \(V_4\) можно взять равным \(1/8\), и производная обращается в ноль с точностью до членов шестого порядка.
+Поскольку первый интеграл существует, эта процедура зануляет все последующие константы Ляпунова, а не только две первые.
 
+Равенство всех ляпуновских величин нулю следует именно из существования центра, а не только из обращения в ноль \(w_1\) и \(w_2\).
 
+Фазовый портрет приведён на рис.~\ref{fig:sol-task41}.
+Вблизи нуля траектории замкнуты.
+Дальше от нуля расположены другие состояния равновесия приведённой системы Дуффинга, и часть траекторий уже не лежит в малой окрестности центра.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.52\textwidth]{images/hopf_task41_duffing.pdf}
+\caption{Приведённая система Дуффинга из задачи~\ref{task41}.}
+\label{fig:sol-task41}
+\end{figure}
 
 \section{Практическая работа №11}
 
@@ -9137,7 +10030,7 @@ $$
     \lstinputlisting[language=Python, caption={Построение фазовых портретов к разделам о топологической эквивалентности и простейших бифуркациях с помощью модуля \texttt{phase\_portrait.py}}, label = listing:bif-tasks-figures]{python/bif_phase_portraits.py}
     
     
-    \lstinputlisting[language=Python, caption={Построение фазового портрета на рис.~\ref{fig:61-1 mu=-0.5}--\ref{fig:61-1 mu=0.5}.}, label = listing:task61-1]{python/AH1phase_portrait.py}
+    \lstinputlisting[language=Python, caption={Построение фазовых портретов для раздела о бифуркации Андронова--Хопфа}, label=listing:hopf-portraits]{python/andronov_hopf/portraits.py}
 \endgroup
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
