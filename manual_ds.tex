@@ -102,6 +102,7 @@
 
 \theoremstyle{boldplain}
 \newtheorem{theorem}{Теорема}
+\newtheorem{corollary}{Следствие}
 \newtheorem{lemma}{Лемма}\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
 
 \newtheoremstyle{colordefinition}
@@ -1579,6 +1580,146 @@ $\varphi^{t_k+s}(p_k)=\varphi^{s}\bigl(\varphi^{t_k}(p_k)\bigr)$
 \section{Устойчивость по Пуассону}
 \label{sec:intro-poisson}
 
+\subsection*{Определение и свойства}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
+
+\begin{definition}\label{def:poisson-positive}
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{положительно устойчивыми по Пуассону}, если для любой окрестности $U(p)$ точки $p$, $\forall T>0,$ $\exists t>T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
+\end{definition}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.23\linewidth]{images/poisson_stability_image.pdf}
+\caption{Устойчивость по Пуассону.}
+\label{fig:poisson-stability}
+\end{figure}
+
+Для обратимых систем ($\mathbb{T} \in \{\mathbb{R},\ \mathbb{Z}\}$) аналогично вводится отрицательная устойчивость по Пуассону:
+
+\begin{definition}\label{def:poisson-negative}
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{отрицательно устойчивыми по Пуассону}, если для любой окрестности $U(p)$ точки $p$, $\forall T<0,$ $\exists t<T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
+\end{definition}
+
+\begin{remark}
+Иногда в книгах положительно устойчивые по Пуассону движения называют рекуррентными (не путать с рекуррентными движениями, определение которых будет дано в следующей лекции).
+\end{remark}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
+
+\begin{definition}\label{def:poisson-stable}
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{устойчивыми по Пуассону}, если они и положительно, и отрицательно устойчивы по Пуассону.
+\end{definition}
+
+\textbf{Обозначения:}
+\begin{itemize}
+\item $P^+ = P^+(\varphi^t)$ --- множество всех положительно устойчивых по Пуассону точек
+
+\item $P^- = P^-(\varphi^t)$ --- множество всех отрицательно устойчивых по Пуассону точек
+
+\item $P = P(\varphi^t)$ --- множество всех устойчивых по Пуассону точек
+
+\end{itemize}
+
+
+Примеры устойчивых по Пуассону движений:
+
+\begin{itemize}
+\item состояния равновесия
+\item периодические движения
+\end{itemize}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[trim=0 80bp 0 0,clip,width=0.60\linewidth]{images/poisson_stable_image.pdf}
+\caption{Примеры устойчивых по Пуассону движений.}
+\label{fig:poisson-stable}
+\end{figure}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
+
+\begin{lemma}\label{lem:poisson-omega}
+Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону $\iff\ p\in\omega(p)$.
+\end{lemma}
+\begin{proof}
+Пусть движение положительно устойчиво по Пуассону. Возьмём последовательность $\varepsilon_n\downarrow0$. Для каждого $n$ найдётся $t_n>n$ такое, что $\varphi^{t_n}(p)\in B_{\varepsilon_n}(p)$. Тогда $t_n\to+\infty$ и $\varphi^{t_n}(p)\to p$, откуда $p\in\omega(p)$.
+
+Обратно, если $p\in\omega(p)$, то есть $t_n\to+\infty$ с $\varphi^{t_n}(p)\to p$. Для любой окрестности $U(p)$ и любого $T>0$ при достаточно большом $n$ выполнено $t_n>T$ и $\varphi^{t_n}(p)\in U(p)$.
+\end{proof}
+
+\begin{corollary}\label{cor:poisson-criterion}
+В обратимой системе движение $\varphi^{(\cdot)}(p)$ устойчиво по Пуассону $\iff p\in\omega(p)\cap\alpha(p)$.
+\end{corollary}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
+
+\begin{theorem}\label{thm:poisson-semitrajectory}
+Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону.
+Тогда любое движение, которое начинается на $\gamma^{+}(p)$, положительно устойчиво по Пуассону.
+\end{theorem}
+\begin{proof}
+Возьмём $q=\varphi^s(p)$ при $s\in\mathbb T_+$. По лемме~\ref{lem:poisson-omega} существует последовательность $t_n\to+\infty$ такая, что $\varphi^{t_n}(p)\to p$. По полугрупповому свойству и непрерывности $\varphi^s$
+\[
+  \varphi^{t_n}(q)=\varphi^s\bigl(\varphi^{t_n}(p)\bigr)\longrightarrow \varphi^s(p)=q.
+\]
+По той же лемме точка $q$ положительно устойчива по Пуассону.
+\end{proof}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
+
+\begin{theorem}\label{thm:poisson-closure}
+Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону
+$\iff$
+$\omega(p) = {\rm cl}\left(\gamma^{+}(p)\right) = {\rm cl}\left(\gamma(p)\right)$.
+\end{theorem}
+
+\begin{proof}
+Пусть движение положительно устойчиво по Пуассону. По лемме~\ref{lem:poisson-omega} найдётся последовательность $t_n\to+\infty$ с $\varphi^{t_n}(p)\to p$. Для любого $s\in\mathbb T$ обратимость позволяет применить непрерывное отображение $\varphi^s$, в том числе при $s<0$. Получаем $\varphi^{t_n+s}(p)\to\varphi^s(p)$ и $t_n+s\to+\infty$, поэтому $\gamma(p)\subseteq\omega(p)$. Множество $\omega(p)$ замкнуто, и
+\[
+  \operatorname{cl}\gamma(p)\subseteq\omega(p)
+  \subseteq\operatorname{cl}\gamma^+(p)
+  \subseteq\operatorname{cl}\gamma(p).
+\]
+Значит, все три множества совпадают. Обратно, если $\omega(p)=\operatorname{cl}\gamma^+(p)$, то $p\in\omega(p)$, и по лемме~\ref{lem:poisson-omega} движение положительно устойчиво по Пуассону.
+\end{proof}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
+
+\begin{theorem}\label{thm:poisson-alpha-omega}
+Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону
+$\implies\ \alpha(p) \subset \omega(p)$.
+\end{theorem}
+
+\begin{proof}
+По теореме~\ref{thm:poisson-closure} имеем
+$\alpha(p)\subseteq\operatorname{cl}\gamma^-(p)\subseteq\operatorname{cl}\gamma(p)=\omega(p)$.
+\end{proof}
+
+\begin{corollary}\label{cor:poisson-alpha-omega}
+Движение $\varphi^{(\cdot)}(p)$ устойчиво по Пуассону $\implies\ \alpha(p) = \omega(p)$.
+\end{corollary}
+
+\subsection*{Промежуточный итог}
+
+$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
+
+\bigskip
+
+\begin{center}
+движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону
+
+$\Big\Updownarrow$
+
+$p\in\omega(p) = {\rm cl}\left(\gamma^{+}(p)\right) = {\rm cl}\left(\gamma(p)\right)$
+
+$\Big\Downarrow$
+
+\begin{itemize}
+\item $\alpha(p) \subset \omega(p)$
+\item любое движение, которое начинается на $\gamma^{+}(p)$, положительно устойчиво по Пуассону
+\end{itemize}
+\end{center}
+
 \section{Блуждающие и неблуждающие точки. Центральные движения}
 \label{sec:intro-wandering-central}
 
@@ -2014,11 +2155,329 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 \section{Притягивающие и поглощающие множества. Диссипативность}
 \label{sec:dissipativity-absorbing}
 
+Пусть $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- динамическая система.
+
+    Понятия положительной, отрицательной и полной инвариантности введены в определении~\ref{def:invariant}. Например, множество ${\rm Per}(\varphi^t)$ положительно инвариантно.
+
+\begin{definition}
+        \label{def:point-attraction}Множество $Z\subset M$ называется \textbf{(точечно) притягивающим} для множества $Q\subset M$, если $\rho(\varphi^t(p),\ Z) =  \inf\limits_{z\in Z} \rho(\varphi^t(p),\ z)
+        \stackrel{t\to +\infty}{\longrightarrow}0$, $\forall{p\in Q}$.
+
+        Если $Q = M$, то $Z$ называется \textbf{глобально точечно притягивающим}.
+    \end{definition}
+
+        Английские термины: \textbf{attractive set}, \textbf{globally attractive set}.
+
+
+    \begin{example}[Притягивающие множества]
+Рассмотрим уравнение $\dot x=-x$. Для него множество $Z=\{0\}$ глобально точечно притягивающее, поскольку $x(t)=x(0)e^{-t}$.
+Для системы
+\[\dot x_1=-x_2+x_1(1-x_1^2-x_2^2),\quad \dot x_2=x_1+x_2(1-x_1^2-x_2^2)\]
+в полярных координатах $\dot r=r(1-r^2)$, $\dot\theta=1$. Поэтому единичная окружность притягивает $Q=\mathbb R^2\setminus\{0\}$, а её объединение с началом координат притягивает всё пространство. Для $V=r^2/2$ имеем $\dot V=r^2(1-r^2)\le-2$ при $r\ge\sqrt2$; диск $r\le\sqrt2$ положительно инвариантен и поглощает все траектории.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_cycle}
+\caption{Притягивающая периодическая траектория.}
+\label{fig:ds6-cycle}
+\end{figure}
+\end{example}
+
+    \begin{definition}
+
+    Динамическая система называется \textbf{диссипативной}, если существует компактное глобально точечно притягивающее множество $\mathcal{K}$.
+    \end{definition}
+
+    \begin{definition}
+        Множество $Z\subset M$ называется \textbf{поглощающим}, если
+        $\forall p\in M \ \exists t_0 = t_0(p):
+        \varphi^t(p) \in Z,\ \forall t \ge t_0$.
+    \end{definition}
+    Поглощающее множество является глобально точечно притягивающим.
+
+    Английские термины: \textbf{dissipativity in the sense of Levinson} (also called \textbf{ultimate boundedness}), \textbf{absorbing set}.
+
+\begin{remark}Из определения поглощающего множества не следует его положительная инвариантность: для $\dot x=-x$ множество $[-1,1]\cup\{2\}$ поглощающее, но не положительно инвариантное. Далее строятся компактные положительно инвариантные поглощающие множества. Если время входа можно выбрать общим для всех точек каждого ограниченного множества, поглощение называется равномерным на ограниченных множествах. Поточечное притяжение само по себе не означает поглощения.\end{remark}
+
+Рассмотрим систему дифференциальных уравнений:
+\begin{equation*}
+    \begin{aligned}
+    & \dot x = f(x),\quad
+    f:\mathbb{R}^n \to \mathbb{R}^n,\ f\in C^1(\mathbb{R}^n).
+    \end{aligned}
+    \end{equation*}
+
+    \begin{theorem}
+        Если существует $V:\mathbb{R}^n \to \mathbb{R},\ V\in C^1(\mathbb{R}^n)$ со свойствами:
+        \begin{enumerate}
+            \item $V(x) \to \infty$ при $\Vert x \Vert \to + \infty$
+            \item существуют $R > 0,\ \varkappa > 0$ такие, что при $\|x\|>R$ выполняется
+            \begin{equation*}
+            \begin{aligned}
+            & \dot V(x)=\nabla V(x)\cdot f(x) \le - \varkappa,
+            \end{aligned}
+            \end{equation*}
+        \end{enumerate}
+        то
+        \begin{itemize}
+            \item любое решение $x(\cdot,\ x_0)$ существует на $[0,\ +\infty)$,
+            \item соответствующая непрерывная динамическая система имеет компактное поглощающее множество $\mathcal{K}$ вида
+            $\mathcal{K} = \{x\in\mathbb{R}^n \mid V(x) \le c\} \supset \{x\in\mathbb{R}^n \mid \Vert x \Vert \le R\}$, где $c\ge\max_{\|x\|\le R}V(x)$.
+        \end{itemize}
+
+    \end{theorem}
+\textbf{Доказательство:}
+
+    1) Докажем, что $\mathcal{K} = \{x\in\mathbb{R}^n \mid V(x) \le c\}$ положительно инвариантно: $\varphi^t(\mathcal{K}) \subset \mathcal{K},\ \forall t\in\mathbb{T}_+$.
+
+    \textbf{От противного:} $\exists x_0\in\mathcal{K},\ t^*\in[0,\ b):\ x(t^*,\ x_0)\not\in\mathcal{K}$ (здесь $[0,\ b)$ --- максимальный интервал существования решения).
+    Пусть $t^R\in[0,\ t^*]$ --- такое наибольшее значение, что $\Vert x(t^R,\ x_0) \Vert = R$ (так как $\{x\in\mathbb{R}^n \mid \Vert x \Vert \le R\} \subset \mathcal{K}$, то $t^R < t^*$). Если такого момента нет, положим $t^R=0$; тогда на всём рассматриваемом интервале норма больше $R$.
+
+    Проинтегрируем $\dot V(x(t,\ x_0)) \le 0$ (поскольку вне шара $\dot V\le-\varkappa$) от $t^R$ до $t^*$:
+    \begin{equation*}
+    \begin{aligned}
+    & V(x(t^*,\ x_0)) \le V(x(t^R,\ x_0)).
+    \end{aligned}
+    \end{equation*}
+    По выбору $t^R$ (либо $t^R=0$, либо точка лежит в замкнутом шаре), $V(x(t^R,\ x_0)) \le c$.
+    Тогда $V(x(t^*,\ x_0)) \le c$, что противоречит нахождению вне $\mathcal{K}$!
+    Следовательно, $\mathcal{K}$ положительно инвариантно.
+
+    2) Докажем компактность множества и продолжимость решений.
+    \begin{itemize}
+        \item $V(x)$ радиально неограничена $\Rightarrow\ \mathcal{K}$ ограничено
+        \item $V(x)$ непрерывна $\Rightarrow\ \mathcal{K}$ замкнуто $\Rightarrow\ \mathcal{K}$ компакт (так как $M = \mathbb{R}^n$)
+    \end{itemize}
+    Следовательно, любое решение из $\mathcal{K}$ продолжимо на $[0,\ +\infty)$.
+
+     3) Покажем, что $\mathcal{K}$ --- поглощающее множество.
+
+     \textbf{От противного:} $\exists x_0\not\in\mathcal{K}:\ x(t,\ x_0)\not\in\mathcal{K}\quad \forall t\in[0,\ b)$, то есть $\Vert x(t,\ x_0) \Vert > R$
+     Проинтегрируем $\dot V(x(t,\ x_0)) \le 0$ от $0$ до $t\in[0,\ b)$:
+     \begin{equation*}
+     \begin{aligned}
+     & V(x(t,\ x_0)) \le V(x(0,\ x_0)) = V(x_0).
+     \end{aligned}
+     \end{equation*}
+     Тогда $x(t,\ x_0)$ ограничено (в силу первого условия) и $b = +\infty$.
+
+    Проинтегрируем $\dot V(x(t,\ x_0)) \le - \varkappa$ от $0$ до $t$:
+    \begin{equation*}
+    \begin{aligned}
+    & V(x(t,\ x_0)) \le V(x_0) - \varkappa t.
+    \end{aligned}
+    \end{equation*}
+    Так как $b = +\infty$, то, устремив $t$ к $+\infty$, получим противоречие, так как $V(x_0) - \varkappa t \to -\infty \quad \text{при}\ t\to+\infty$.
+
+    $\blacksquare$
+
+Рассмотрим дискретную систему:
+\begin{equation*}
+        \begin{aligned}
+            & x[k + 1] = f(x[k]),\quad
+            f:\mathbb{R}^n \to \mathbb{R}^n,\ f\in C(\mathbb{R}^n).
+        \end{aligned}
+    \end{equation*}
+
+    \begin{theorem}
+        Если существует $V:\mathbb{R}^n \to \mathbb{R},\ V\in C(\mathbb{R}^n)$ со свойствами:
+        \begin{enumerate}
+            \item $V(x) \to \infty$ при $\Vert x \Vert \to + \infty$
+            \item существуют $R > 0,\ \varkappa > 0$ такие, что при $\|x\|>R$ выполняется
+            \begin{equation*}
+                \begin{aligned}
+                    & \Delta V(x)=V(f(x))-V(x)\le - \varkappa,
+                \end{aligned}
+            \end{equation*}
+        \end{enumerate}
+        то
+        \begin{itemize}
+            \item соответствующая дискретная динамическая система имеет компактное поглощающее множество $\mathcal{K}$ вида
+            $\mathcal{K} = \{x\in\mathbb{R}^n \mid V(x) \le c\} \supset \{x\in\mathbb{R}^n \mid \Vert x \Vert \le R\}$, где $c\ge\max_{\|x\|\le R}\max\{V(x),V(f(x))\}$.
+        \end{itemize}
+    \end{theorem}
+
+    \textbf{Доказательство:} Положим $c=\max_{\|x\|\le R}\max\{V(x),V(f(x))\}$. Тогда подуровень $K=\{V\le c\}$ компактен и положительно инвариантен: внутри шара это следует из выбора $c$, вне шара --- из $\Delta V\le-\varkappa$. Если орбита никогда не входит в $K$, то $V(x[k])\le V(x[0])-k\varkappa$, что противоречит ограниченности $V$ снизу. $\blacksquare$
+
 \section{Поглощающее множество системы Лоренца}
 \label{sec:lorenz-absorbing}
 
+\begin{example}[Система Лоренца]
+Рассмотрим систему Лоренца:
+    \begin{equation*}
+        \begin{aligned}
+            & \dot x = \sigma(y - x), \\
+            &\dot y = x(r - z)-y, \\
+            &\dot z = xy - \beta z,
+        \end{aligned}
+    \end{equation*}
+    где $\sigma > 0$, $r > 0$, $\beta > 0$.
+
+    \begin{itemize}
+        \item если $r \le 1$, то существует единственное состояние равновесия $S_0 = (0, 0, 0)$
+        \item если $r > 1$, то существуют три состояния равновесия: $S_0 = (0, 0, 0)$ и два симметричных
+        $S_\pm = (\pm \sqrt{\beta(r - 1)},\ \pm \sqrt{\beta(r - 1)},\ r - 1)$
+    \end{itemize}
+
+    Рассмотрим функцию Ляпунова $V(x,y,z) = \frac{1}{2}[x^2+y^2+(z-\sigma-r)^2]$ и заметим, что выполнено условие радиальной неограниченности.
+
+    Найдём производную в силу системы:
+    \begin{equation*}
+        \begin{aligned}
+            &\dot{V}(x,y,z) =
+            x\dot{x}+y\dot{y}+(z-\sigma-r)\dot{z} =\\
+            &=
+            -\sigma x^2+\sigma xy+rxy-y^2-xyz - \beta z^2+xyz+(\sigma +r)\beta z - (\sigma +r)xy =\\
+            &=
+            -\sigma x^2-y^2-\beta z^2+(\sigma +r)\beta z.
+        \end{aligned}
+    \end{equation*}
+Определим $\lambda = \min\{\sigma,\ 1,\  \frac{\beta}{2}\} > 0$, тогда
+    \begin{equation*}
+        \begin{aligned}
+            &\dot{V}(x,y,z) =
+            -\sigma x^2-y^2-\beta z^2+(\sigma +r)\beta z + \frac{\beta}{2} z^2-\frac{\beta}{2} z^2
+            \le\\
+            &\le
+            -\lambda(x^2+y^2+z^2) - \frac{\beta}{2} z^2 + (\sigma	+ r)\beta z
+            =\\
+            &=
+            -\lambda(x^2+y^2+z^2) -
+            \frac{\beta}{2}(z - (\sigma + r))^2 +
+            \frac{(\sigma + r)^2\beta}{2}
+            \le \\
+            &\le
+            -\lambda(x^2+y^2+z^2)
+            +
+            {(\sigma + r)^2\beta}/{2}.
+        \end{aligned}
+    \end{equation*}
+
+    Пусть $x^2+y^2+z^2\geq R^2$, тогда
+    $\dot V(x,y,z)\le
+    -\lambda R^2 + \frac{(\sigma + r)^2\beta}{2}$, а выбрав
+    $	 R^2 \ge \frac{1}{\lambda} (\frac{(\sigma +r)^2\beta}{2} + \varkappa)$, получим
+    $\dot V(x,y,z)\le - \varkappa$.
+
+    Наконец, определим
+    компактное поглощающее множество
+    $\mathcal{K} = \{\textbf{x}\in\mathbb{R}^3 \mid V(\textbf{x}) \le c\} \supset \{\textbf{x}\in\mathbb{R}^3 \mid \Vert \textbf{x} \Vert \le R\}$, то есть нужно выбрать такое $c$, что $x^2+y^2+(z-\sigma -r)^2\le 2c$ при $x^2+y^2+z^2\leq R^2$.
+
+    Достаточно следующего: $c \ge \frac12(R+\sigma+r)^2$, тогда определили
+ $\mathcal{K} = \{\textbf{x}\in\mathbb{R}^3 \mid V(\textbf{x}) \le  \frac12(R+\sigma+r)^2\}$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_lorenz}
+\caption{Поглощающее множество системы Лоренца.}
+\label{fig:ds6-lorenz}
+\end{figure}
+
 \section{Устойчивые и неустойчивые многообразия. Гомоклинические и гетероклинические траектории}
 \label{sec:stable-unstable-manifolds}
+
+Рассмотрим обратимую динамическую систему $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$, где $\mathbb{T}\in\{\mathbb{R},\ \mathbb{Z}\}$.
+
+    Пусть $Z$ --- инвариантное множество.
+
+    В частности, $Z = \{p_1\}$ --- состояние равновесия.
+    \begin{definition}
+        Множество $W^s(Z) = \{p\in M \mid \rho(\varphi^t(p),\ Z) \stackrel{t\to +\infty}{\longrightarrow} 0\}$ называется \textbf{устойчивым многообразием} через $Z$.
+
+        Множество $W^u(Z) = \{p\in M \mid \rho(\varphi^{-t}(p),\ Z) \stackrel{t\to +\infty}{\longrightarrow} 0\}$ называется \textbf{неустойчивым многообразием} через $Z$.
+    \end{definition}
+
+    \textbf{Замечание:} В общем случае это устойчивое и неустойчивое множества; для гиперболического равновесия или гиперболической периодической орбиты они являются погружёнными многообразиями. Множество $Z$ является точечно притягивающим для $W^s(Z)$.
+
+    \begin{example}[Линейная система с седлом] Для $\dot x_1=x_1$, $\dot x_2=-x_2$ имеем $W^s(0)=\{x_1=0\}$, $W^u(0)=\{x_2=0\}$.\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_saddle}
+\caption{Фазовый портрет линейной системы с седловым состоянием равновесия.}
+\label{fig:ds6-saddle}
+\end{figure}
+\end{example}
+
+    \begin{definition}
+        Траектория $\gamma(p)$ называется \textbf{гетероклинической}, если $\exists$ состояния равновесия $p_1\ne~ p_2:\ p \in \left(W^s(p_2) \cap W^u(p_1) \setminus \{p_1,\ p_2\}\right)$ (то есть $\exists p_1\ne~ p_2: \gamma\ne p_1,\ \gamma \ne p_2$ и $\lim\limits_{t\to-\infty} \varphi^t(p) = p_1$ и $\lim\limits_{t\to+\infty} \varphi^t(p) = p_2$).
+
+    Траектория $\gamma(p)$ называется \textbf{гомоклинической}, если для некоторого состояния равновесия $p_1$ выполнено
+\[
+  p\in\bigl(W^s(p_1)\cap W^u(p_1)\bigr)\setminus\{p_1\}.
+\] Иными словами, $\gamma$ не является состоянием равновесия и
+\[
+  \lim_{t\to-\infty}\varphi^t(p)=\lim_{t\to+\infty}\varphi^t(p)=p_1.
+\]
+
+\end{definition}
+
+    \begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{images/ds6_connections}
+\caption{Гетероклиническая и гомоклиническая траектории.}
+\label{fig:ds6-connections}
+\end{figure}
+
+\begin{example}[Гомоклиническая траектория]
+Рассмотрим систему дифференциальных уравнений:
+\begin{equation*}
+        \begin{aligned}
+            & \dot x = y,\\
+            & \dot y = x^2 - x.
+        \end{aligned}
+    \end{equation*}
+    Система имеет два состояния равновесия:
+    \begin{itemize}
+        \item $(1,\ 0)$ --- седло
+        \item $(0,\ 0)$ --- центр (это следует из локального строгого минимума первого интеграла)
+    \end{itemize}
+    Запишем в виде уравнения с разделяющимися переменными $y dy = (x^2 - x)dx$, решения которого удовлетворяют
+    \begin{equation*}
+        \begin{aligned}
+            & y^2 = \frac{2}{3}x^3 - x^2 + C.
+        \end{aligned}
+    \end{equation*}
+    Отсюда заметим, что функция
+    \begin{equation*}
+        \begin{aligned}
+            & V(x,\ y) = y^2 - \frac{2}{3}x^3 + x^2
+        \end{aligned}
+    \end{equation*}
+    является первым интегралом системы, так как $\dot V(x,\ y) = 2y(x^2 - x) - 2x^2y + 2xy \equiv 0$.
+Траектории системы целиком расположены на линиях уровня $V(x,y)=C$. На уровне $V(1,0)=1/3$ имеем $y^2=(x-1)^2(2x+1)/3$. Две ветви при $-1/2\le x<1$ соединяются в точке $(-1/2,0)$ и асимптотически подходят к седлу $(1,0)$ в обоих направлениях времени, образуя гомоклиническую траекторию.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_homo}
+\caption{Фазовый портрет системы с гомоклинической траекторией.}
+\label{fig:ds6-homo}
+\end{figure}
+\end{example}
+\begin{example}[Многообразия периодической траектории]
+Рассмотрим следующую систему дифференциальных уравнений:
+
+        \begin{equation*}
+        \begin{aligned}
+        & \dot x = -y + x(1 - x^2 - y^2),\\
+        & \dot y = x + y(1 - x^2 - y^2),\\
+        & \dot z = \alpha z,
+        \end{aligned}
+        \end{equation*}
+        где $\alpha > 0$.
+
+    Для неустойчивого многообразия рассматриваем только точки, через которые проходит полная траектория. Устойчивое и неустойчивое многообразия через периодическую траекторию $\gamma = \{(x,\ y,\ z) \mid x^2 + y^2 = 1,\ z = 0\}$ имеют вид:
+    \begin{equation*}
+    \begin{aligned}
+    & W^s(\gamma) =  \{(x,\ y,\ z) \mid z = 0\}  \setminus \{(0,\ 0,\ 0)\},\\
+    & W^u(\gamma) = \{(x,\ y,\ z) \mid x^2 + y^2 = 1\}.
+    \end{aligned}
+    \end{equation*}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_manifold}
+\caption{Устойчивое многообразие в плоскости и неустойчивое на цилиндре.}
+\label{fig:ds6-manifold}
+\end{figure}
+\end{example}
 
 \pracwork
 \label{sec:prac-05}
@@ -2031,7 +2490,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 		& \dot x_2 = -2x_2 + x_1^2,
 		\end{aligned}
 		\end{equation}
-		порождает ДС и определить компактное поглощающее множество.
+        порождает динамическую систему и определить компактное поглощающее множество.
 		%		V = x^2 + y^2 + x^4
 		%		R > 0, kappa = 2R^2 (глобальная устойчивость)
 \end{problem}
@@ -2046,7 +2505,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	\end{aligned}
 	\end{equation*}
 	где $\sigma > 0$, $r > 0$, $\beta > 0$,
-	порождает ДС и определить компактное поглощающее множество.
+    порождает динамическую систему и определить компактное поглощающее множество.
 
 \end{problem}
 
@@ -2072,7 +2531,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	& \dot x_2 = -2x_1 + x_2 - x_2(x_1^2 + x_2^2).
 	\end{aligned}
 	\end{equation}
-	порождает ДС и определить компактное поглощающее множество.
+    порождает динамическую систему и определить компактное поглощающее множество.
 	Найти состояния равновесия, определить их устойчивость.
 	Показать, что в системе существует периодическая траектория.
 	Нарисовать фазовый портрет.
@@ -2086,7 +2545,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	& \dot x_2 = -x_1 + x_2 - x_2^3
 	\end{aligned}
 	\end{equation*}
-	порождает ДС и определить компактное поглощающее множество.
+    порождает динамическую систему и определить компактное поглощающее множество.
 	Найти состояния равновесия, определить их устойчивость.
 	Показать, что в системе существует периодическая траектория.
 	Нарисовать фазовый портрет.
@@ -2100,7 +2559,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	& \dot x_2 = x_1 + \mu x_2 - x_2(x_1^2 + x_2^2),
 	\end{aligned}
 	\end{equation*}
-	где $\mu > 0$, порождает ДС и определить компактное поглощающее множество.
+    где $\mu > 0$, порождает динамическую систему и определить компактное поглощающее множество.
 	Найти состояния равновесия, определить их устойчивость.
 	Показать, что в системе существует периодическая траектория.
 	Нарисовать фазовый портрет.
@@ -2119,7 +2578,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 	& \dot x_2 = x_2 + x_1^2.
 	\end{aligned}
 	\end{equation}
-	Выписать ДС, которую оно порождает, и определить $W^s((0,\ 0))$, $W^u((0,\ 0))$.
+    Выписать динамическую систему, которую оно порождает, и определить $W^s((0,\ 0))$, $W^u((0,\ 0))$.
 \end{problem}
 
 \begin{problem}\label{task15-1} %Гукенхеймер, Холмс 2002, с.35
@@ -2145,13 +2604,31 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 		\end{aligned}
 	\end{equation*}
 	где $\alpha > 0$.
-	Показать, что система порождает ДС и определить устойчивое $W^s(\gamma)$ и неустойчивое $W^u(\gamma)$ многообразия через периодическую траекторию $\gamma = \{(x_1,\ x_2,\ x_3) \mid x_1^2 + x_2^2 = 1,\ x_3 = 0\}$.
+    Показать, что система порождает динамическую систему и определить устойчивое $W^s(\gamma)$ и неустойчивое $W^u(\gamma)$ многообразия через периодическую траекторию $\gamma = \{(x_1,\ x_2,\ x_3) \mid x_1^2 + x_2^2 = 1,\ x_3 = 0\}$.
 	Нарисовать фазовый портрет.
 \end{problem}
 
-
 \section{Аттракторы и области притяжения}
 \label{sec:attractors-basins}
+
+Пусть $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- динамическая система.
+
+    Поточечное притяжение понимается в смысле определения~\ref{def:point-attraction}.
+
+    \begin{definition}
+        Множество
+        $\mathcal{A}(W)\subset M$ называется \textbf{аттрактором} для $W$, если:
+
+        \begin{itemize}
+            \item $\mathcal{A}(W)$ является притягивающим для $W$
+            \item $\mathcal{A}(W)$ инвариантно: ($\varphi^t(\mathcal{A}(W)) = \mathcal{A}(W)$)
+            $\forall{t}\in \mathbb{T}$
+            \item $\mathcal{A}(W)$ компактно (в $\mathbb R^n$ это равносильно замкнутости и ограниченности)
+        \end{itemize}
+
+        Если $W = M$, то $\mathcal{A}(W)$ называется \textbf{глобальным аттрактором}.
+        Для фиксированного аттрактора $\mathcal A$ множество всех точек, притягиваемых к $\mathcal A$, называется \textbf{областью притяжения}.
+    \end{definition}
 
 \pracwork
 \label{sec:prac-06}
@@ -2161,11 +2638,11 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 \end{problem}
 
 \begin{problem}\label{task24}
-	Показать, что если ДС имеет минимальный глобальный аттрактор $A_{\rm min}(M)$, то в $A_{\rm min}(M)$ все траектории рекуррентные.
+    Верно ли, что если динамическая система имеет минимальный глобальный аттрактор $A_{\rm min}(M)$, то в $A_{\rm min}(M)$ все траектории рекуррентные? Обосновать ответ.
 \end{problem}
 
 \begin{problem}\label{task33}%задача 1.8 из видео Райтманна по Локализации аттракторов (ч.4)
-	Рассмотрим отображение $\varphi: \mathbb{R}\times S \to \mathbb{R}\times S$, заданное следующим образом: $\varphi(x,\ \theta) = (\alpha x + k\sin(2\pi\theta),\ 2\theta \mod 1)$, где $\alpha\in(0,\ 1)$ и $k\in\mathbb{R}$ --- параметры.
+    Рассмотрим отображение $\varphi: \mathbb{R}\times S^1 \to \mathbb{R}\times S^1$, заданное следующим образом: $\varphi(x,\ \theta) = (\alpha x + k\sin(2\pi\theta),\ 2\theta \mod 1)$, где $\alpha\in(0,\ 1)$ и $k\in\mathbb{R}$ --- параметры.
 	Показать, что соответствующая динамическая система диссипативна и у неё есть глобальный $B$-аттрактор.
 \end{problem}
 
@@ -2181,7 +2658,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			\end{cases}
 		\end{aligned}
 	\end{equation*}
-	и соответствующую дискретную динамическую систему $\left(\{\varphi^k\}_{k\in \mathbb{Z}},\ (\mathbb{R},\ |\cdot|)\right)$.
+    и соответствующую дискретную динамическую систему $\left(\{\varphi^k\}_{k\in \mathbb{Z}_+},\ (\mathbb{R},\ |\cdot|)\right)$.
 	Определить инвариантное множество. %канторово
 	Определить глобальный аттрактор. %канторово
 	Является ли он глобальным $B$-аттрактором? %нет
@@ -2220,11 +2697,10 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			& \dot x_2 = - x_2.
 		\end{aligned}
 	\end{equation*}
-	Показать, что ОДУ порождает динамическую систему, определить состояния равновесия и их $\omega$- и $\alpha$-предельные множества, множество блуждающих точек $W(\varphi^t)$ и глобально притягивающее множество.
+    Показать, что обыкновенные дифференциальные уравнения порождают динамическую систему, определить состояния равновесия и их $\omega$- и $\alpha$-предельные множества, множество блуждающих точек $W(\varphi^t)$ и глобально притягивающее множество.
 	Определить $W^s((0,\ 0))$, $W^u((0,\ 0))$.
 	Нарисовать фазовый портрет.
 \end{problem}
-
 
 \section{Глобальная устойчивость. Теоремы Барбашина--Красовского и принцип инвариантности ЛаСалля}
 \label{sec:global-stability-barbashin-lasalle}
@@ -2234,6 +2710,129 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 
 \section{Системы с цилиндрическим фазовым пространством. Теорема Леонова}
 \label{sec:cylindrical-leonov}
+
+Пусть система обыкновенных дифференциальных уравнений
+    \begin{equation*}
+        \begin{aligned}
+            & \dot x = f(x)
+        \end{aligned}
+    \end{equation*}
+    или дискретная система
+    \begin{equation*}\label{eq:discrete sys}
+        \begin{aligned}
+            & x[k + 1] = f(x[k]),
+        \end{aligned}
+    \end{equation*}
+    где $f\in C(\mathbb{R}^n)$, порождает динамическую систему в фазовом пространстве $\mathbb{R}^n$ с евклидовой метрикой.
+    Предполагаем, что существует $m$ линейно независимых векторов $\{d_j\}_1^m$ в $\mathbb{R}^n$ ($m\le n$) таких, что
+    \begin{equation*}
+        \begin{aligned}
+            & f(x+d_j)=f(x) && \text{для обыкновенных дифференциальных уравнений},\\
+            & f(x+d_j)=f(x)+d_j && \text{для дискретной системы}.
+        \end{aligned}
+    \end{equation*}
+
+    \begin{lemma}
+        Если $x(t,\ x_0)$ --- решение дифференциального или разностного уравнения, то для любого $k\in\mathbb{Z}$
+        \begin{equation*}
+            \begin{aligned}
+                & x(t,\ x_0) + kd_j
+            \end{aligned}
+        \end{equation*}
+        также является решением соответствующего уравнения.
+    \end{lemma}
+\begin{remark}Для дискретной системы утверждение о сдвиге решения требует $f(x+d_j)=f(x)+d_j$, а не периодичности $f$. Периодичность сама по себе всё же позволяет определить отображение на фактор-пространстве.\end{remark}
+
+
+     Введём дискретную группу
+     \begin{equation*}
+        \begin{aligned}
+            & \Gamma = \left\{\sum\limits_{j=1}^{m}k_jd_j:
+            k_j\in \mathbb{Z}, j=1,\ldots,m
+            \right\} \subset \mathbb{R}^n
+        \end{aligned}
+     \end{equation*}
+     и рассмотрим фактор-группу $C = \mathbb{R}^n/\Gamma$, элементы которой имеют вид
+     \begin{equation*}
+        \begin{aligned}
+            & [x] = \{x+u \mid u\in\Gamma\}.
+        \end{aligned}
+     \end{equation*}
+     Определим плоскую метрику
+     \begin{equation*}
+        \begin{aligned}
+            & \rho_C([x],[y])=\inf\limits_{z\in[x],\ v\in[y]}\|z-v\|.
+        \end{aligned}
+     \end{equation*}
+
+     \begin{definition}
+        Метрическое пространство $(C,\ \rho_C)$ называется \textbf{цилиндрическим фазовым пространством} (C for cylinder).
+
+        Если $m = n$, то $(C,\ \rho_C)$ называется \textbf{плоским тором} $T^n$.
+     \end{definition}
+\begin{example}[Уравнение на окружности] Рассмотрим уравнение $\dot x=\cos x$. Для него имеем $d_1=2\pi$, $\Gamma=2\pi\mathbb Z$, $[x]=x+2\pi\mathbb Z$, $\rho_C([\pi/5],[9\pi/5])=2\pi/5$. Равновесие $[\pi/2]$ асимптотически устойчиво, $[3\pi/2]$ неустойчиво по первому приближению.\end{example}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_circle}
+\caption{Фазовое пространство уравнения на окружности.}
+\label{fig:ds6-circle}
+\end{figure}
+\begin{example}[Уравнение маятника]
+
+        Рассмотрим уравнение маятника:
+        \begin{equation*}
+            \begin{aligned}
+                & 		\ddot\theta + \alpha\dot\theta + \frac{g}{\ell}\,\sin\theta = 0.
+            \end{aligned}
+        \end{equation*}
+        \begin{itemize}
+            \item $\theta(t)$ --- угол отклонения маятника от вертикали
+            \item $g$ --- ускорение свободного падения
+            \item $\ell$ --- длина маятника
+            \item $\alpha$ --- коэффициент трения
+        \end{itemize}
+
+    Введём переменную $z=\dot\theta$ и запишем уравнение в виде системы:
+    \begin{equation*}
+        \begin{aligned}
+            & 				\dot\theta = z ,\quad \dot z = -\alpha z - \frac{g}{\ell}\,\sin\theta.
+        \end{aligned}
+    \end{equation*}
+
+Если $(\theta(t),\ z(t))$ --- решение, то $(\theta(t)+2\pi k,\ z(t))$ тоже решение.
+
+    \begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_pendulum}
+\caption{Схема маятника.}
+\label{fig:ds6-pendulum}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_pendphase}
+\caption{Фазовый портрет маятника при $\alpha=0.5$, $g/\ell=1$.}
+\label{fig:ds6-pendphase}
+\end{figure}
+\end{example}
+Рассмотрим динамическую систему с цилиндрическим фазовым пространством. Обозначим $\|u\|_C=\rho_C(u,[0])$ --- расстояние до класса нуля. Для непрерывной системы предполагаем локальную липшицевость правой части.
+
+    \begin{theorem}
+        Если существует $V:\mathbb{R}^n \to \mathbb{R}$, $V\in C^1(\mathbb{R}^n)$ со свойствами:
+        \begin{enumerate}
+            \item $V(x+d) = V(x)$, $\forall x\in\mathbb{R}^n$, $\forall d\in\Gamma$
+            \item $V(x)+\sum\limits_{j=1}^{m}(d_j\cdot x)^2\to\infty$, при $\Vert x \Vert \to\infty$
+            \item существуют $R > 0,\ \varkappa > 0$ такие, что для любого решения $x(\cdot,\ x_0)$ из условия $\Vert [x(t, x_0)] \Vert_C > R$ следует $ \dot V(x) \le - \varkappa \ \text{или}\ \Delta V(x) \le - \varkappa$
+        \end{enumerate}
+
+        то
+        \begin{itemize}
+            \item любое решение непрерывной системы существует на $[0,\ +\infty)$,
+            \item соответствующая динамическая система в цилиндрическом фазовом пространстве имеет компактное поглощающее множество $\mathcal{K}$ вида
+            $\mathcal{K} = \{[x]\in C \mid V(x) \le c\} \supset \{u \in C \mid \Vert u \Vert_C \le R\}$.
+        \end{itemize}
+
+    \end{theorem}
+    \textbf{Доказательство:} рассмотрим $\widetilde V([x])=V(x)$. Выбирая представителей с ограниченной проекцией на $\operatorname{span}\{d_j\}$, из условия (2) получаем компактность подуровней на $C$. Замкнутые шары в $C$ компактны. Для непрерывного времени выбираем $c\ge\max_{\|u\|_C\le R}\widetilde V(u)$, для дискретного --- $c\ge\max_{\|u\|_C\le R}\max\{\widetilde V(u),\widetilde V(\varphi^1(u))\}$. Далее доказательство повторяет доказательства предыдущих теорем: вне шара функция убывает не менее чем на $\varkappa$ за единицу времени, а подуровень положительно инвариантен. Для обыкновенных дифференциальных уравнений предполагается локальная липшицевость поля; ограниченность поперечной компоненты и периодичность поля обеспечивают ограниченность скорости на конечных интервалах и продолжимость решения. $\blacksquare$
 
 \section{Теорема Пуанкаре--Бендиксона и критерий Бендиксона--Дюлака}
 \label{sec:poincare-bendixson-dulac}
@@ -2257,7 +2856,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 \end{problem}
 
 \begin{problem}[пример Филиппова]
-	\label{task5-1}%пример Филиппова - здесь нулевое с.ч., но нулевое с.р. асимптотически устойчиво
+    \label{task5-1}%пример Филиппова - здесь нулевое с.ч., но нулевое состояние равновесия асимптотически устойчиво
 	В системе
 	\begin{equation}\label{eq:Filippov example}
 		\begin{aligned}
@@ -2301,7 +2900,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			&\dot x_2 = - \frac{2x_1}{(1 + x_1^2)^2} - \frac{2x_2}{(1 + x_1^2)^2}
 		\end{aligned}
 	\end{equation}
-	показать асимптотическую устойчивость нулевого с.р. с помощью функции Ляпунова 
+    показать асимптотическую устойчивость нулевого состояния равновесия с помощью функции Ляпунова
 	\begin{equation*}
 		\begin{aligned}
 			&V(x_1,\ x_2) = \frac{x_1^2}{1 + x_1^2} + x_2^2.
@@ -2319,7 +2918,7 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			&\dot x_3 = -x_3.
 		\end{aligned}
 	\end{equation*}
-	Убедиться, что $(x_1(t),\ x_2(t),\ x_3(t)) = (18e^t,\ -12e^{2t},\ e^{-t})$ является решением с начальными данными $\textbf{x}(0) = (18,\ -12,\ 1)$.	
+    Проверить, что матрица Якоби гурвицева во всех точках. Убедиться, что $(x_1(t),\ x_2(t),\ x_3(t)) = (18e^t,\ -12e^{2t},\ e^{-t})$ является решением с начальными данными $\textbf{x}(0) = (18,\ -12,\ 1)$.
 	Построить фазовый портрет.
 \end{problem}
 
@@ -2379,12 +2978,12 @@ $P^+(\varphi^t)\subseteq NW(\varphi^t)$.
 			\end{equation*}
 		\end{itemize}
 		\item построить численно и аналитически фазовые портреты
-		\item доказать неустойчивость нулевого с.р. и глобальную устойчивость системы, используя аналитические формулы решений
+        \item доказать неустойчивость нулевого состояния равновесия по Ляпунову и исследовать его глобальную притягиваемость, используя аналитические формулы решений
 	\end{enumerate}	
 \end{problem}
 
 \begin{problem}\label{task5-6}
-	Привести трёхмерный контрпример к гипотезе Айзермана (каждому, кто приведёт такой пример, существенно отличающийся от примеров одногруппников, с нахождением максимального сектора и фазовым портретом --- плюс два балла к экспресс экзамену).
+    Привести трёхмерный контрпример к гипотезе Айзермана с нахождением максимального сектора и фазовым портретом.
 \end{problem}
 
 \begin{problem}\label{task21}
@@ -5964,11 +6563,11 @@ J=\begin{pmatrix} 2x_1-x_2 & -x_1\\ 2x_1 & -1\end{pmatrix}
 
 \textbf{Решение задачи \ref{task11}}
 
-Воспользуемся теоремой о существовании и единственности решений ДУ(лекция 6, слайд 3). Положим 
+Воспользуемся теоремой о диссипативности непрерывных систем. Положим
 $$V(u) = V(x_1, x_2) = x_1^2 + x_2^2 + x_1^4 \to \infty \ \text{при} \ ||u|| \to +\infty$$
 Рассмотрим производную в силу системы функции $V(u) = V(x_1, x_2)$:
 \begin{gather*}
-	\frac{d}{dt}V(x_1, x_2) = (-x_1)(2x_1+4x_1^3) + (x_1^2 - 2x_2)2x_2 =-2x_1^2 -x_1^4 +2x_1^2x_2 -4x_2^2 = \\ = -2x_1^2 -3x_1^4 - 3x_2^2 - (x_1^4 -2x_1^2x_2 +x_2^2) = -2x_1^2 -3x_1^4 - 3x_2^2 - (x_1^2 - x_2)^2 \leq -(x_1^2 + x_2^2)
+    \frac{d}{dt}V(x_1, x_2) = (-x_1)(2x_1+4x_1^3) + (x_1^2 - 2x_2)2x_2 =-2x_1^2 -4x_1^4 +2x_1^2x_2 -4x_2^2 = \\ = -2x_1^2 -3x_1^4 - 3x_2^2 - (x_1^4 -2x_1^2x_2 +x_2^2) = -2x_1^2 -3x_1^4 - 3x_2^2 - (x_1^2 - x_2)^2 \leq -(x_1^2 + x_2^2)
 \end{gather*}
 Пусть $R > 0$ и $||u||^2 = x_1^2 + x_2^2 \geq R^2$. Тогда $\frac{d}{dt}V(x_1, x_2) \leq -(x_1^2 + x_2^2) \leq -R^2$. Положим $\varkappa = R^2$, тогда $\frac{d}{dt}V(x_1, x_2) \leq -\varkappa$.
 % $$V(u) = V(x, y) = x^4 + 4x^2y + 16x^2 + 8y^2 \to \infty \ \text{при} \ ||u|| \to +\infty$$
@@ -5980,17 +6579,17 @@ $$V(u) = V(x_1, x_2) = x_1^2 + x_2^2 + x_1^4 \to \infty \ \text{при} \ ||u|| 
 
 Таким образом условия теоремы выполнены, а значит:
 \begin{enumerate} 
-	\item Любое решение $x_1(\cdot, x_{10}, x_{20})$ существует на $[0; +\infty]$
-	\item Соответствующая ДС $\left( \{ \varphi^t \}_{t\in\mathbb{R}_+}, (\mathbb{R}^2, ||\cdot||) \right)$ имеет компактное поглощающее множество вида $K = \{(x_1, x_2)\in \mathbb{R}^2: V(x_1, x_2) \leq c \} \supset \{ (x_1, x_2) \in \mathbb{R}^2: x_1^2 + x_2^2 \leq R^2\}$ 
+    \item Любое решение $x_1(\cdot, x_{10}, x_{20})$ существует на $[0; +\infty)$
+    \item Соответствующая динамическая система $\left( \{ \varphi^t \}_{t\in\mathbb{R}_+}, (\mathbb{R}^2, ||\cdot||) \right)$ имеет компактное поглощающее множество вида $K = \{(x_1, x_2)\in \mathbb{R}^2: V(x_1, x_2) \leq c \} \supset \{ (x_1, x_2) \in \mathbb{R}^2: x_1^2 + x_2^2 \leq R^2\}$
 \end{enumerate}
 
-Таким образом нужно подобрать $c$ так, чтобы из условия $x_1^2 + x_2^2 \leq R^2$ следовало $V(x_1, x_2) \leq c$. Имея ввиду, что $x_1^2 + x_2^2 \leq R^2 \Leftrightarrow |x_1| \leq R, |x_2| \leq R$, оценим например так:
+Таким образом нужно подобрать $c$ так, чтобы из условия $x_1^2 + x_2^2 \leq R^2$ следовало $V(x_1, x_2) \leq c$. Имея в виду, что $x_1^2 + x_2^2 \leq R^2 \Rightarrow |x_1| \leq R, |x_2| \leq R$, оценим например так:
 \begin{gather*}
 	V(x_1, x_2) = x_1^2 + x_2^2 + x_1^4 \leq R^2 + R^4 = R^2(1 + R^2)
 \end{gather*}
 Достаточно следующего: $c \geq R^2(1 + R^2)$.
 
-Выделим конкретное поглощающее множество. Положим $R=1$, тогда $\varkappa = 1$, $c \geq 2$. Пусть $c=2$, тогда $K = \{(x_1, x_2)\in \mathbb{R}^2: V(x_1, x_2) \leq 2 \} \supset \{ (x_1, x_2) \in \mathbb{R}^2: x_1^2 + x_2^2 \leq 1\}$ (см. рис.~\ref{fig:task11_absorbing}).
+Выделим конкретное поглощающее множество. Положим $R=1$, тогда $\varkappa = 1$, $c \geq 2$. Пусть $c=2$, тогда $K = \{(x_1, x_2)\in \mathbb{R}^2: V(x_1, x_2) \leq 2 \} \supset \{ (x_1, x_2) \in \mathbb{R}^2: x_1^2 + x_2^2 \leq 1\}$ (смотри рисунок~\ref{fig:task11_absorbing}).
 
 \begin{figure}[h]
 	\centering
@@ -5999,7 +6598,7 @@ $$V(u) = V(x_1, x_2) = x_1^2 + x_2^2 + x_1^4 \to \infty \ \text{при} \ ||u|| 
 	\label{fig:task11_absorbing}
 \end{figure}
 
-На самом деле тут глобальная устойчивость (Барбашин-Красовский).
+Из явного решения $x_1(t)=x_{10}e^{-t}$, $x_2(t)=e^{-2t}(x_{20}+t x_{10}^2)$ также следует глобальная асимптотическая устойчивость начала координат.
 
  
 
@@ -6010,45 +6609,17 @@ $$V(u) = V(x_1, x_2) = x_1^2 + x_2^2 + x_1^4 \to \infty \ \text{при} \ ||u|| 
 
 \textbf{Решение задачи \ref{task13}}
 
-Применим теорему о диссипативности. 
-Для этого нам необходимо привести функцию Ляпунова, которая обладает свойствами:\\
-$1. V(x_1) \to \infty, \text{при} \ x_1\to \infty$\\
-$2. \exists R>0 , \varkappa > 0: \forall x_1(.,x_{10}) \ ||x_1(t,x_{10}) || >R\Rightarrow\frac{d}{dt} V(x_1(t,x_{10})) \le -\varkappa $\\
-Возьмем в качестве такой функции: $V(x_1,x_2,x_3) = \frac{1}{2}(x_1^2+x_2^2+(x_3-\sigma-r))^2$. 
-Первое свойство выполнено, проверим второе:
-\begin{equation*}
-	\begin{aligned}
-		& \dot V(x_1,x_2,x_3) = x_1 \dot x_1 + x_2\dot x_2+ (x_3-\sigma - r)\dot x_3  = -\sigma x_1^2 - x_2^2-\beta x_3^2-(\sigma + r)\beta x_3.
-	\end{aligned}
-\end{equation*}
-Пусть $\varepsilon \in (0,\beta), \lambda = \min\{\sigma,1,\beta-\varepsilon\}$.
-Тогда
-\begin{equation*}
-	\begin{aligned}
-		& \dot V(x_1,x_2,x_3) \le -\lambda (x_1^2+x_2^2+x_3^2) + \frac{(\sigma+r)^2\beta^2}{4\varepsilon}.
-	\end{aligned}
-\end{equation*}
-Тогда для $x_1^2+x_2^2+x_3^2\ge R^2$ имеем
-$\dot V(x_1,x_2,x_3) \le -\lambda R^2 + \frac{(\sigma+r)^2\beta^2}{4\varepsilon} < -\varkappa $ и теорема выполняется.
-По теореме соответствующая ДС $(\{\varphi^t\}_{t\in \mathbb{R}_+},(\mathbb{R}^n,||\cdot||)$ имеет поглощающее компактное множество $\mathcal{K}$ вида
-\begin{equation*}
-	\begin{aligned}
-		& \mathcal{K} = \{x_1\in \mathbb{R}^n \mid V(x_1) \le c\}  \supset\{x_1 \in \mathbb{R}^n | \Vert x_1\Vert \le R\}.
-	\end{aligned}
-\end{equation*}
-Выберем $\varepsilon = \frac{\beta}{2}$ и $R^2 > \frac{(\sigma + r)^2\beta}{2\min\{\sigma,1,\beta/2\}}$.
-Ответ:
-\begin{equation*}
-	\begin{aligned}
-		& \mathcal{K} = \left\{(x_1,x_2,x_3) \mid x_1^2 + x_2^2 + (x_3-\sigma - r)^2 \le \frac{1}{2}\left(R^2 + (\sigma + r)R + (\sigma + r)^2\right)  \right\}.
-	\end{aligned}
-\end{equation*}
+Рассмотрим $V=(x_1^2+x_2^2+(x_3-\sigma-r)^2)/2$. Она радиально неограничена, а $\dot V=-\sigma x_1^2-x_2^2-\beta x_3^2+\beta(\sigma+r)x_3$. При $\lambda=\min\{\sigma,1,\beta/2\}$ получаем $\dot V\le-\lambda\|x\|^2+\beta(\sigma+r)^2/2$. Выберем $R^2>\beta(\sigma+r)^2/(2\lambda)$. Тогда вне шара производная ограничена сверху отрицательной константой. По теореме система порождает динамическую систему при $t\ge0$, а шар $x_1^2+x_2^2+(x_3-\sigma-r)^2\le(R+\sigma+r)^2$ является компактным поглощающим множеством.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\textbf{Решение задачи \ref{task13-1}}
 
-
-
-
+Положим $u=x_1^2$, $v=x_2^2$. Равновесия: $(0,0)$, $(\pm\sqrt{\mu_1},0)$, $(0,\pm\sqrt{\mu_2})$, а при $2\mu_2>\mu_1$, $2\mu_1>\mu_2$ также четыре точки с $u=(2\mu_2-\mu_1)/3$, $v=(2\mu_1-\mu_2)/3$. Оси и замкнутые квадранты положительно инвариантны по единственности решений. При $\mu_1=\mu_2=\mu$ начало --- источник, осевые точки --- устойчивые узлы, четыре смешанные точки --- седла (матрица Якоби в них имеет отрицательный определитель). Диагонали также инвариантны. Для $V=u+v$ имеем $\dot V=2\mu_1u+2\mu_2v-2(u^2+4uv+v^2)\le 2\max(\mu_1,\mu_2)V-2V^2$. Следовательно, любой шар $V\le c$ при $c>\max(\mu_1,\mu_2)$ поглощает все траектории; система диссипативна.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\linewidth]{images/ds6_competition}
+\caption{Фазовый портрет при $\mu_1=\mu_2=1$.}
+\label{fig:ds6-competition}
+\end{figure}
 
 \textbf{Решение задачи \ref{task16}}
 
@@ -6137,10 +6708,10 @@ x_1 + x_2 = x_1(x_1^2 + x_2^2).
 
 Решим её и получим:
 \[
-x_2^2 = -2x_1^2 \quad \Rightarrow \quad x_2^2 = -2x_1^2.
+x_2^2 = -2x_1^2.
 \]
 
-Это уравнение не имеет решений в действительных числах.
+Это уравнение не имеет ненулевых решений в действительных числах.
 Следовательно, единственное состояние равновесия системы --- это точка \((0, 0)\).
 
 
@@ -6161,14 +6732,14 @@ x_1 = r \cos \theta \quad \text{и} \quad x_2 = r \sin \theta,
 \[
 r = \sqrt{x_1^2 + x_2^2}.
 \]
-Мы выводим выражения для \(r'\) и \(\theta'\), подставляя их в дифференциальные уравнения. После некоторых преобразований, мы получаем:
+Подставляя полярные координаты в систему, получаем уравнение для радиуса:
 \[
 r' = r(1 - r^2) - \frac{1}{2} r \sin(2\theta).
 \]
 
 Из уравнения  видно, что при малых $r$ (вблизи начала координат) \(r'\) положительно, что означает, что траектории будут удаляться от начала координат. Однако, при увеличении $r$, член $r(1 - r^2)$ становится отрицательным, что может привести к тому, что \(r'\) станет отрицательным, и траектории начнут сжиматься.
 
-Так как нулевое состояние равновесия является неустойчивым фокусом, то по теореме Пуанкаре-Бендиксона в поглощающем множестве должна существовать периодическая траектория.
+На окружности $r=1/2$ имеем $\dot V\ge r^2(1/2-r^2)>0$, а на окружности $r=R$ производная отрицательна. Замкнутое кольцо между этими окружностями положительно инвариантно и не содержит состояний равновесия. По теореме Пуанкаре--Бендиксона в нём существует периодическая траектория.
 
 
 
@@ -6189,78 +6760,23 @@ r' = r(1 - r^2) - \frac{1}{2} r \sin(2\theta).
 
 \textbf{Решение задачи \ref{task17}}
 
-Решим задачу через теорему о диссипативности. 
-Для этого нам необходимо привести функцию Ляпунова, которая обладает свойствам:\\
-$1. V(x_1) \to \infty, \text{при} \ x_1\to \infty$\\
-$2. \exists R>0 , \kappa > 0: \forall x_1(.,x_{10}) \ ||x_1(t,x_{10}) || >R\Rightarrow\frac{d}{dt} V(x_1(t,x_{10})) \le -\kappa $\\
-Возьмем в качестве такой функции: $V(x_1,x_2) = \frac{1}{2}x_1^2+\
-\frac{1}{2}x_2^2$. Первое свойство выполнено, проверим второе:\\
-\begin{equation}
-	\dot V(x_1,x_2) = x_1(x_1+x_2-x_1^3) + x_2(-x_1+x_2-x_2^3)
-\end{equation}\\
-
-Сгруппируем:
-\begin{equation}
-	\dot V(x_1,x_2) = x_1^2+x_2^2-(x_1^4+x_2^4)
-\end{equation}\\
-
-$\dot V(x_1,x_2) = x_1^2+x_2^2-(x_1^4+x_2^4) \leq x_1^2+x_2^2-(x_1^2+x_2^2)^2$ \\ 
-Тогда при условии $x_1^2+x_2^2\ge R^2$ получаем $\dot V(x_1,x_2) \leq R^2 - (R^2)^2 < -\kappa $. Для выполнения условия $\kappa > 0 $ необходимо $R^2 - R^4 < 0$, т.е $R^2(1-R^2) < 0 $ . Нас удовлетворяют $R \in (1,\infty)$. Положим $R=1,5$ Теорема выполнена
-
-По теореме соответствующая ДС $(\{\varphi^t\}_{t\in \mathbb{R}_+},(\mathbb{R}^n,||\cdot||)$ имеет поглощающее компактное множество $K$ вида: $K = \{x_1\in \mathbb{R}^n | V(x_1) \le c\}  \supset\{x_1 \in \mathbb{R}^n | ||x_1|| \le R\}$.
-Соответственно ответ:
-$K = \{(x_1,x_2) | \frac{1}{2}x_1^2 + \frac{1}{2}x_2^2 \le c\}$.
-Причем $ c \ge \frac{1}{2}R^2$, т.е $ c \ge 1,125$. Положим $c=1,5$.
-
-Предельный цикл промоделирован на рис.~\ref{fig:17}.
-
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.5\textwidth]{images/17plot}
-	\caption{Фазовый портрет.}
-	\label{fig:17}
-\end{figure}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
+Пусть $V=(x_1^2+x_2^2)/2$, $r^2=2V$. Тогда $\dot V=r^2-x_1^4-x_2^4\le r^2-r^4/2$. При $r\ge 2$ имеем $\dot V\le-4$, поэтому диск $r\le2$ поглощает все траектории. Для ненулевого равновесия при $x_1\ne0$ положим $q=x_2/x_1$. Из первого уравнения $x_1^2=1+q$, из второго $q-1=q^3(1+q)$. При $q\ge0$ это невозможно: для $q\le1$ левая часть неположительна, для $q>1$ правая больше $q$. При $-1<q<0$ правая часть больше $-1$, левая меньше $-1$. Если $x_1=0$, то $x_2=0$. Начало координат --- неустойчивый фокус (собственные числа $1\pm i$). На окружности $r=1/2$ имеем $\dot V\ge r^2-r^4>0$, а на $r=2$ производная отрицательна. Кольцо между ними положительно инвариантно и не содержит равновесий; по теореме Пуанкаре--Бендиксона существует периодическая траектория.
+\begin{figure}[htbp]\centering\includegraphics[width=.65\linewidth]{images/ds6_task17}\caption{Фазовый портрет системы.}\label{fig:17}\end{figure}
 
 
 \textbf{Решение задачи \ref{task18}}
 
-Воспользуемся теоремой о диссипативности. Рассмотрим функцию Ляпунова
-\begin{equation*}
-	\begin{aligned}
-		V (x_1,x_2) = \frac{1}{2} (x_1^2+x_2^2),
-	\end{aligned}
-\end{equation*}
-а также положим 
-\begin{equation*}
-	\begin{aligned}
-		R = \sqrt{\mu}+1 > 0, \ \varkappa = (x_{10}^2+x_{20}^2)(x_{10}^2 + x_{20}^2 - \mu))   > 0 \\
-		\text{где } \sqrt{\mu} < ||(x_{10},x_{20})|| < R.
-	\end{aligned}
-\end{equation*}
-Первое условие теоремы выполняется. Второе выполняется, так как при $|| (x_1,x_2) || > R$ 
-\begin{equation*}
-	\begin{aligned}
-		\dot V (x_1,x_2) = \dot x_1 x_1 + \dot x_2 x_2 = \mu x_1^2- x_2x_1 - x_1^2 (x_1^2+x_2^2) + x_1x_2 + \mu x_2^2 - x_2^2(x_1^2+x_2^2) = \\
-		= -\underbrace{(x_1^2+x_2^2)}_{>x_{10}^2 + x_{20}^2}(\underbrace{x_1^2+x_2^2}_{>x_{10}^2 + x_{20}^2} - \mu) < -\varkappa.
-	\end{aligned}
-\end{equation*}
-Следовательно теорема выполняется и соответствующая ДС имеет компактное поглощающее множество 
-\begin{equation*}
-	\begin{aligned}
-		\mathcal{K} = B_R = B_{\sqrt{\mu}+1 } = \{(x_1,x_2) \in \mathbb{R}^2 | \  ||(x_1,x_2)|| \le R \}.
-	\end{aligned}
-\end{equation*}
+Рассмотрим функцию Ляпунова $V=(x_1^2+x_2^2)/2$ и обозначим $r^2=x_1^2+x_2^2$. В силу системы получаем
+\[
+\dot V=r^2(\mu-r^2).
+\]
+Выберем $R=\sqrt\mu+1$ и $\varkappa=R^2(R^2-\mu)>0$. При $r>R$ имеем $\dot V\le-\varkappa$. По теореме о диссипативности решения существуют при всех $t\ge0$, а диск $r\le R$ является компактным поглощающим множеством.
 
-Состояние равновесия $(0,0)$ является \textbf{неустойчивым фокусом}, так как собственные числа матрицы исходной линеаризованной системы равны $\lambda_{1,2} = \mu \pm i$.
-Можно построить достаточно маленькую окрестность $U(0)\setminus\{0\}$, траектории с начальными данными из которой покидают эту окрестность (отрицательно инвариантное множество).
-
-Воспользуемся теоремой Пуанкаре-Бендиксона, выбрав в качестве компактного инвариантного множества $B_R \setminus U(0)$.
-Оно не содержит с.р., следовательно, $\omega$-предельным множеством для точек из этого множества будет являться периодическая траектория (цикл).
-Фазовый портрет представлен на рис.~\ref{fig:18}.
+В полярных координатах при $r>0$ система принимает вид
+\[
+\dot r=r(\mu-r^2),\qquad \dot\theta=1.
+\]
+Следовательно, единственное состояние равновесия --- начало координат. Собственные значения матрицы линеаризации равны $\mu\pm i$, поэтому при $\mu>0$ это неустойчивый фокус. Окружность $r=\sqrt\mu$ является периодической траекторией периода $2\pi$. При $0<r<\sqrt\mu$ радиус возрастает, а при $r>\sqrt\mu$ убывает. Таким образом, цикл асимптотически устойчив и притягивает все ненулевые начальные точки. Фазовый портрет представлен на рисунке~\ref{fig:18}.
 
 \begin{figure}[h]
 	\centering
@@ -6278,7 +6794,7 @@ $K = \{(x_1,x_2) | \frac{1}{2}x_1^2 + \frac{1}{2}x_2^2 \le c\}$.
 
 
 
-\textbf{Решение задачи \ref{task14}} (\alarm{не проверял})
+\textbf{Решение задачи \ref{task14}}
 
 Для поиска $W^s$ необходимо найти все такие $q\in\Omega_2^+$, что
 \begin{equation*}
@@ -6370,7 +6886,7 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 
  
 
-Таким образом, получили ДС:
+Таким образом, получили динамическая система:
 \begin{equation*}
 	\varphi^t(p)=\begin{pmatrix}
 			p_1e^{-t}\\
@@ -6381,7 +6897,7 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 %\varphi^t((x,y))=\left(xe^{-t}, -\frac{x^2}{3} e^{-2t} + \left( y + \frac{x^2}{3} \right) e^t\right).
 %\]
 %
-%Из записи ДС имеем следующее.
+%Из записи динамическая система имеем следующее.
 %\begin{itemize}
 %	\item Если \( x_0 \in \mathbb{R} \) и \(y_0=-\frac{x_0^2}{3}\):
 %	\[
@@ -6465,36 +6981,16 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 %	\end{pmatrix}	
 %\end{equation*}
 
-Динамическая система определена, теперь определим $W^s((0,0)), W^u((0,0))$.
-\begin{equation*}
-	\begin{aligned}
-		\rho(\varphi^t(p), (0,0))&=\sqrt{(\varphi^t_1(p))^2+(\varphi^t_2(p))^2}\\
-		&=p_1^2e^{-2t}+\dfrac{p_1^4}9e^{-4t}-\dfrac{2p_1^2}3(\dfrac{p_1^2}3+p_2)e^{-t}+(\dfrac{p_1^2}3+p_2)^2e^{2t}\\
-		\lim_{t\to+\infty}\rho(\varphi^t(p), (0,0))&=0+0+0+\lim_{t\to+\infty}(\dfrac{p_1^2}3+p_2)^2e^{2t}\\
-		\lim\rho(\cdot)=0&\Rightarrow\lim (\dfrac{p_1^2}3+p_2)^2e^{2t}=0\\
-		&\Rightarrow (\dfrac{p_1^2}3+p_2)^2=0\\
-		&\Rightarrow p_1^2/3+p_2=0\\~\\
-		&\Rightarrow W^s((0,0))=\{(x_1,\ x_2): x_2 = -\frac{x_1^2}{3}\}
-		\\~\\~\\
-		\rho(\varphi^{-t}(p), (0,0))&=\sqrt{(\varphi^{-t}_1(p))^2+(\varphi^{-t}_2(p))^2}\\
-		&=p_1^2e^{2t}+\dfrac{p_1^4}9e^{4t}-\dfrac{2p_1^2}3(\dfrac{p_1^2}3+p_2)e^{t}+(\dfrac{p_1^2}3+p_2)^2e^{-2t}\\
-		\lim_{t\to+\infty}\rho(\varphi^t(p), (0,0))&=0+\lim_{t\to+\infty}p_1^2e^{2t}+\lim_{t\to+\infty}\dfrac{p_1^4}9e^{4t}-\lim_{t\to+\infty}\dfrac{2p_1^2}3(\dfrac{p_1^2}3+p_2)e^{t}\\
-		\lim\rho(\cdot)=0&\Rightarrow
-		\begin{cases}
-			\lim p_1^2e^{2t}=0\\
-			\lim \dfrac{p_1^4}9e^{4t}=0\\
-			\lim \dfrac{2p_1^2}3(\dfrac{p_1^2}3+p_2)e^{t}
-		\end{cases}\\
-		&\Rightarrow 
-		\begin{cases}
-			p_1=0\\
-			p_2=a
-		\end{cases}\\~\\
-		&\Rightarrow W^u((0,0))=\{(0, x_2): x_2\in\mathbb R\}
-	\end{aligned}
-\end{equation*}
+По явному решению определим устойчивое и неустойчивое многообразия начала координат. При $t\to+\infty$ первая компонента стремится к нулю, а вторая стремится к нулю тогда и только тогда, когда $p_2+p_1^2/3=0$. Поэтому
+\[
+W^s((0,0))=\{(x_1,x_2)\in\mathbb R^2:x_2=-x_1^2/3\}.
+\]
+При $t\to-\infty$ первая компонента стремится к нулю только при $p_1=0$. В этом случае вторая компонента равна $p_2e^t$ и также стремится к нулю. Следовательно,
+\[
+W^u((0,0))=\{(0,x_2):x_2\in\mathbb R\}.
+\]
 
-Фазовый портрет системы \eqref{eq:task15} представлен на рис.~\ref{fig:task15pp}.
+Фазовый портрет системы \eqref{eq:task15} представлен на рисунке~\ref{fig:task15pp}.
 
 \begin{figure}[h]
 	\centering
@@ -6511,284 +7007,35 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 
 
 \textbf{Решение задачи \ref{task15-1}}
-	\begin{enumerate}
-	\item
-	Выполним приведение к системе первого порядка:
-	\begin{equation}\label{eq:system 2}
-		\begin{aligned}
-			&\begin{cases} \dot{x_{1}} =x_{2}\\ 
-				\dot{x_{2}} = -\mu x_{2} + x_{1} - x_{1}^{3}
-			\end{cases}
-		\end{aligned}
-	\end{equation}
-	
-	Найдем состояния равновесия: $(-1, 0), (0, 0), (1, 0)$.
-	
-	Для классификации состояний равновесия линеаризуем систему около каждой из точек.
-	Якобиан системы имеет вид:	
-	\begin{equation*}
-		\begin{aligned}
-			J=&\begin{pmatrix}
-				0 & 1 \\
-				1-3x_{1}^{2} & -\mu
-			\end{pmatrix}
-		\end{aligned}
-	\end{equation*}	
-	Для точки $(0, 0)$ собственные числа: $\lambda_{1, 2} = \frac{-\mu \pm \sqrt{\mu^{2} + 4}}{2}$ (седло).
-	Для точек $(1, 0)$, $(-1, 0)$ собственные числа: $\lambda_{1, 2} = \frac{-\mu \pm \sqrt{\mu^{2} - 8}}{2}$.
-	
-	
-	\begin{figure}[!h]
-		\centering
-		\includegraphics[scale=0.8]{images/Portret_for_task40_1.pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 2}.}
-		\label{fig:system1}
-	\end{figure}
 
-	
-	Для случая $\mu < 0$ вычислили численно: на рисунке~\ref{fig:system1} красным цветом обозначено $W^{s}((0,0))$, синим цветом --- $W^{u}((0,0))$.
-	
-	Для случая $\mu > 0$ вычислили численно: на рисунке~\ref{fig:system1} синим цветом обозначено $W^{s}((0,0))$, красным цветом --- $W^{u}((0,0))$.
-	
-	При $\mu = 0$ возьмем первый интеграл: $E=\frac{1}{2}\dot{x}^{2}+\int(x^{3} - x)dx$
-	
-	$\frac{x^{4}}{4} - \frac{x^{2}}{2} + \frac{1}{2}\dot{x}^{2} = 0$, $\frac{x^{2}}{2}(\frac{x^{2}}{2} - 1) + \frac{1}{2}\dot{x}^{2} = 0$, то есть $\dot{x}^{2} = x^{2} (1 - \frac{x^{2}}{2})$.
-	
-	$W^{s}((0,0)) = \{(x_1,x_2)| x_2^{2} = x_1^{2}(1-\frac{x_1^{2}}{2})\} = W^{u}((0,0))$
-	
-	\item 
-	
-	Запишем уравнение в виде системы:
-	
-	\begin{equation}\label{eq:system 1-1}
-		\begin{cases}
-			\dot{x_1} = x_2 \\
-			\dot{x_2} = - \mu x_2^2 - \sin{x_1}
-		\end{cases}
-		\text{где }x = x_1, \dot{x} = x_2
-	\end{equation}
-	
-	%Можно перейти к цилиндрическому фазовому пространству $(C, \text{ } \rho_C)$, где $$C = \mathbb{R}^2 / \left\lbrace \begin{pmatrix} 2 \pi k \\ 0 \end{pmatrix} \right\rbrace \text{, } k \in \mathbb{Z}$$.
-	
-	
-	Найдём состояния равновесия, для этого решим систему \eqref{eq:system 1-1} когда $\dot{x_1} = \dot{x_2} = 0$:
-	
-	\begin{equation*}
-		\begin{cases}
-			x_2 = 0 \\
-			\mu x_2^2 + \sin{x_1} = 0
-		\end{cases}
-	\end{equation*}
-	Получаем серию состояний равновесия: $(\pi k, 0)$, где $k \in \mathbb{Z}$.
-	
-	Для классификации состояний равновесия рассмотрим Якобиан системы \eqref{eq:system 1-1}:
-	
-	\begin{equation*}
-		\begin{aligned}
-			& J =
-			\begin{pmatrix}
-				0 & 1 \\
-				- \cos{x_1} & -2 \mu x_2
-			\end{pmatrix}
-		\end{aligned}
-	\end{equation*}
-	При подстановке состояния равновесия из полученной серии, где $k$ - чётное получаем:
-	
-	\begin{equation*}
-		\begin{aligned}
-			& J \lvert_{x_1=\pi k,x_2=0} =
-			\begin{pmatrix}
-				0 & 1 \\
-				-1 & 0
-			\end{pmatrix}
-		\end{aligned}
-	\end{equation*}
-	При подстановке состояния равновесия из полученной серии, где $k$ - нечётное получаем:
-	
-	\begin{equation*}
-		\begin{aligned}
-			& J \lvert_{x_1=\pi k,x_2=0} =
-			\begin{pmatrix}
-				0 & 1 \\
-				1 & 0
-			\end{pmatrix}
-		\end{aligned}
-	\end{equation*}
-	Значит при $k=2m$, где $m \in \mathbb{Z}$ собственные числа $\lambda_1 = i$, $\lambda_2 = -i$, а при $k=2m+1$, где $m \in \mathbb{Z}$ собственные числа $\lambda_1 = 1$, $\lambda_2 = -1$.
-	
-	То есть все состояния равновесия из полученной серии можно классифицировать следующим образом:
-	\begin{enumerate}
-		\item $(2 \pi m, \text{ } 0)$ --- нулевые вещественные части с.ч.
-		\item $((2m + 1) \pi, \text{ } 0)$ --- неустойчивы
-	\end{enumerate}
-	Также заметим, что система \eqref{eq:system 1-1} инвариантна относительно замене $x_1 \to -x_1$, $x_2 \to -x_2$, $\mu \to - \mu$.
-	
-	Рассмотрим поведение системы при различных значениях параметра $\mu$. Заметим, что вид состояний равновесия не зависит от значения параметра $\mu$.
-	
-	При $\mu = 0$ получаем систему:
-	\begin{equation*}
-		\begin{cases}
-			\dot{x_1} = x_2 \\
-			\dot{x_2} = - \sin{x_1}
-		\end{cases}
-	\end{equation*}
-	Рассмотрим функцию Ляпунова $V = \dfrac{x_2^2}{2} + 1 - \cos{x_1}$, она положительна в любой окрестности $(0, \text{ } 0)$.
-	Производная функции Ляпунова в силу системы $\dot{V} = x_2 \cdot \sin{x_1} -\sin{x_1} \cdot x_2 = 0$. 
-	Из этого можем сделать вывод, что с.р. является устойчивым, но не является асимптотически устойчивым, а траектории лежат на линиях уровня функции $V$. \\
-	Если подставить в систему $x_1 = 0, x_2 = 0$, то получим, что $\dot{x_1} = 0, \dot{x_2}=0$, а значит $W^u((0, \text{ } 0)) = \{(0, \text{ } 0) \}$. \\
-	Теперь рассмотрим фазовый портрет системы:
-	
-	\begin{figure}[!ht]
-		\centering
-		\includegraphics[width=0.8\linewidth]{images/task45mu_0_pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 1-1} при $\mu=0$.}
-		\label{fig:system 45-1}
-	\end{figure}
-	
-	
-	Из фазового портрета видим, что $(0, \text{ } 0)$ --- центр, а значит $W^s((0, \text{ } 0)) = \{(0, \text{ } 0) \}$.
-	
-	Значит $W^s((0, \text{ } 0)) = W^u((0, \text{ } 0)) = \{(0, \text{ } 0) \}$.
-	
+Положим $x_1=x$, $x_2=\dot x$. Рассмотрим три уравнения по отдельности.
+\begin{enumerate}
+\item Уравнение Дуффинга. Получаем систему $\dot x_1=x_2$, $\dot x_2=x_1-x_1^3-\mu x_2$. Состояния равновесия: $(0,0)$ и $(\pm1,0)$. Матрица Якоби имеет вид
+\[J=\begin{pmatrix}0&1\\1-3x_1^2&-\mu\end{pmatrix}.\]
+В начале координат собственные значения $\lambda_\pm=(-\mu\pm\sqrt{\mu^2+4})/2$, поэтому это седло при любом $\mu$. В остальных точках собственные значения $(-\mu\pm\sqrt{\mu^2-8})/2$: при $\mu>0$ они асимптотически устойчивы, при $\mu<0$ неустойчивы; при $0<|\mu|<\sqrt8$ это фокусы, при $|\mu|\ge\sqrt8$ узлы. При $\mu=0$ это центры, что следует из строгих локальных минимумов первого интеграла $E=x_2^2/2+x_1^4/4-x_1^2/2$.
 
-	
-	При $\mu > 0$ получаем систему:
-	\begin{equation*}
-		\begin{cases}
-			\dot{x_1} = x_2 \\
-			\dot{x_2} = -\mu x_2^2 - \sin{x_1}
-		\end{cases}
-	\end{equation*}
-	Рассмотрим фазовый портрет системы:
-	
-	\begin{figure}[!ht]
-		\centering
-		\includegraphics[width=0.8\linewidth]{images/task45mu_1_pdf}
-		\caption{Фазовый портрет системы \eqref{eq:system 1-1} при $\mu=1$.}
-		\label{fig:system 45-2}
-	\end{figure}
-	
-	Из фазового портрета видим, что $(0, \text{ } 0)$ --- устойчивое, но не асимптотически устойчивое. \\
-	Значит $W^s((0, \text{ } 0)) = W^u((0, \text{ } 0)) = \{(0, \text{ } 0) \}$.
-	
-	При $\mu < 0$ получаем систему:
-	\begin{equation*}
-		\begin{cases}
-			\dot{x_1} = x_2 \\
-			\dot{x_2} = -\mu x_2^2 - \sin{x_1}
-		\end{cases}
-	\end{equation*}
-	Ранее уже заметили, что система \eqref{eq:system 1-1} инвариантна относительно замены $x_1 \to -x_1$, $x_2 \to -x_2$, $\mu \to - \mu$, это значит что она симметрична относительно начала координат, а значит при $\mu < 0$ поведение системы аналогично поведению при $\mu > 0$ с учётом симметрии.
-	
-	
-	\item После ввода переменных
-	\[
-	x_1 = x, \quad x_2 = \dot x
-	\]
-	получаем систему первого порядка:
-	\begin{equation}\label{eq:vanderPol40}
-		\begin{cases}
-			\dot x_1 = x_2 \\
-			\dot x_2 = \mu(1 - x_1^2)x_2 - x_1
-		\end{cases}    
-	\end{equation}
-Найдём состояния равновесия:
-	\[
-	\begin{cases}
-		x_2 = 0 \\ \mu(1 - x_1^2)x_2 - x_1 = 0
-	\end{cases}
-	\]
-Подставив \( x_2 = 0 \) во второе уравнение, получаем \( x_1 = 0 \). 
-Таким образом, единственная точка равновесия:
-	\[
-	(x_1, x_2) = (0, 0)
-	\]
-	
-	Для классификации точки равновесия \((0, 0)\) найдем Якобиан системы:
-	\[
-	J = \begin{pmatrix}
-		\frac{\partial \dot x_1}{\partial x_1} & \frac{\partial \dot x_1}{\partial x_2} \\ 
-		\frac{\partial \dot x_2}{\partial x_1} & \frac{\partial \dot x_2}{\partial x_2} 
-	\end{pmatrix}
-	= \begin{pmatrix} 0 & 1 \\ -1 - 2\mu x_1 x_2 & \mu (1 - x_1^2) \end{pmatrix}
-	\]
-	Подставляя \((x_1, x_2) = (0, 0)\), получаем:
-	\[
-	J(0, 0) = \begin{pmatrix} 0 & 1 \\ -1 & \mu \end{pmatrix}
-	\]
-	Собственные значения этого Якобиана удовлетворяют характеристическому уравнению:
-	\[
-	\lambda^2 - \mu \lambda + 1 = 0
-	\]
-	Решая его, получаем:
-	\[
-	\lambda = \frac{\mu \pm \sqrt{\mu^2 - 4}}{2}
-	\]
-	
-	Заметим также, что при замене \(x_1\to-x_1, x_2\to-x_2, \mu\to-\mu\) система \ref{eq:vanderPol40} останется неизменной. Инвариантность относительно такой замены означает симметрию фазового портрета относительно начала координат, и изменение направления движения на противоположное, то есть если при некотором значении \(\mu\) какие-то траектории будут стремиться к состоянию равновесия, то при значении параметра \(-\mu\) существуют симметричные им относительно начала координат траектории, которые будут удаляться от состояния равновесия с той же скоростью.
-	
-	Теперь рассмотрим различные значения \(\mu\):
-
-		1) При \(\mu = 0\): \(\lambda = \pm i\). Это указывает на \textbf{центр} в точке \((0, 0)\). Система приобретает вид 
-		\[
-		\begin{cases}
-			\dot x_1=x_2 \\
-			\dot x_2 = -x_1
-		\end{cases}
-		\] 
-		Переходя к полярным координатам
-		\[
-		\begin{cases}
-			\dot x_1= \dot r\cos(\theta) - r \sin(\theta) \dot\theta = r\sin(\theta) \\
-			\dot x_2 = \dot r\sin(\theta) + r \cos(\theta) \dot\theta = -r\cos(\theta)
-		\end{cases}
-		\] 
-		Откуда \(\dot r = 0, \dot\theta = 1\). Траектории образуют замкнутые концентрические орбиты. Откуда устойчивое многообразие \(W^s((0,0))=\{(0,0)\}\), и неустойчивое многообразие \(W^u((0,0))=\{(0,0)\}\) 
-		
-		2) При \(\mu < 0\): собственные значения \(\lambda_{1,2} = \frac{\mu\pm\sqrt{\mu^2-4}}{2}\) имеют комплексные части с отрицательной вещественной частью при \(\mu \in (-2, 0)\), что указывает на \textbf{устойчивый фокус} в точке \((0, 0)\).
-		При \(\mu < -2\) собственные числа \(\lambda_{1,2}\) являются вещественными и отрицательными, откуда точка \((0, 0)\) является \textbf{устойчивым узлом}, а значит состояние равновесия является асимптотически устойчивым в некоторой своей окрестности. Из фазового портрета видно, что при отрицательных значениях \(\mu\) динамическая система имеет отталкивающий предельный цикл \(S_\mu\).
-		\begin{figure}[h]
-			\centering
-			\includegraphics[width=\textwidth]{images/40stable_manifolds.pdf}
-			\caption{\(\alpha\)-предельный цикл в системе \eqref{eq:vanderPol40} при \(\mu<0\).
-							Код построения --- в листинге~\ref{listing:40lc1}.}
-			\label{fig:Limit cycle 1}
-		\end{figure}
-		Откуда все точки внутри \(S_\mu\) притягиваются к состоянию равновесия и образуют устойчивое многообразие через точку \((0, 0)\), то есть \(W^s((0,0))=\{(x,y)\in\mathbb{R}^2| (x, y) \\ \text{ лежит внутри } S_\mu \}\). Так как состояние равновесия является асимптотически устойчивым, то неустойчивое многообразие через состояние равновесия состоит только из точки равновесия \(W^u((0, 0))=\{(0, 0)\}\)
-		
-		
-		3) При \(\mu > 0\): При \(\mu\in(0, 2)\) собственные значения имеют комплексные части с положительной вещественной частью, что указывает на \textbf{неустойчивый фокус} в точке \((0, 0)\). При \(\mu > 2\) собственные значения являются различными вещественными положительными числами, что указывает на \textbf{неустойчивый узел} в точке \((0, 0)\). Из-за неустойчивости состояния равновесия, устойчивое многообразие через точку \((0, 0)\) имеет вид \(W^s((0, 0))=\{(0,0)\}\). Из фазового портрета видно, что при \(t\to-\infty\) траектории внутри \(S_\mu\) будут стремиться к нулю, а следовательно при \(\mu>0\) \(W^u((0,0))=\{(x,y)\in\mathbb{R}^2| (x, y) \text{ лежит внутри } S_\mu \}\). 
-		\begin{figure}[h]
-			\centering
-			\includegraphics[width=\linewidth]{images/40unstable_manifolds.pdf}
-			\caption{$\omega$-предельный цикл в системе \eqref{eq:vanderPol40} при \(\mu>0\).
-							Код построения --- в листинге~\ref{listing:40lc2}.}
-			\label{fig:Limit cycle 2}
-		\end{figure}
-
-	
-	Фазовые портреты для различных значений \(\mu\) представлены на графиках.
-	\begin{figure}[h]
-		\centering
-		\includegraphics[width=0.4\linewidth]{images/40phase_portrait.pdf}
-		\caption{Фазовый портрет системы \eqref{eq:vanderPol40}.
-		Код построения --- в листинге~\ref{listing:40pp}.}
-		\label{fig:Phase portrait}
-	\end{figure}
-
-
+При $\mu=0$ устойчивое и неустойчивое многообразия седла совпадают с множеством $x_2^2=x_1^2(1-x_1^2/2)$. При $\mu\ne0$ строим обе ветви каждого многообразия численно: интегрируем из точек $\pm\varepsilon(1,\lambda_-)$ назад по времени и из $\pm\varepsilon(1,\lambda_+)$ вперёд по времени. На рисунках зелёным показано устойчивое многообразие, красным --- неустойчивое. Это численное приближение, а не точная формула.
+\item Маятник с квадратичным членом по скорости. Получаем $\dot x_1=x_2$, $\dot x_2=-\mu x_2^2-\sin x_1$. Состояния равновесия $(k\pi,0)$, $k\in\mathbb Z$. Матрица Якоби в них равна $\left(\begin{smallmatrix}0&1\\-(-1)^k&0\end{smallmatrix}\right)$. При нечётном $k$ это седла. При чётном $k$ это центры для любого $\mu$: первый интеграл
+\[H=e^{2\mu x_1}x_2^2+2\int_0^{x_1}e^{2\mu s}\sin s\,ds\]
+имеет строгий локальный минимум в каждой такой точке, поскольку его гессиан там равен $2e^{2\mu k\pi}I$. Непосредственное дифференцирование даёт $\dot H=0$. Следовательно, $W^s((0,0))=W^u((0,0))=\{(0,0)\}$ для всех трёх случаев. При $\mu\ne0$ решения могут уходить на бесконечность за конечное время, поэтому здесь рассматриваются максимальные решения.
+\item Осциллятор ван дер Поля. Получаем $\dot x_1=x_2$, $\dot x_2=\mu(1-x_1^2)x_2-x_1$. Единственное состояние равновесия --- начало координат, собственные значения $(\mu\pm\sqrt{\mu^2-4})/2$. При $\mu>0$ оно неустойчиво, при $\mu<0$ асимптотически устойчиво (фокус при $0<|\mu|<2$, узел при $|\mu|\ge2$). При $\mu=0$ это центр, оба множества состоят только из начала координат. При $\mu>0$ устойчивое множество состоит только из начала координат, а неустойчивое --- внутренняя область устойчивого предельного цикла. При $\mu<0$ ситуация обращается во времени с отражением скорости: неустойчивое множество состоит из начала координат, устойчивое --- внутренняя область неустойчивого предельного цикла. Последние утверждения используют классический результат о единственном предельном цикле осциллятора ван дер Поля; рисунки иллюстрируют его численно.
 \end{enumerate}
 
+\begin{figure}[htbp]\centering
+\includegraphics[width=.32\linewidth]{images/ds6_duffing_-1}\includegraphics[width=.32\linewidth]{images/ds6_duffing_0}\includegraphics[width=.32\linewidth]{images/ds6_duffing_1}
+\caption{Уравнение Дуффинга: фазовые портреты при $\mu=-1,0,1$ (слева направо).}\end{figure}
 
+\begin{figure}[htbp]\centering
+\includegraphics[width=.32\linewidth]{images/ds6_quadratic_-1}\includegraphics[width=.32\linewidth]{images/ds6_quadratic_0}\includegraphics[width=.32\linewidth]{images/ds6_quadratic_1}
+\caption{Маятник с квадратичным членом по скорости: фазовые портреты при $\mu=-1,0,1$ (слева направо).}\end{figure}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
+\begin{figure}[htbp]\centering
+\includegraphics[width=.32\linewidth]{images/ds6_vdp_-1}\includegraphics[width=.32\linewidth]{images/ds6_vdp_0}\includegraphics[width=.32\linewidth]{images/ds6_vdp_1}
+\caption{Осциллятор ван дер Поля: фазовые портреты при $\mu=-1,0,1$ (слева направо).}\end{figure}
 
 \textbf{Решение задачи  \ref{task4-6}}
 
-Для данной системы выполняются условия существования и единственности решения задачи Коши, так как правая часть всюду непрерывно дифференцируема. Для того, чтобы показать, что данная система уравнений задает ДС, нужно показать, что решения определены при любом $t \in \mathbb{R}$. Выпишем решение системы:
+Для данной системы выполняются условия существования и единственности решения задачи Коши, так как правая часть всюду непрерывно дифференцируема. Для того, чтобы показать, что данная система уравнений порождает динамическую систему, нужно показать, что решения определены при любом $t \ge0$. Выпишем решение системы:
 
 
 \begin{equation*}
@@ -6798,20 +7045,20 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 		& x_3(t, x_{10}, x_{20}, x_{30}) = x_{30} e^{\alpha t},
 	\end{aligned}
 \end{equation*}
-где $r(t,\ r_0) = \frac{r_0}{\sqrt{r_0^2+(1-r_0^2)e^{-2t}}}, \ \theta(t,\ \theta_0) = \theta_0 + t, \ r_0 = \sqrt{x_{10}^2 +x_{20}^2}$, a $\theta_0 = \arg(x_{10}+ix_{20})$, где $\arg(x_3)$ --- главное значение аргумента комплексного числа $x_3$. 
-Таким образом, решения определены при любом $t \in \mathbb{R}$.
+где $r(t,\ r_0) = \frac{r_0}{\sqrt{r_0^2+(1-r_0^2)e^{-2t}}}, \ \theta(t,\ \theta_0) = \theta_0 + t, \ r_0 = \sqrt{x_{10}^2 +x_{20}^2}$, а $\theta_0 = \arg(x_{10}+ix_{20})$, при $r_0>0$. При $r_0=0$ первые две компоненты тождественно равны нулю.
+Таким образом, решения определены при любом $t\ge0$. При $r_0>1$ знаменатель обращается в нуль за конечное отрицательное время, поэтому динамическая система на всём пространстве необратима.
 
-Данная динамическая система является прямым произведением двумерной (уравнения 1 и 2) и одномерной (уравнение 3) систем. Известно, что первой системе существует неустойчивое состояние равновесия в точке $(0,0)$ и асимптотически устойчивый предельный цикл $\{(x_1,\ x_2) \mid x_1^2 + x_2^2 = 1\}$ с областью притяжения $\mathbb{R}^2 \symbol{92} \{0\}$. В случае одномерной системы, любое решение с начальными условием $x_{30} \neq 0$ уходит на бесконечность. Таким образом, любая траектория системы \eqref{task4-6} с  $x_{30} \neq 0$ наматывается на цилиндр $x_1^2+x_2^2=1$ уходя к $+\infty$ или $-\infty$ по оси $x_3$ в зависимости от знака $x_{30}$. При этом лишь траектории с начальными условиями на цилиндре $\{(x_1,\ x_2,\ x_3) \mid x_1^2+x_2^2 = 1\}$ стремятся к $\gamma$ в обратном времени, так как траектории внутри цилиндра стремятся к точке $(0,0,0)$, а траектории вне цилиндра уходят на бесконечность вдоль плоскости $x_3=0$.
+Данная динамическая система является прямым произведением двумерной (уравнения 1 и 2) и одномерной (уравнение 3) систем. В первой системе существует неустойчивое состояние равновесия в точке $(0,0)$ и асимптотически устойчивый предельный цикл $\{(x_1,\ x_2) \mid x_1^2 + x_2^2 = 1\}$ с областью притяжения $\mathbb{R}^2 \symbol{92} \{0\}$. В случае одномерной системы, любое решение с начальным условием $x_{30} \neq 0$ уходит на бесконечность. Таким образом, любая траектория системы из задачи~\ref{task4-6} с $x_{30} \neq 0$ и $r_0>0$ наматывается на цилиндр $x_1^2+x_2^2=1$ уходя к $+\infty$ или $-\infty$ по оси $x_3$ в зависимости от знака $x_{30}$. При $r_0=0$ движение происходит вдоль оси $x_3$. При этом лишь траектории с начальными условиями на цилиндре $\{(x_1,\ x_2,\ x_3) \mid x_1^2+x_2^2 = 1\}$ стремятся к $\gamma$ в обратном времени, так как траектории внутри цилиндра стремятся к точке $(0,0,0)$, а траектории вне цилиндра уходят на бесконечность за конечное отрицательное время.
 
-Таким образом, устойчивым многообразием через $\gamma$ будет являться плоскость $x_3=0$ без начала координат, а неустойчивым многообразием через $\gamma$ --- цилиндр $x_1^2+x_2^2 = 1$. То есть, $W^s(\gamma) = \{(x_1,\ x_2,\ 0) \mid x_1^2+x_2^2 \neq 0 \},\ \ W^u(\gamma) = \{(x_1,\ x_2,\ x_3) \mid x_1^2+x_2^2 = 1\}$ (см. рис.~\ref{fig:phase_portrait4-6}).
+Таким образом, устойчивым многообразием через $\gamma$ будет являться плоскость $x_3=0$ без начала координат, а неустойчивым многообразием через $\gamma$ --- цилиндр $x_1^2+x_2^2 = 1$. То есть, $W^s(\gamma) = \{(x_1,\ x_2,\ 0) \mid x_1^2+x_2^2 \neq 0 \},\ \ W^u(\gamma) = \{(x_1,\ x_2,\ x_3) \mid x_1^2+x_2^2 = 1\}$ (смотри рисунок~\ref{fig:phase_portrait4-6}).
 
 
 
 \begin{figure}[!h]
 	\centering
-	\includegraphics{images/task4-6pp}
-	\caption{Фазовый портрет системы \eqref{task4-6}.
-	Код построения --- в листинге~\ref{listing:task4-6_pp}.}
+    \includegraphics[width=.65\linewidth]{images/ds6_manifold}
+    \caption{Фазовый портрет системы из задачи~\ref{task4-6}.
+    }
 	\label{fig:phase_portrait4-6}
 \end{figure}
 
@@ -6827,113 +7074,22 @@ C_2 = x_{20} + \frac{x_{10}^2}{3}.
 
 \textbf{Решение задачи \ref{task23}}
 
-Пусть $\Omega$ сильная топология в $\mathbb{R}^n$, а $\mathcal O$ --- её база, состоящая из шаров, то есть множеств вида
-
-$$
-B(x,\varepsilon)=\{y:\;\|x-y\|<\varepsilon\}, \;\;x\in \mathbb{R}^n,\varepsilon>0.
-$$
-
-Пусть $\Sigma$ --- слабая топология, а $\mathcal S$ --- её база из множеств вида
-
-$$
-U(p;l_1,...,l_m;\varepsilon_1,...,\varepsilon_m)=\{u\in\mathbb{R}^n:\;\;|l_1(u-p)|<\varepsilon,...,|l_m(u-p)|<\varepsilon\},
-$$
-
-где $l_1,...,l_m$ --- линейные ограниченные функционалы на $\mathbb{R}^n$; $\varepsilon_1,...,\varepsilon_m>0$ и $p\in \mathbb{R}^n$.
-
-\begin{itemize}
-	\item Докажем, что $\mathcal O\subset\Sigma$. Пусть $p=(p_1,...,p_n)\in B(x,\varepsilon)\in\mathcal O$. Положим 
-	
-	$$
-	m=n,\;\; l_1(p)=p_1, ..., l_n(p)=p_n,\;\; \delta_1=...=\delta_n=\frac{\varepsilon-\|x-p\|}{2\sqrt{2}}>0.
-	$$. 
-	
-	Здесь использовали, что $\mathbb R^n$ конечномерно. Пусть $U_p=U(p;l_1,...,l_n;\delta_1,...,\delta_n)$. Заметим, что, $p\in U_p$. Кроме того, $U_p$ --- куб со стороной $\frac{\varepsilon-\|x-p\|}{2\sqrt{2}}$, а значит $U_p\subset B(x,\varepsilon)$. Из этих двух замечаний следует, что 
-	
-	$$
-	B(x,\varepsilon)=\bigcup\limits_{p\in B(x,\varepsilon)} U_p,
-	$$ 
-	
-	а значит $B(x,\varepsilon)\in\Sigma$.
-	
-	\item Докажем $\mathcal S\subset \Omega$. Пусть $p\in O\in\mathcal S$, где 
-	
-	$$
-	O=U(x;l_1,...,l_{m};\varepsilon_1,...\varepsilon_{m})
-	$$
-	
-	Для некоторых $m,x,l_i,...,l_m,\varepsilon_1,...,\varepsilon_m$. Функционалы $l_1,...,l_{m}$ ограничены, значит 
-	
-	$$
-	\forall j\in\{1,...,m\}\;\;\exists M_p^j: \;\; |l_j(x)|\leqslant M_p^j\|x\|\;\;\;\forall x\in \mathbb{R}^n.
-	$$
-	
-	Пусть $M_p=\max\limits_j M_p^j$ (не умаляя общности, $M_p>0$) и $\varepsilon_p=\min\limits_j\varepsilon_j$. Рассмотрим $B(p,\varepsilon_p/M_p)$:
-	
-	$$
-	\begin{aligned}
-		B(p,\varepsilon_p/M_p)&=\{y\in\mathbb{R}^n:\;\;\|y-p\|<\varepsilon_p/M_p\}\\
-		&=\{y\in\mathbb{R}^n:\;\; M_p\|y-p\|<\varepsilon_p \}\\
-		&\subset \{y\in\mathbb{R}^n:\;\; M_p^j\|y-p\|<\varepsilon_j\;\;\forall j\in\{0,...,m\}\}\\
-		&\subset \{y\in\mathbb{R}^n:\;\; l_j(y-p)<\varepsilon_j\;\;\forall j\in\{0,...,m\}\}
-		\\&=U(p;l_1,...,l_{m};\varepsilon_1,...,\varepsilon_{m}).
-	\end{aligned}
-	$$
-	
-	Из тех же соображений, что в первом пункте, получаем
-	
-	$$
-	O =\bigcup\limits_{p\in O} B(p,\varepsilon_p/M_p).
-	$$
-	
-	Значит $O\in\Omega$.
-\end{itemize}
-
-Пусть теперь $O\in\Sigma$, то есть 
-
-$$
-O=\bigcup_{\alpha\in A}S_\alpha,
-$$
-
-где $A$ --- множество индексов, $S_\alpha\in\mathcal S\;\;\forall\alpha\in A$. Но мы показали, что $S_\alpha\in\Omega\;\;\forall\alpha\in A$, а значит и $O\in\Omega$, то есть $\Sigma\subset\Omega$. Аналогично $\Omega\subset\Sigma$, значит эти топологии эквивалентны и понятия глобального аттрактора для них эквивалентны.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+В конечномерном пространстве слабая и нормовая топологии совпадают. Действительно, все линейные функционалы непрерывны в нормовой топологии, а координатные функционалы задают слабые окрестности $|y_i-x_i|<\varepsilon/\sqrt n$, содержащиеся в евклидовом шаре радиуса $\varepsilon$. Следовательно, если слабый аттрактор определяется через слабую топологию, оба понятия совпадают. Если же слово «слабый» означает точечное, а не равномерное притяжение ограниченных множеств, это другой вопрос: совпадение топологий не доказывает совпадение этих понятий.
 
 
+\textbf{Решение задачи \ref{task24}}
 
+Утверждение в общем случае неверно для минимального замкнутого инвариантного точечного глобального аттрактора. Рассмотрим компактное фазовое пространство $M=\{0,1\}^{\mathbb Z}$ и двусторонний сдвиг. Периодические точки плотны; всякий замкнутый глобально притягивающий инвариантный набор содержит каждую периодическую точку (расстояние вдоль периодической орбиты периодично), следовательно, совпадает с $M$. Однако последовательность с единственной единицей не рекуррентна: её положительные сдвиги сходятся к нулевой последовательности. Поэтому требуются дополнительные предположения.
 
-\textbf{Решение задачи \ref{task4-1}} (лучше переписать из 2008 - Leonov - Strange attractors)
+\textbf{Решение задачи \ref{task33}}
 
-Рассмотрим троичную запись числа $x \in [0,1]$: 
+Из $|x[k+1]|\le\alpha|x[k]|+|k|$ (здесь $k$ в правой части --- параметр отображения) следует $|x[n]|\le\alpha^n|x[0]|+|k|(1-\alpha^n)/(1-\alpha)$. Для $R>|k|/(1-\alpha)$ цилиндр $K=[-R,R]\times S^1$ компактен, положительно инвариантен и поглощает каждое ограниченное множество равномерно. Вложенные компакты $\varphi^n(K)$ имеют непустое пересечение $A$, инвариантное по непрерывности и компактности. Расстояние от $\varphi^n(K)$ до $A$ стремится к нулю равномерно (иначе последовательность контрпримеров имеет предельную точку в пересечении). Поэтому $A$ --- глобальный $B$-аттрактор.
 
-\begin{equation*}
-	x = 0. a_1a_2a_3\ldots = \sum_{k=1}^{\infty} \frac{a_k}{3^k}, \quad a_k \in \{0, 1, 2\}
-\end{equation*}
-Тогда, рассматривая бесконечную запись числа $x$ (это всегда можно сделать, достаточно в конечной записи вычесть единицу из последнего ненулевого разряда и заменить следующие за ним нули на двойки), действие $\varphi$ на отрезке $[0,1]$ выражается либо в сдвиге всех разрядов влево на один при $0 \leq x \leq 1/2$, либо в инверсии разрядов (0 заменяется на 2, 2 на 0 и 1 на 1) и также сдвиге влево при $1/2 \leq x \leq 1$.
+\textbf{Решение задачи \ref{task4-1}}
 
-Отсюда можно заметить, что канторово множество инвариантно относительно ДС, порожденной $\varphi$. 
-Действительно, так как элемент $x$ канторова множества имеет в своей записи лишь цифры 0 и 2, а $\varphi(x)$ сохраняет это свойство, имеет место положительная инвариантность. 
-Отрицательная инвариантность также имеет место: у любого $x \in C$ есть ровно 2 прообраза относительно $\varphi$ из того же $C$, их построение очевидно.
+Отображение неинъективно, поэтому время следует считать $\mathbb Z_+$. Пусть $C$ --- стандартное канторово множество. Обратные ветви на $[0,1]$ имеют вид $y/3$ и $1-y/3$; их итерации дают стандартную конструкцию $C$. Следовательно, $\varphi(C)=C$. Если $x\notin C$, то его орбита за конечное число шагов покидает $[0,1]$ и затем попадает в нуль. Поэтому $C$ глобально точечно притягивает и является аттрактором. Но $\varphi([0,3/2])=[0,3/2]$, так что расстояние образов этого ограниченного множества до $C$ не стремится к нулю. Следовательно, $C$ не является глобальным $B$-аттрактором; таким аттрактором является $[0,3/2]$.
 
-По тем же соображениям троичной записи, канторово множество $C$ является глобальным аттрактором: числа из множества $\{ x \mid x \leq 0 \} \cup \{ x \mid x \geq 1 \}$, числа из интервала $\left (0,1\right )$, содержащие хотя бы одну единицу в троичной записи, а также числа из множества $C$, представимые троичной дробью с периодом из одной цифры, зануляются за конечное число итераций отображения $\varphi$. Дополнение к ним --- элементы $C$ с периодом длины больше 1 либо иррациональные --- само по себе является инвариантным множеством.
-
-И всё же канторово множество $C$ не является глобальным $B$-аттрактором. Рассмотрим множество
-\begin{equation*}
-	\begin{aligned}
-		B &= \{ 1.\overline{1}, 0.\overline{1},  0.0\overline{1}, 0.00\overline{1}, 0.000\overline{1}, \ldots \}.
-	\end{aligned}
-\end{equation*}
-Обозначим его элементы как $b_n,\ n \in \mathbb{N}$, согласно порядку в определении.
-Тогда  $\varphi(b_n) = b_{n-1}$, а также $d(b_n,\ C) = \frac{1}{2\cdot 3^{n}}$. 
-Отсюда $dist(\varphi^k(B), C) = \sup_{n} d(\varphi^k(b_n),C) = 1/6 \ \forall k \in \mathbb{N}$, при этом множество $B$ ограничено.
-Приходим к противоречию с определением глобально $B$-притягивающего множества, следовательно, $C$ не является глобальным $B$-аттрактором.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-
-
-	\textbf{Решение задачи \ref{task4-5}}
+\textbf{Решение задачи \ref{task4-5}}
 	
 	
 	Для того чтобы система была обратимой, функция \( f(x) \) должна быть биективной, то есть одновременно инъективной и сюръективной.
@@ -7037,65 +7193,14 @@ $$
 
 
 
-\textbf{Решение задачи \ref{task14-1} (частичное)} 
+\textbf{Решение задачи \ref{task14-1}}
 
-Решение системы:
-\begin{equation*}
-	\begin{cases}
-		x_1=\pm\dfrac{e^t}{\sqrt{c_1+e^{2t}}}\\
-		x_2=c_2e^{-t}
-	\end{cases}
-	\begin{cases}
-		c_1=\dfrac1{x_1(0)^2}-1\\
-		c_2=x_2(0)
-	\end{cases}
-\end{equation*}
-Отсюда ДС:
-\begin{equation*}
-	\varphi^t(p)=\begin{pmatrix}
-		\pm\dfrac{e^t}{\sqrt{\dfrac1{p_1^2}-1+e^{2t}}}\\
-		p_2e^{-t}
-	\end{pmatrix}
-\end{equation*}
+Для $p=(a,b)$ решение имеет вид
+\[x_1(t)=\frac{a}{\sqrt{a^2+(1-a^2)e^{-2t}}},\qquad x_2(t)=be^{-t}.\]
+Оно существует при всех $t\ge0$. Равновесия $(\pm1,0)$ --- устойчивые узлы, $(0,0)$ --- седло. Их собственные предельные множества состоят из них самих. Для произвольной точки $\omega(p)=\{(\operatorname{sign}a,0)\}$. Если $|a|\le1$, обратное решение существует при всех отрицательных временах; при $b\ne0$ оно неограниченно и $\alpha(p)=\varnothing$, при $b=0$ и $|a|<1$ имеем $\alpha(p)=\{0\}$, а при $b=0$, $|a|=1$ --- $\alpha(p)=\{p\}$. При $|a|>1$ обратное решение имеет конечное время ухода на бесконечность, поэтому полная обратная траектория отсутствует.
 
-Исследуем фазовый портрет:
-\begin{center}
-	\includegraphics[width=0.5\linewidth]{images/22plot}
-\end{center}
-Видны 3 особые точки, полученные приравниванием $\dot x_1=\dot x_2=0$, а именно:
-\begin{equation*}
-	(-1,0);(0,0);(1,0)
-\end{equation*}
-\begin{enumerate}
-	\item {Точка $(-1,0)$ --- устойчивый узел}
-	\item {Точка $(0,0)$ --- неустойчивое седло}
-	\item {Точка $(1,0)$ --- устойчивый узел}
-\end{enumerate}
-
-~\\
-
-Найдем притягивающее множество $Z$ для некоторого множества $W$. Для этого рассмотрим
-\begin{equation*}
-	\begin{aligned}
-		t\to+\infty,\rho(\varphi^t(p),Z)&\to0\\
-		\sup\limits_{p\in W}\inf\limits_{z\in Z}\rho(\varphi^t(p),z)&\to0\\
-		\rho(\cdot)=\sqrt{(\dfrac{e^t}{\sqrt{1/p_1^2-1+e^{2t}}}-z_1)^2+(p_2e^{-t}-z_2)^2}&\to0
-	\end{aligned}
-\end{equation*}
-\\
-\begin{equation*}
-	\begin{cases}
-		\begin{aligned}
-			\pm\dfrac{e^t}{\sqrt{1/p_1^2-1+e^{2t}}}-z_1&\to0\\
-			p_2e^{-t}-z_2&\to0
-		\end{aligned}
-	\end{cases}
-\end{equation*}
-
-Глобальный аттрактор $A(\mathbb R^2)$ --- отрезок $[-1,\ 1]$ на оси $x_2 = 0$.
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Вне равновесий все точки блуждающие: если $b\ne0$, малая окрестность отделена от оси $x_2=0$ и её образы приближаются к этой оси равномерно; если $b=0$, $a\notin\{-1,0,1\}$, аналогично используем монотонность первого компонента на интервале между равновесиями. Поэтому $W(\varphi^t)=\mathbb R^2\setminus\{(-1,0),(0,0),(1,0)\}$. Три равновесия образуют глобально точечно притягивающее множество; отрезок $[-1,1]\times\{0\}$ является также глобальным $B$-аттрактором. $W^s(0)=\{(0,b):b\in\mathbb R\}$, $W^u(0)=(-1,1)\times\{0\}$.
+\begin{figure}[htbp]\centering\includegraphics[width=.65\linewidth]{images/ds6_task141}\caption{Фазовый портрет системы.}\end{figure}
 
 
 \section{Практическая работа №7}
@@ -7104,11 +7209,15 @@ $$
 
 
 
+\textbf{Решение задачи \ref{task5-0}}
+
+Для линейной системы $\dot x=Ax$ решение имеет вид $e^{tA}x_0$. Асимптотическая устойчивость нуля означает, что все собственные числа $A$ имеют отрицательные вещественные части. Из жордановой формы следует $\|e^{tA}\|\le Ce^{-\eta t}$ при некоторых $C,\eta>0$, поэтому всякое решение стремится к нулю. Для дискретной линейной системы аналогично $\rho(A)<1$ и $A^kx_0\to0$.
+
 \textbf{Решение задачи \ref{task20}}
 
 Применим критерий Дюлака с функцией $B(x_1,x_2) = e^{-2x_1}$:
 \begin{equation*}
-	\operatorname{div}(B f) = e^{-2x_1} < 0 \ \ \ \ \ \ \ \ \ \forall (x_1,x_2) \in \mathbb{R}^2
+    \operatorname{div}(B f) = -e^{-2x_1} < 0 \ \ \ \ \ \ \ \ \ \forall (x_1,x_2) \in \mathbb{R}^2
 \end{equation*}
 таким образом, в системе нет периодических траекторий.
 
@@ -7228,15 +7337,15 @@ $$\dot V(x_1,x_2)=2x_1^3(x_2-x_1)+2x_2(-x_1^3)=-2x_1^4<0, x_1\neq0.$$
 Кроме того, найдем производную в силу системы:
 \begin{equation*}
 	\begin{aligned}
-		&\dot V = \frac{2x_1}{(x_1^2+1)^2}(-\frac{2x_1}{(1+x_1^2)^2} + 2x_2) - 2x_1(\frac{2x_1}{(1+x_1^2)^2}+\frac{2x_2}{(1+x_1^2)^2}) =\\
-		&=-\frac{4x_1^2}{(x_1^2+1)^2} - \frac{4x_2^2}{(x_1^2+1)^2}  < 0\quad \forall (x_1,x_2) \neq 0.
+        &\dot V = \frac{2x_1}{(x_1^2+1)^2}(-\frac{2x_1}{(1+x_1^2)^2} + 2x_2) - 2x_2(\frac{2x_1}{(1+x_1^2)^2}+\frac{2x_2}{(1+x_1^2)^2}) =\\
+        &=-\frac{4x_1^2}{(x_1^2+1)^4} - \frac{4x_2^2}{(x_1^2+1)^2}  < 0\quad \forall (x_1,x_2) \neq 0.
 	\end{aligned}
 \end{equation*}
 Итак, выполняется условие теоремы Ляпунова и нулевое с.р асимптотически устойчиво.
 
 Однако при $x_2 = 0$, $x_1 \rightarrow +\infty$ (норма аргумента $\sqrt{x_1^2 + x_2^2} \rightarrow +\infty$) не выполняются условия теоремы Барбашина-Красовского, поскольку функция Ляпунова не стремится в этом случае к бесконечности. 
 В самом деле, в этом случае $V(x_1,\ x_2) \to 1$.
-Исследуя фазовый портрет системы, мы обнаруживаем, что существуют траектории, уходящие на бесконечность.
+Для начальных данных $(0,2)$ приведённая ниже численная траектория иллюстрирует уход на бесконечность. Для аналитического доказательства построим нижнюю ломаную для $x_2$ как функции $x_1$. Пусть $h(x)=x/(1+x^2)^2$. При $x_2>h(x)$ имеем $dx_2/dx_1=-(x_1+x_2)/((1+x_1^2)^2(x_2-h(x_1)))$. На каждом отрезке $[a,a+\delta]$ с нижней границей $L$ для $x_2$ и верхней границей $H$ для $h$ модуль производной не превосходит $(1+(a+\delta+H)/(L-H))/(1+a^2)^2$. Положим $\delta=1/1000$, $y_0=2$, $a_i=i\delta$, $b_i=a_i+\delta$, $H_i=b_i/(1+a_i^2)^2$, $L_i=y_i-1/100$. Определим $M_i=(1+(b_i+H_i)/(L_i-H_i))/(1+a_i^2)^2$ и $y_{i+1}=y_i-10^{-9}\lceil10^9 M_i\delta\rceil$. Прямой проверкой рациональной арифметикой (скрипт \texttt{python/ds6\_escape.py}) для $0\le i<10000$ получаем $L_i>H_i$, $M_i\delta<1/100$, $y_{10000}>0.32$. По индукции $x_2(a_i)\ge y_i$: до первого возможного достижения $L_i$ действует указанная оценка производной, исключающая такое достижение. При $x_1\ge10$ и $x_2\ge0.2$ имеем $h\le0.001$ и $|dx_2/dx_1|\le (1+(x_1+0.001)/0.199)/x_1^4$. Интеграл этой оценки от 10 до бесконечности меньше $0.026$, поэтому $x_2$ не достигает $0.2$. Следовательно, $\dot x_1\ge 2(0.2-0.001)>0$ на хвосте траектории, и $x_1(t)\to+\infty$. Поле имеет не более чем линейный рост, поэтому решение существует при всех $t\ge0$.
 
 
 Фазовый портрет приведён на рис.~\ref{fig:task5-3_pp}. Код построения находится в функции \texttt{task5\_3} файла \texttt{python/figures.py}.
@@ -7255,6 +7364,15 @@ $$\dot V(x_1,x_2)=2x_1^3(x_2-x_1)+2x_2(-x_1^3)=-2x_1^4<0, x_1\neq0.$$
 
 
 
+
+\textbf{Решение задачи \ref{task5-4}}
+
+Положим $u=x_1+x_2x_3$. Матрица Якоби равна
+\[J=\begin{pmatrix}-1+2x_3u&2x_3^2u&u^2+2x_2x_3u\\-2u&-1-2x_3u&-2x_2u\\0&0&-1\end{pmatrix}.\]
+Верхний левый блок имеет след $-2$ и определитель $1$, поэтому $\det(\lambda I-J)=(\lambda+1)^3$. Все собственные значения равны $-1$ во всех точках.
+
+На указанной траектории $x_1+x_2x_3=6e^t$. Подстановка даёт $\dot x_1=18e^t$, $\dot x_2=-24e^{2t}$, $\dot x_3=-e^{-t}$, что совпадает с производными заданных функций. Начальные данные также совпадают. Более того, в координатах $u=x_1+x_2x_3$, $v=x_2$, $w=x_3$ имеем $\dot u=-u-vw$, $\dot v=-v-u^2$, $\dot w=-w$. Указанная траектория неограниченна при $t\to\infty$.
+\begin{figure}[htbp]\centering\includegraphics[width=.65\linewidth]{images/ds6_marcus}\caption{Неограниченная траектория и соседние решения.}\end{figure}
 
 \textbf{Решение задачи \ref{task5-5}}
 
@@ -7409,8 +7527,8 @@ $$
 4x_1(t) + x_2(t) = \frac{\delta}{2}e^t - \frac{3\delta}{2}e^{3t} < 0, \forall t\in [0, t').
 $$
 Таким образом $x_1(t)$ всегда убывает, а значит $x_1(t)\rightarrow -1$ при $t\rightarrow t'$, т.к. прямая $x_1=-1$ является границей области $B$. Значит нулевое с.р. неустойчивое. 
-\textbf{Глобальная устойчивость}
-Для того чтобы показать глобальную устойчивость системы надо доказать, что для любой траектории $x(t)$, $||x(t)|| \xrightarrow[t\rightarrow\infty]{} 0$.\\
+\textbf{Глобальная притягиваемость}
+Для того чтобы показать глобальную притягиваемость надо доказать, что для любой траектории $x(t)$, $||x(t)|| \xrightarrow[t\rightarrow\infty]{} 0$.\\
 
 Разделим всю плоскость $\mathbb{R}^2$ на несколько областей.\\
 $C_1 = \{(x_1,x_2) | x_1> 0 , x_2 \geq (4-\sqrt{13})x_1\}\\
@@ -7592,7 +7710,7 @@ $
 
 Для того, нулевое решение системы \ref{eq:Pliss_system} не было устойчиво в целом достаточно наличия периодических решений. Имеет место следующая теорема (Теорема 10 из статьи Плисса), которая описывает достаточное условие наличия периодического решения в системе \ref{eq:Pliss_system}:
 
-Пусть выполнены неравенства $a>0,0 \leqslant b<1$, $a+b \geqslant 1$. Обозначим $g(x_1) = f(x_1)-\frac{a}{1-b}$. Пусть выполнены условия
+Пусть выполнены неравенства $a>0,0 \leqslant b<1$, $a+b \geqslant 1$. Обозначим $g(x_1) = f(x_1)-\frac{a}{1-b}x_1$. Пусть выполнены условия
 \begin{equation*}
 	\begin{aligned}
 		& h x_1 \leqslant g(x_1) \quad n p u \quad 0 \leqslant x_1 \leqslant \xi_1 \\
@@ -7648,7 +7766,7 @@ $
 	\begin{aligned}
 		& \Delta_1 =  k>0 \\
 		& \Delta_2 = k-1>0 \ \ \ \implies k>1\\
-		& \Delta_3 =  k^2 - k +1
+        & \Delta_3 = k-1
 	\end{aligned}
 \end{equation*}
 
@@ -7768,6 +7886,16 @@ Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
 
 
 
+\textbf{Решение задачи \ref{task21-1}}
+
+Положим $y=\dot x+F(x)$, где $F(x)=\mu(x^3/3-x)$. Тогда $\dot x=y-F(x)$, $\dot y=-x$. Построим ограничивающую область с помощью функции $H=(x^2+y^2)/2$. Имеем $\dot H=-xF(x)$, что отрицательно при $|x|>\sqrt3$. Для строгой оценки вне компакта возьмём $V=H-\varepsilon y\arctan x$, $0<\varepsilon<1$. Тогда
+\[
+\dot V=-xF(x)+\varepsilon x\arctan x-\frac{\varepsilon y^2}{1+x^2}+\frac{\varepsilon yF(x)}{1+x^2}.
+\]
+По неравенству Юнга последнее слагаемое не превосходит $\varepsilon(y^2+F(x)^2)/(2(1+x^2))$. Выберем $\varepsilon$ достаточно малым, чтобы $\varepsilon\mu^2/18<\mu/3$. Тогда верхняя оценка стремится к $-\infty$ при $|x|\to\infty$ равномерно по $y$; при ограниченном $x$ она стремится к $-\infty$ при $|y|\to\infty$. Функция $V$ радиально неограничена, поэтому по теореме о диссипативности существует компактный положительно инвариантный подуровень.
+
+Единственное равновесие --- начало координат; матрица линеаризации имеет след $\mu>0$ и определитель $1$, поэтому это гиперболический источник. Существует малая эллиптическая окрестность источника, на границе которой поле направлено наружу (квадратичная функция Ляпунова для обращённого времени). Удалив её внутренность из большого подуровня $V$, получаем непустую компактную положительно инвариантную область без равновесий. По теореме Пуанкаре--Бендиксона в ней существует периодическая траектория.
+
 \textbf{Решение задачи \ref{task25}}
 
 Воспользуемся критерием Бендиксона-Дюлака. 
@@ -7785,6 +7913,17 @@ Bg = (x_1^2+x_2^2)(-x_1+x_2-x_2^3)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+
+\textbf{Решение задачи \ref{task34-1}}
+
+При $r_0>0$ замена $q=r^{-2}$ даёт $\dot q=-2\alpha q+2$. Поэтому
+\[
+r(t)=\left[\alpha^{-1}+(r_0^{-2}-\alpha^{-1})e^{-2\alpha t}\right]^{-1/2},\qquad \theta(t)=\theta_0+t.
+\]
+При $r_0=0$ решение остаётся в начале координат. Радиус строго возрастает при $0<r<\sqrt\alpha$ и строго убывает при $r>\sqrt\alpha$, поэтому единственный цикл --- окружность $r=\sqrt\alpha$, устойчивый предельный цикл периода $2\pi$. На луче $\theta=0$ отображение Пуанкаре имеет вид
+\[P(r)=\left[\alpha^{-1}+(r^{-2}-\alpha^{-1})e^{-4\pi\alpha}\right]^{-1/2},\quad r>0.\]
+Его единственная положительная неподвижная точка $\sqrt\alpha$ имеет мультипликатор $e^{-4\pi\alpha}<1$.
+\begin{figure}[htbp]\centering\includegraphics[width=.55\linewidth]{images/ds6_hopf4}\caption{Фазовый портрет при $\alpha=4$.}\end{figure}
 
 \section{Практическая работа №8}
 
@@ -8978,19 +9117,15 @@ $$
 
 \lstinputlisting[language=Python, label = {listing:task1-7}, caption=Построение фазового портрета на рис.~\ref{fig:system 1-7} из задачи~\ref{task3-4}]{python/ode_sim_alpha_2.py}
 
-\lstinputlisting[language=Python, label = {listing:task45-1}, caption=Построение фазового портрета на рис.~\ref{fig:system 45-1} из задачи~\ref{task15-1}]{python/task45ode_sim_mu_0.py}
-
-\lstinputlisting[language=Python, label = {listing:task45-2}, caption=Построение фазового портрета на рис.~\ref{fig:system 45-2} из задачи~\ref{task15-1}]{python/task45ode_sim_mu_1.py}
 
 
 
-\lstinputlisting[language=Python, caption={Построение предельного цикла на рис.~\ref{fig:Limit cycle 1} из задачи~\ref{task15-1}}, label={listing:40lc1}]{python/40stable_manifolds.py}
-\lstinputlisting[language=Python, caption={Построение предельного цикла на рис.~\ref{fig:Limit cycle 2}} из задачи~\ref{task15-1}, label={listing:40lc2}]{python/40unstable_manifolds.py}
-\lstinputlisting[language=Python, caption={Построение фазового портрета на рис.~\ref{fig:Phase portrait} из задачи~\ref{task15-1}}, label={listing:40pp}]{python/40phase_portrait.py}
+
+
 
 \lstinputlisting[language=Python, label={listing:task16_pp}, caption={Построение фазового портрета на рис.~\ref{fig:task16_pp} для системы \eqref{task16}}]{python/task16_pp.py}
 
- \lstinputlisting[language=Python, label = {listing:task4-6_pp}, caption= Построение фазового портрета на рис.~\ref{fig:phase_portrait} из задачи~\ref{task4-6}]{python/task4-6_listing.py}
+ \lstinputlisting[language=Python, caption={Построение фазовых портретов практической работы №5}]{python/ds6_rework.py}
 
 
     \lstinputlisting[language=Python, caption={Построение рисунков~\ref{fig:t68-1-graphs}--\ref{fig:t68-5-diag} к задаче~\ref{task7-4}}, label = listing:task68]{python/bif_task68.py}
