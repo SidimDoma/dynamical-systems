@@ -1585,7 +1585,7 @@ $\varphi^{t_k+s}(p_k)=\varphi^{s}\bigl(\varphi^{t_k}(p_k)\bigr)$
 $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
 
 \begin{definition}\label{def:poisson-positive}
-Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{положительно устойчивыми по Пуассону}, если для любой окрестности $U(p)$ точки $p$, $\forall T>0,$ $\exists t>T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{положительно устойчивыми по Пуассону}, если для $\forall$ окрестности $U(p)$ точки $p$, $\forall T>0,$ $\exists t>T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
 \end{definition}
 
 \begin{figure}[!h]
@@ -1598,7 +1598,7 @@ $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
 Для обратимых систем ($\mathbb{T} \in \{\mathbb{R},\ \mathbb{Z}\}$) аналогично вводится отрицательная устойчивость по Пуассону:
 
 \begin{definition}\label{def:poisson-negative}
-Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{отрицательно устойчивыми по Пуассону}, если для любой окрестности $U(p)$ точки $p$, $\forall T<0,$ $\exists t<T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
+Точка $p$ и движение $\varphi^{(\cdot)}(p)$ называются \textbf{отрицательно устойчивыми по Пуассону}, если для $\forall$ окрестности $U(p)$ точки $p$, $\forall T<0,$ $\exists t<T,$ $t\in \mathbb{T}$: $\varphi^t(p) \in U(p)$.
 \end{definition}
 
 \begin{remark}
@@ -1629,9 +1629,9 @@ $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
 \item периодические движения
 \end{itemize}
 
-\begin{figure}[!h]
+\begin{figure}[H]
 \centering
-\includegraphics[trim=0 80bp 0 0,clip,width=0.60\linewidth]{images/poisson_stable_image.pdf}
+\includegraphics[width=0.60\linewidth]{images/poisson_stable_image.pdf}
 \caption{Примеры устойчивых по Пуассону движений.}
 \label{fig:poisson-stable}
 \end{figure}
@@ -1639,16 +1639,28 @@ $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
 $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
 
 \begin{lemma}\label{lem:poisson-omega}
-Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону $\iff\ p\in\omega(p)$.
+Движение $\varphi^{(\cdot)}(p)$ пол. устойчиво по Пуассону $\iff\ p\in\omega(p)$.
 \end{lemma}
-\begin{proof}
-Пусть движение положительно устойчиво по Пуассону. Возьмём последовательность $\varepsilon_n\downarrow0$. Для каждого $n$ найдётся $t_n>n$ такое, что $\varphi^{t_n}(p)\in B_{\varepsilon_n}(p)$. Тогда $t_n\to+\infty$ и $\varphi^{t_n}(p)\to p$, откуда $p\in\omega(p)$.
+\textbf{Доказательство ``$\implies$'':}
 
-Обратно, если $p\in\omega(p)$, то есть $t_n\to+\infty$ с $\varphi^{t_n}(p)\to p$. Для любой окрестности $U(p)$ и любого $T>0$ при достаточно большом $n$ выполнено $t_n>T$ и $\varphi^{t_n}(p)\in U(p)$.
-\end{proof}
+Рассмотрим произвольную $\{\varepsilon_n\}: \varepsilon_1 > \varepsilon_2 > \ldots, \varepsilon_n \to 0$ и окрестности $B_{\varepsilon_n}(p)$.
+Так как движение $\varphi^{(\cdot)}(p)$ пол. устойчиво по Пуассону, то оно попадает в эти окрестности $B_{\varepsilon_n}(p) = U(p)$, то есть существуют времена $\{t_n\}$ такие, что
+\begin{equation*}
+\begin{aligned}
+& \varphi^{t_n}(p) \in U(p) = B_{\varepsilon_n}(p)
+\iff
+\rho(\varphi^{t_n}(p),\ p) < \varepsilon_n.
+\end{aligned}
+\end{equation*}
+
+Моменты $t_n$ можно выбрать так, что $t_n>n$, поэтому $t_n\to+\infty$.
+Значит $\{t_n\}$ такова, что $\lim\limits_{+\infty} {\varphi^{t_n}(p)} = p$.
+
+\textbf{Доказательство ``$\impliedby$'':} ясно
+
 
 \begin{corollary}\label{cor:poisson-criterion}
-В обратимой системе движение $\varphi^{(\cdot)}(p)$ устойчиво по Пуассону $\iff p\in\omega(p)\cap\alpha(p)$.
+Движение $\varphi^{(\cdot)}(p)$ устойчиво по Пуассону $\iff\ p\in\omega(p)\cap\alpha(p)$.
 \end{corollary}
 
 $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
@@ -1657,13 +1669,29 @@ $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- ДС
 Движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону.
 Тогда любое движение, которое начинается на $\gamma^{+}(p)$, положительно устойчиво по Пуассону.
 \end{theorem}
-\begin{proof}
-Возьмём $q=\varphi^s(p)$ при $s\in\mathbb T_+$. По лемме~\ref{lem:poisson-omega} существует последовательность $t_n\to+\infty$ такая, что $\varphi^{t_n}(p)\to p$. По полугрупповому свойству и непрерывности $\varphi^s$
-\[
-  \varphi^{t_n}(q)=\varphi^s\bigl(\varphi^{t_n}(p)\bigr)\longrightarrow \varphi^s(p)=q.
-\]
-По той же лемме точка $q$ положительно устойчива по Пуассону.
-\end{proof}
+\textbf{Доказательство:}
+
+Возьмём $q\in \gamma^{+}(p)$.
+Тогда $q = \varphi^{s}(p)$ при некотором $s\in\mathbb{T}_+$.
+Используя лемму, определим последовательность $\{t_n\}$:
+\begin{equation*}
+\begin{aligned}
+& \lim\limits_{+\infty} {\varphi^{t_n}(p)} = p.
+\end{aligned}
+\end{equation*}
+
+Рассмотрим равенства:
+\begin{equation*}
+\begin{aligned}
+& \lim\limits_{n \to +\infty} {\varphi^{t_n}(\varphi^s(p))} =
+\lim\limits_{n \to +\infty} {\varphi^{t_n + s}(p)} =\\
+&
+\varphi^s (\lim\limits_{+\infty} {\varphi^{t_n}(p)}) =
+\varphi^s(p).
+\end{aligned}
+\end{equation*}
+Снова используя лемму, получаем положительную устойчивость по Пуассону точки $\varphi^s (p)$.
+
 
 $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
 
@@ -1673,15 +1701,33 @@ $\iff$
 $\omega(p) = {\rm cl}\left(\gamma^{+}(p)\right) = {\rm cl}\left(\gamma(p)\right)$.
 \end{theorem}
 
-\begin{proof}
-Пусть движение положительно устойчиво по Пуассону. По лемме~\ref{lem:poisson-omega} найдётся последовательность $t_n\to+\infty$ с $\varphi^{t_n}(p)\to p$. Для любого $s\in\mathbb T$ обратимость позволяет применить непрерывное отображение $\varphi^s$, в том числе при $s<0$. Получаем $\varphi^{t_n+s}(p)\to\varphi^s(p)$ и $t_n+s\to+\infty$, поэтому $\gamma(p)\subseteq\omega(p)$. Множество $\omega(p)$ замкнуто, и
-\[
-  \operatorname{cl}\gamma(p)\subseteq\omega(p)
-  \subseteq\operatorname{cl}\gamma^+(p)
-  \subseteq\operatorname{cl}\gamma(p).
-\]
-Значит, все три множества совпадают. Обратно, если $\omega(p)=\operatorname{cl}\gamma^+(p)$, то $p\in\omega(p)$, и по лемме~\ref{lem:poisson-omega} движение положительно устойчиво по Пуассону.
-\end{proof}
+\textbf{Доказательство:} ``$\implies$''
+
+Из равенства $\omega(p) = \bigcap\limits_{t\in \mathbb{T}_{+}}
+{\rm cl}\ \left(\gamma^{+}(\varphi^{t}(p))\right)$, леммы~\ref{lem:poisson-omega} и теоремы~\ref{thm:poisson-semitrajectory} следует цепочка включений:
+\begin{equation*}
+\begin{aligned}
+& \gamma^{+}(p) \subset \gamma(p) \subset \omega(p) \subset {\rm cl}\left(\gamma^{+}(p)\right) \subset {\rm cl}\left(\gamma(p)\right).
+\end{aligned}
+\end{equation*}
+Обоснуем включение $\gamma(p)\subset\omega(p)$.
+Пусть $q=\varphi^s(p)$, $s\in\mathbb{T}$.
+По лемме~\ref{lem:poisson-omega} существует последовательность $t_n\to+\infty$, для которой $\varphi^{t_n}(p)\to p$.
+В силу обратимости ДС и непрерывности $\varphi^s$ имеем
+\begin{equation*}
+\begin{aligned}
+&\varphi^{t_n+s}(p)=\varphi^s(\varphi^{t_n}(p))\to\varphi^s(p)=q.
+\end{aligned}
+\end{equation*}
+Так как $t_n+s\to+\infty$, то $q\in\omega(p)$.
+Включение $\omega(p)\subset {\rm cl}(\gamma^+(p))$ следует из того, что каждая точка $\omega(p)$ является пределом последовательности точек положительной полутраектории.
+
+\textbf{Доказательство:} ``$\impliedby$''
+
+Так как $\gamma^{+}(p) \subset {\rm cl}\left(\gamma^{+}(p)\right) = \omega(p)$, то $\gamma^{+}(p) \subset \omega(p)$.
+Поскольку $p=\varphi^0(p)\in\gamma^+(p)$, имеем $p\in\omega(p)$.
+Тогда по лемме получаем, что точка $p$ положительно устойчива по Пуассону.
+
 
 $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
 
@@ -1690,35 +1736,21 @@ $(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
 $\implies\ \alpha(p) \subset \omega(p)$.
 \end{theorem}
 
-\begin{proof}
-По теореме~\ref{thm:poisson-closure} имеем
-$\alpha(p)\subseteq\operatorname{cl}\gamma^-(p)\subseteq\operatorname{cl}\gamma(p)=\omega(p)$.
-\end{proof}
+\textbf{Доказательство:}
+
+Заметим, $\alpha(p) \subset {\rm cl}\left(\gamma^-(p)\right) \subset {\rm cl}\left(\gamma(p)\right) = \omega(p)$ (использовали теорему~\ref{thm:poisson-closure}).
+
+
 
 \begin{corollary}\label{cor:poisson-alpha-omega}
 Движение $\varphi^{(\cdot)}(p)$ устойчиво по Пуассону $\implies\ \alpha(p) = \omega(p)$.
 \end{corollary}
 
-\subsection*{Промежуточный итог}
+\textbf{Доказательство:}
 
-$(\{\varphi^t\}_{t\in \mathbb{T}},\ (M, \rho))$ --- обратимая ДС
-
-\bigskip
-
-\begin{center}
-движение $\varphi^{(\cdot)}(p)$ положительно устойчиво по Пуассону
-
-$\Big\Updownarrow$
-
-$p\in\omega(p) = {\rm cl}\left(\gamma^{+}(p)\right) = {\rm cl}\left(\gamma(p)\right)$
-
-$\Big\Downarrow$
-
-\begin{itemize}
-\item $\alpha(p) \subset \omega(p)$
-\item любое движение, которое начинается на $\gamma^{+}(p)$, положительно устойчиво по Пуассону
-\end{itemize}
-\end{center}
+По теореме~\ref{thm:poisson-alpha-omega} из положительной устойчивости следует $\alpha(p)\subset\omega(p)$.
+Применяя ту же теорему к обращённой ДС $\psi^t=\varphi^{-t}$, для которой движение положительно устойчиво по Пуассону в силу отрицательной устойчивости исходного движения, получаем $\omega(p)\subset\alpha(p)$.
+Следовательно, $\alpha(p)=\omega(p)$.
 
 \section{Блуждающие и неблуждающие точки. Центральные движения}
 \label{sec:intro-wandering-central}
