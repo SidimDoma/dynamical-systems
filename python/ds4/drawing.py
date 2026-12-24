@@ -50,12 +50,12 @@ def portrait(system, w=1.6, h=1.6, width=3.1):
     return p
 
 
-def finish(p, number, fixed):
+def finish(p, number, fixed, size=16):
     for note in p.ax.texts:
         if getattr(note, "arrow_patch", None) is not None:
-            note.set_fontsize(16)
-            note.arrow_patch.set_linewidth(1.3)
-            note.arrowprops["mutation_scale"] = 16
+            note.set_fontsize(size)
+            note.arrow_patch.set_linewidth(size/12)
+            note.arrowprops["mutation_scale"] = size
     for point, stable in fixed:
         p.plot_equilibrium(point, is_stable=stable)
         marker = p.ax.collections[-1]
@@ -97,32 +97,74 @@ def loop(t, state):
     return cycle(t, state) * ((x-1)**2 + y*y)
 
 
-def pendulum(number, mu):
+def pendulum(number, mu, periods=3):
+    from scipy.optimize import brentq
+
     def system(t, state):
         return [state[1], mu-np.sin(state[0])]
 
     def potential(x):
         return -np.cos(x) - mu*x
 
-    from scipy.optimize import brentq
     a = np.arcsin(mu)
     b = np.pi-a
-    p = portrait(system, 4.1, 2.45, 4.9)
-    for f in [0.16, 0.45, 0.75, 1]:
-        energy = potential(a) + f*(potential(b)-potential(a))
-        def level(x):
-            return potential(x)-energy
-        left = brentq(level, b-2*np.pi, a)
-        right = b if f == 1 else brentq(level, a, b)
-        x = np.linspace(left, right, 701)
-        y = np.sqrt(np.maximum(0, -2*level(x)))
-        y[[0, -1]] = 0
-        if mu and f == 1:
+    w = (periods+0.32)*np.pi
+    h = 3.45
+    p = portrait(system, w, h, 4.9)
+    p.fig.set_size_inches(4.9, 2.45)
+
+    def branches(x, y, width, shade=False):
+        if shade:
             p.ax.fill_between(x, -y, y, color="0.91", zorder=-1)
-        for side in [1, -1]:
-            p.plot_trajectory([x[::side], side*y[::side]])
-            p.ax.lines[-1].set_linewidth(2 if f == 1 else 1)
-    fixed = [((a, 0), True), ((b, 0), False)]
-    if not mu:
-        fixed.append(((-np.pi, 0), False))
-    finish(p, number, fixed)
+        for s in (1, -1):
+            p.plot_trajectory([x[::s], s*y[::s]], color="black",
+                              number_of_arrow=0)
+            p.ax.lines[-1].set_linewidth(width)
+            mid = int(len(x)*(0.64 if not mu else 0.53))
+            if abs(x[mid]) > w-0.7 or x[-1]-x[0] < 1.6:
+                continue
+            if y[mid] < h-0.1 and y[mid] > 0.15:
+                i = mid + s*max(1, len(x)//25)
+                p.ax.annotate("", (x[i], s*y[i]), (x[mid], s*y[mid]),
+                              arrowprops=dict(arrowstyle="-|>",
+                                  color="black", shrinkA=0,
+                                  shrinkB=0, mutation_scale=10))
+
+    fixed = []
+    for k in range(-periods, periods+1):
+        d = 2*np.pi*k
+        for pos, stable in [(a, True), (b, False)]:
+            if abs(pos+d) < w:
+                fixed.append(((pos+d, 0), stable))
+        for f in (0.24, 0.63, 1):
+            energy = potential(a)+f*(potential(b)-potential(a))
+
+            def level(x):
+                return potential(x)-energy
+
+            left = brentq(level, b-2*np.pi, a)
+            right = b if f == 1 else brentq(level, a, b)
+            if right+d < -w or left+d > w:
+                continue
+            x = np.linspace(left, right, 701)
+            y = np.sqrt(np.maximum(0, -2*level(x)))
+            y[[0, -1]] = 0
+            branches(x+d, y, 1.65 if f == 1 else 0.85,
+                     mu > 0 and f == 1)
+        if mu:
+            for start in (b, -2.35):
+                if start+d >= w:
+                    continue
+                x = np.linspace(max(start+d, -w), w, 1201)
+                v = 2*(potential(start)-potential(x-d))
+                y = np.sqrt(np.maximum(0, v))
+                end = np.argmax(y > h) if np.any(y > h) else len(y)
+                if end > 20:
+                    branches(x[:end+1], y[:end+1],
+                             1.65 if start == b else 0.8)
+        elif abs(d) < w+np.pi:
+            x = np.linspace(d-np.pi, d+np.pi, 701)
+            for energy in (1.55, 3.1):
+                y = np.sqrt(2*(energy-potential(x)))
+                branches(x, y, 0.85)
+    finish(p, number, fixed, size=11)

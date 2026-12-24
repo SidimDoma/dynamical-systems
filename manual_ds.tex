@@ -124,6 +124,25 @@
 \newtheorem*{solution*}{Решение задачи}
 \newtheorem{remark}{Замечание}
 
+% Нумерация разделов
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+
+% Нумерация математических окружений
+\counterwithin{theorem}{section}
+\counterwithin{lemma}{section}
+\counterwithin{corollary}{section}
+\counterwithin{definition}{section}
+\counterwithin{problem}{section}
+\counterwithin{example}{section}
+\counterwithin{remark}{section}
+
+% Нумерация рисунков и таблиц
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+% Нумерация формул
+\numberwithin{equation}{section}
+
 % Цвет маркеров
 \usepackage{xcolor}
 \usepackage{needspace}
